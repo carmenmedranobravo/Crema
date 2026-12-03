@@ -1155,6 +1155,40 @@ label:not([for="acceptance"]) {
     }
 }
 
+/* Social: variante en cuadrícula (About, sin carrusel) */
+.social__content--grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+    gap: var(--size-sm);
+    overflow: visible;
+    scroll-snap-type: none;
+    scroll-timeline: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    list-style: none;
+
+    @media (max-width: 64rem) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--size-md) var(--size-sm);
+    }
+
+    @media (max-width: 48rem) {
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    & .social__card {
+        flex: initial;
+        scroll-snap-align: none;
+        scroll-snap-stop: normal;
+    }
+
+    & .social__card img {
+        aspect-ratio: 4 / 5;
+    }
+}
+
 /* Note */
 .note__block {
     display: flex;
