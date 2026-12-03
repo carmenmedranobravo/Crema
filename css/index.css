@@ -805,10 +805,17 @@ label:not([for="acceptance"]) {
             font: var(--font-h2-light);
         }
     }
+
+   
+    &.banner__block--light {
+        & h2 {
+            font: var(--font-h2-light);
+        }
+    }
 }
 
 /* CTA */
-/* Modificador: sección pegada arriba, debajo del header (Login) */
+
 .cta.cta--page {
     padding-top: var(--size-xs);
 }
@@ -828,6 +835,22 @@ label:not([for="acceptance"]) {
     /* Modificador: ocupa toda la pantalla */
     &.cta__block--full {
         min-height: calc(100vh - var(--size-xs));
+    }
+
+        /* Imagen y contenido en dos cajas separadas */
+    &.cta__block--split {
+        gap: var(--size-md);
+        background-color: transparent;
+
+        & .cta__image {
+            overflow: hidden;
+            border-radius: var(--radius-small);
+        }
+
+        & .cta__content {
+            background-color: var(--color-background);
+            border-radius: var(--radius-small);
+        }
     }
 }
 
@@ -883,6 +906,30 @@ label:not([for="acceptance"]) {
         height: 100%;
         object-fit: cover;
         object-position: center;
+    }
+}
+
+/* Lista de categorías del CTA */
+.cta__list {
+    width: 100%;
+    margin-top: auto;
+}
+
+.cta__item {
+    border-top: .0625rem solid var(--color-line);
+}
+
+.cta__link {
+    display: block;
+    padding: var(--size-sm) 0;
+    font: var(--font-h2-bold);
+    letter-spacing: var(--tracking-title);
+    opacity: 60%;
+    transition: opacity 200ms;
+
+    &:hover,
+    &.cta__link--active {
+        opacity: 100%;
     }
 }
 
