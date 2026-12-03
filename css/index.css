@@ -11,6 +11,8 @@
     --color-header-text: #67645E;
     --color-burgundy: #6B2A2A;
     --color-line: rgba(103, 100, 94, .3);
+    --color-line-light: rgba(103, 100, 94, .2);
+    --color-scanline: rgba(246, 242, 236, .05);
 
     /* Sizes */
     --size-xxs: 8px;
@@ -22,9 +24,16 @@
 
     --size-canvas: 1440px;
 
+    /* Icons */
+    --size-icon-sm: 14px;
+    --size-icon-md: 20px;
+    --size-icon-lg: 24px;
+    --size-icon-xl: 32px;
+
     /* Radius */
     --radius-small: .3125rem;
     --radius-large: .75rem;
+    --radius-pill: 6.25rem;
 
     /* Fonts */
     --font-h1: 500 clamp(48px, 5vw, 64px) "DM Sans", sans-serif;
@@ -34,6 +43,26 @@
     --font-p: 400 15px "Inter", sans-serif;
     --font-link: 400 15px "Inter", sans-serif;
     --font-button: 500 13px "Jost", sans-serif;
+
+    --font-h1-bold: 700 clamp(48px, 5vw, 64px) "Inter", sans-serif;
+    --font-h2-bold: 700 clamp(24px, 5vw, 34px) "Inter", sans-serif;
+    --font-h2-light: 400 clamp(24px, 5vw, 34px) "Inter", sans-serif;
+    --font-display: 800 clamp(48px, 5vw, 64px)/.9 "DM Sans", sans-serif;
+    --font-display-sm: 800 clamp(24px, 5vw, 34px) "DM Sans", sans-serif;
+    --font-lead: 400 clamp(17px, 5vw, 19px)/1.5 "Inter", sans-serif;
+    --font-quote: 400 clamp(1.375rem, 2.6vw, 2.25rem)/1.6 "Inter", sans-serif;
+    --font-pill: 400 clamp(15px, 1.5vw, 20px) "Inter", sans-serif;
+    --font-nav: 600 15px "Inter", sans-serif;
+    --font-label: 700 15px "Inter", sans-serif;
+    --font-eyebrow: 700 16px "Inter", sans-serif;
+    --font-small: 400 12px "Inter", sans-serif;
+    --font-icon: 400 var(--size-icon-md) "remixicon";
+
+    /* Letter spacing */
+    --tracking-tight: -.04em;
+    --tracking-title: -.01em;
+    --tracking-wide: .04em;
+    --tracking-button: .08em;
 }
 
 /* Animations */
@@ -153,32 +182,16 @@ a,
     font: var(--font-link);
 }
 
-/* Títulos y textos de las secciones (Banner, CTA y Social) */
-.banner__block h2,
-.cta__content h1,
-.cta__content h2,
-.social__head h2 {
-    font-family: "Inter", sans-serif;
-    font-weight: 700;
-    letter-spacing: -.01em;
-}
-
-.banner__block p,
-.cta__content p {
-    font: var(--font-h4);
-    line-height: 1.5;
-}
-
 .btn {
     font: var(--font-button);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-button);
     text-transform: uppercase;
     padding: var(--size-xs) var(--size-md);
     display: inline-flex;
     gap: var(--size-xs);
     align-items: center;
     justify-content: center;
-    border-radius: 6.25rem;
+    border-radius: var(--radius-pill);
     white-space: nowrap;
     cursor: pointer;
     border: none;
@@ -218,7 +231,7 @@ select {
 input,
 select {
     padding: var(--size-sm);
-    border-radius: 6.25rem;
+    border-radius: var(--radius-pill);
     background-color: var(--color-white);
     border: .0625rem solid transparent;
 
@@ -274,7 +287,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-secondary);
 }
 
-/* Logo granate con grano (header y footer) */
+/* Logo granate con granulado */
 .logo {
     position: relative;
     display: block;
@@ -346,7 +359,7 @@ label:not([for="acceptance"]) {
             background-color: var(--color-white);
         }
 
-        /* Rellena el hueco de fuera de las esquinas redondeadas */
+        /* Hueco de fuera de las esquinas redondeadas */
         &::after {
             content: "";
             position: absolute;
@@ -377,7 +390,7 @@ label:not([for="acceptance"]) {
         }
     }
 
-    /* Modificador: barra sólida desde el principio (páginas sin vídeo) */
+    /* Barra sólida desde el principio --> Todas las páginas menos el index */
     &.header--solid {
         animation: none;
         background-color: var(--color-background);
@@ -396,13 +409,13 @@ label:not([for="acceptance"]) {
     gap: var(--size-md);
 
     & .menu-link {
-        font-weight: 600;
+        font: var(--font-nav);
         text-transform: uppercase;
-        letter-spacing: .04em;
+        letter-spacing: var(--tracking-wide);
     }
 }
 
-/* Logo centrado en la barra */
+/* Logo centrado en el header */
 .header__logo-item {
     position: absolute;
     top: 50%;
@@ -410,7 +423,6 @@ label:not([for="acceptance"]) {
     transform: translate(-50%, -50%);
 }
 
-/* Search empuja el grupo derecho al borde */
 .header__logo-item+li {
     margin-left: auto;
 }
@@ -419,13 +431,12 @@ label:not([for="acceptance"]) {
     width: 160px;
 }
 
-/* Botón de menú (solo móvil) */
 .open__menu-item {
     display: none;
 }
 
 .open__menu {
-    font-size: 24px;
+    font-size: var(--size-icon-lg);
 }
 
 @media (max-width: 48rem) {
@@ -444,7 +455,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Navegadores sin soporte: header sólido desde el principio */
+/* Header sólido desde el principio */
 @supports not (animation-timeline: scroll()) {
     .header.header--overlay {
         background-color: var(--color-background);
@@ -484,7 +495,7 @@ label:not([for="acceptance"]) {
     position: absolute;
     top: 1rem;
     right: 1rem;
-    font-size: 2rem;
+    font-size: var(--size-icon-xl);
 }
 
 /* Hero */
@@ -522,11 +533,11 @@ label:not([for="acceptance"]) {
         width: 100%;
         height: 100%;
         z-index: 1;
-        background: repeating-linear-gradient(to bottom, rgba(246, 242, 236, .05) 0 1px, transparent 1px 3px);
+        background: repeating-linear-gradient(to bottom, var(--color-scanline) 0 1px, transparent 1px 3px);
         pointer-events: none;
     }
 
-    /* Modificador: hero bajo con el texto centrado (páginas interiores) */
+    /* Hero bajo con el texto centrado */
     &.hero__background--small {
         min-height: 60vh;
         justify-content: center;
@@ -547,7 +558,6 @@ label:not([for="acceptance"]) {
     filter: contrast(.85) saturate(.8) brightness(.95) blur(.5px);
 }
 
-/* Hero con foto en vez de vídeo */
 .hero__image {
     position: absolute;
     top: 0;
@@ -577,16 +587,15 @@ label:not([for="acceptance"]) {
         text-align: center;
 
         & h1 {
-            font-family: "Inter", sans-serif;
-            font-weight: 400;
+            font: var(--font-h2-light);
         }
     }
 }
 
 .hero__tag {
-    font-weight: 600;
+    font: var(--font-nav);
     text-transform: uppercase;
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-wide);
 }
 
 /* Filters */
@@ -605,11 +614,11 @@ label:not([for="acceptance"]) {
 .filters__pill {
     display: inline-block;
     padding: var(--size-xs) var(--size-md);
-    font: 400 clamp(15px, 1.5vw, 20px) "Inter", sans-serif;
+    font: var(--font-pill);
     text-transform: uppercase;
     white-space: nowrap;
     border: .0625rem solid currentColor;
-    border-radius: 6.25rem;
+    border-radius: var(--radius-pill);
     transition: background-color 200ms, color 200ms;
 
     &:hover,
@@ -665,16 +674,13 @@ label:not([for="acceptance"]) {
 }
 
 .products__word {
-    font: var(--font-h1);
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.04em;
+    font: var(--font-display);
+    letter-spacing: var(--tracking-tight);
     opacity: 75%;
 
-    /* Modificador: título de sección ("forever favorites") */
+    /* Sección "forever favorites" */
     &.products__word--favorites {
-        font: var(--font-h2);
-        font-weight: 800;
+        font: var(--font-display-sm);
         text-align: center;
         margin-bottom: var(--size-md);
     }
@@ -716,7 +722,7 @@ label:not([for="acceptance"]) {
     gap: .125rem;
 
     & i {
-        font-size: 14px;
+        font-size: var(--size-icon-sm);
     }
 }
 
@@ -781,13 +787,22 @@ label:not([for="acceptance"]) {
     max-width: 40rem;
     text-align: center;
 
+    & h2 {
+        font: var(--font-h2-bold);
+        letter-spacing: var(--tracking-title);
+    }
+
+    & p {
+        font: var(--font-lead);
+    }
+
     &.banner__block--left {
         align-items: start;
         gap: var(--size-sm);
         text-align: left;
 
         & h2 {
-            font-weight: 400;
+            font: var(--font-h2-light);
         }
     }
 }
@@ -828,7 +843,18 @@ label:not([for="acceptance"]) {
         padding: var(--size-sm);
     }
 
+    & h1 {
+        font: var(--font-h1-bold);
+        letter-spacing: var(--tracking-title);
+    }
+
+    & h2 {
+        font: var(--font-h2-bold);
+        letter-spacing: var(--tracking-title);
+    }
+
     & p {
+        font: var(--font-lead);
         max-width: 36rem;
     }
 
@@ -914,6 +940,11 @@ label:not([for="acceptance"]) {
     justify-content: space-between;
     align-items: center;
     gap: var(--size-sm);
+
+    & h2 {
+        font: var(--font-h2-bold);
+        letter-spacing: var(--tracking-title);
+    }
 }
 
 .social__content {
@@ -969,7 +1000,7 @@ label:not([for="acceptance"]) {
 .social__progress {
     flex: 1;
     height: .125rem;
-    background-color: rgba(103, 100, 94, .2);
+    background-color: var(--color-line-light);
 
     &::after {
         content: "";
@@ -1000,8 +1031,7 @@ label:not([for="acceptance"]) {
             bottom: var(--size-md);
             width: 2.75rem;
             height: 2.75rem;
-            font-family: "remixicon";
-            font-size: 20px;
+            font: var(--font-icon);
             color: inherit;
             background-color: transparent;
             border: .0625rem solid currentColor;
@@ -1048,7 +1078,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Note: */
+/* Note */
 .note__block {
     display: flex;
     flex-direction: column;
@@ -1066,18 +1096,20 @@ label:not([for="acceptance"]) {
 }
 
 .note__title {
-    font-family: "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
+    font: var(--font-eyebrow);
+    letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
 }
 
 .note__text {
-    font: var(--font-h4);
-    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-    line-height: 1.6;
+    font: var(--font-quote);
     max-width: 48rem;
+}
+
+.note__signature {
+    display: block;
+    width: clamp(140px, 18vw, 220px);
+    height: auto;
 }
 
 
@@ -1162,10 +1194,9 @@ label:not([for="acceptance"]) {
 }
 
 .footer__title {
-    font: var(--font-p);
-    font-weight: 700;
+    font: var(--font-label);
     text-transform: uppercase;
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-wide);
     margin-bottom: var(--size-sm);
 }
 
@@ -1194,8 +1225,7 @@ label:not([for="acceptance"]) {
     border-top: .0625rem solid var(--color-line);
 
     & small {
-        font: var(--font-p);
-        font-size: 12px;
+        font: var(--font-small);
         opacity: 70%;
     }
 }
