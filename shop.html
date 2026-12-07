@@ -7,45 +7,46 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
-    <title>Shop</title>
+    <title>Crema</title>
 </head>
 
 <body>
     <!------------------- Cabecera ------------------->
-    <header class="header header--overlay header--solid">
+    <header class="header header--overlay">
         <nav>
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
                 <li><a class="menu-link" href="about.html">About</a></li>
 
+
                 <li class="header__logo-item">
-                    <a href="index.html">
+                    <a href="index.html" aria-label="Crema, home">
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
                 <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><a class="menu-link" href="#">Cart (0)</a></li>
+                <li><a class="menu-link" href="#cart">Cart (1)</a></li>
                 <li class="open__menu-item">
-                    <a class="open__menu" href="#popup-menu"><i class="ri-menu-line"></i></a>
+                    <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
                 </li>
             </ul>
+            <!------------------- Popup ------------------->
             <div id="popup-menu">
-                <a class="close-popup" href="#"><i class="ri-close-line"></i></a>
+                <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
-                
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><a class="heading-h2" href="#">Cart (0)</a></li>
+                    <li><a class="heading-h2" href="#cart">Cart (1)</a></li>
                 </ul>
             </div>
             <!------------------- Search ------------------->
-            <div id="search" class="search">
-                <a class="search__overlay" href="#close" aria-label="Close search"></a>
-                <div class="search__panel">
-                    <h2 class="search__title">search</h2>
-                    <a class="search__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
+            <div id="search" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close search"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">search</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
                     <!-- PEC 5: resultados de búsqueda con JavaScript -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
@@ -62,35 +63,85 @@
                     </div>
                 </div>
             </div>
+            <!------------------- Cart ------------------->
+            <div id="cart" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close cart"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">1 item</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
+                    <!-- PEC 5: sumar, restar y calcular el total con JavaScript -->
+                    <div class="cart__item">
+                        <picture class="cart__image">
+                            <source srcset="media/cup15.avif" type="image/avif">
+                            <source srcset="media/cup15.webp" type="image/webp">
+                            <img src="media/cup15.jpg" alt="Cream cup with black cow spots">
+                        </picture>
+                        <div class="cart__info">
+                            <h3 class="cart__name">moo cup</h3>
+                            <p class="cart__variant">cream glaze</p>
+                            <div class="cart__quantity">
+                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                                <span>1</span>
+                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
+                            </div>
+                        </div>
+                        <p class="cart__price">€27.00</p>
+                    </div>
+                    <div class="cart__footer">
+                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
+                        <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
+                        <a href="#" class="btn cart__checkout">Checkout</a>
+                    </div>
+                </div>
+            </div>
+            <!------------------- Cart ------------------->
+            <div id="cart" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close cart"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">1 item</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
+                    <!-- PEC 5: sumar, restar y calcular el total con JavaScript -->
+                    <div class="cart__item">
+                        <picture class="cart__image">
+                            <source srcset="media/cup15.avif" type="image/avif">
+                            <source srcset="media/cup15.webp" type="image/webp">
+                            <img src="media/cup15.jpg" alt="Cream cup with black cow spots">
+                        </picture>
+                        <div class="cart__info">
+                            <h3 class="cart__name">moo cup</h3>
+                            <p class="cart__variant">cream glaze</p>
+                            <div class="cart__quantity">
+                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                                <span>1</span>
+                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
+                            </div>
+                        </div>
+                        <p class="cart__price">€27.00</p>
+                    </div>
+                    <div class="cart__footer">
+                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
+                        <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
+                        <a href="login.html" class="btn cart__checkout">Checkout</a>
+                    </div>
+                </div>
+            </div>
         </nav>
     </header>
     <main>
         <!------------------- Hero ------------------->
         <section class="hero">
-            <div class="hero__background hero__background--small img-radius">
-                <picture class="hero__image">
-                    <source srcset="media/hero-shop.avif" type="image/avif">
-                    <source srcset="media/hero-shop.webp" type="image/webp">
-                    <img src="media/hero-shop.jpg" alt="">
-                </picture>
-                <div class="hero__block hero__block--center block">
-                    <h1 class="heading-h2">Made by hand, for EVERY morning.</h1>
+            <div class="hero__background img-radius">
+                <video class="hero__video" autoplay muted loop playsinline>
+                    <source src="media/hero-home.mp4" type="video/mp4">
+                </video>
+                <div class="hero__block block">
+                    <span class="hero__tag">The morning collection</span>
+                    <h1>Therapy is expensive, get a coffee.</h1>
+                    <a href="shop.html" class="btn btn--outline">Shop now</a>
                 </div>
             </div>
         </section>
-        <!------------------- Filters ------------------->
-        <section class="filters section">
-            <div class="filters__block block">
-                <ul class="filters__list">
-                    <li><a class="filters__pill" href="#">Featured</a></li>
-                    <li><a class="filters__pill" href="#">Mugs</a></li>
-                    <li><a class="filters__pill" href="#">Cups</a></li>
-                    <li><a class="filters__pill" href="#">Sets</a></li>
-                    <li><a class="filters__pill" href="#">Gifts</a></li>
-                    <li><a class="filters__pill" href="#" aria-current="page">Shop all</a></li>
-                </ul>
-            </div>
-        </section>
+
         <!------------------- Products ------------------->
         <section class="products section">
             <div class="products__block block">
@@ -98,134 +149,14 @@
                     <li class="products__card">
                         <a href="pdp.html" class="products__link">
                             <div class="products__head">
-                                <span class="products__word">sun mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup1.avif" type="image/avif">
-                                    <source srcset="media/cup1.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup1.jpg"
-                                        alt="Pink and orange checkered mug held against a white t-shirt">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup1-hover.avif" type="image/avif">
-                                    <source srcset="media/cup1-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup1-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (212)
-                                </p>
-                                <span class="heading-h4">€29.00</span>
-                            </div>
-                            <p>Pink and tangerine checks on a wobbly hand-built mug</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">stripe mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup2.avif" type="image/avif">
-                                    <source srcset="media/cup2.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup2.jpg"
-                                        alt="Cream mug with hand-painted navy stripes">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup2-hover.avif" type="image/avif">
-                                    <source srcset="media/cup2-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup2-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (184)
-                                </p>
-                                <span class="heading-h4">€24.00</span>
-                            </div>
-                            <p>Hand-painted navy stripes on a cream glaze</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">morning mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup3.avif" type="image/avif">
-                                    <source srcset="media/cup3.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup3.jpg"
-                                        alt="Speckled stoneware mug with carved 'good morning' lettering">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup3-hover.avif" type="image/avif">
-                                    <source srcset="media/cup3-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup3-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i>
-                                    (326)
-                                </p>
-                                <span class="heading-h4">€27.00</span>
-                            </div>
-                            <p>Speckled clay with a hand-carved good morning</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">mosaic mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup4.avif" type="image/avif">
-                                    <source srcset="media/cup4.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup4.jpg"
-                                        alt="Cream mug with tiny blue flowers under an espresso machine">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup4-hover.avif" type="image/avif">
-                                    <source srcset="media/cup4-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup4-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (158)
-                                </p>
-                                <span class="heading-h4">€25.00</span>
-                            </div>
-                            <p>Tiny cobalt flowers on a classic cream mug</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                               <span class="products__word">gray mug</span>
+                                <span class="products__word">gray mug</span>
                             </div>
                             <div class="products__image">
                                 <picture>
                                     <source srcset="media/cup5.avif" type="image/avif">
                                     <source srcset="media/cup5.webp" type="image/webp">
                                     <img class="img-radius" src="media/cup5.jpg"
-                                        alt="Three stacked yellow cups with brown polka dots">
+                                        alt="Charcoal grey mug with a latte held in both hands">
                                 </picture>
                                 <picture class="products__hover">
                                     <source srcset="media/cup5-hover.avif" type="image/avif">
@@ -243,96 +174,6 @@
                                 <span class="heading-h4">€26.00</span>
                             </div>
                             <p>Charcoal glaze with a raw clay rim</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                              <span class="products__word">bloom cup</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup6.avif" type="image/avif">
-                                    <source srcset="media/cup6.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup6.jpg"
-                                        alt="Charcoal grey mug with a latte held in both hands">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup6-hover.avif" type="image/avif">
-                                    <source srcset="media/cup6-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup6-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (143)
-                                </p>
-                                <span class="heading-h4">€26.00</span>
-                            </div>
-                           <p>Rust bloom with red flecks on a white glaze, no handle</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">vichy mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup7.avif" type="image/avif">
-                                    <source srcset="media/cup7.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup7.jpg"
-                                        alt="Blue checkered stoneware cup with a cappuccino">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup7-hover.avif" type="image/avif">
-                                    <source srcset="media/cup7-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup7-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-line"></i>
-                                    (88)
-                                </p>
-                                <span class="heading-h4">€22.00</span>
-                            </div>
-                            <p>Soft blue checks on raw stoneware.</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">daisy mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup8.avif" type="image/avif">
-                                    <source srcset="media/cup8.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup8.jpg"
-                                        alt="Wavy cream mug with hand-painted blue daisies">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup8-hover.avif" type="image/avif">
-                                    <source srcset="media/cup8-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup8-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i>
-                                    (241)
-                                </p>
-                                <span class="heading-h4">€27.00</span>
-                            </div>
-                            <p>Wavy rim with hand-painted blue daisies</p>
                         </a>
                     </li>
                     <li class="products__card">
@@ -368,66 +209,6 @@
                     <li class="products__card">
                         <a href="pdp.html" class="products__link">
                             <div class="products__head">
-                                <span class="products__word">earth cup</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup10.avif" type="image/avif">
-                                    <source srcset="media/cup10.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup10.jpg"
-                                        alt="Rustic brown cup with saucer and latte art">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup10-hover.avif" type="image/avif">
-                                    <source srcset="media/cup10-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup10-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i>
-                                    (67)
-                                </p>
-                                <span class="heading-h4">€32.00</span>
-                            </div>
-                            <p>Rustic brown glaze with a matching saucer</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">cherry cup</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup11.avif" type="image/avif">
-                                    <source srcset="media/cup11.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup11.jpg"
-                                        alt="Glossy red mug with a scalloped ring handle">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup11-hover.avif" type="image/avif">
-                                    <source srcset="media/cup11-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup11-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (203)
-                                </p>
-                                <span class="heading-h4">€28.00</span>
-                            </div>
-                            <p>Glossy tomato red with a scalloped ring handle</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
                                 <span class="products__word">mocha cup</span>
                             </div>
                             <div class="products__image">
@@ -455,66 +236,51 @@
                             <p>Dimpled cocoa glaze, no handle, made for espresso</p>
                         </a>
                     </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">candy mug</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup13.avif" type="image/avif">
-                                    <source srcset="media/cup13.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup13.jpg"
-                                        alt="Charcoal grey mug with a latte held in both hands">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup13-hover.avif" type="image/avif">
-                                    <source srcset="media/cup13-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup13-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-half-fill"></i>
-                                    (188)
-                                </p>
-                                <span class="heading-h4">€23.00</span>
-                            </div>
-                            <p>Hand-painted rainbow stripes, sized for a flat white</p>
-                        </a>
-                    </li>
-                    <li class="products__card">
-                        <a href="pdp.html" class="products__link">
-                            <div class="products__head">
-                                <span class="products__word">cloud cup</span>
-                            </div>
-                            <div class="products__image">
-                                <picture>
-                                    <source srcset="media/cup14.avif" type="image/avif">
-                                    <source srcset="media/cup14.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup14.jpg"
-                                        alt="Glossy red mug with a scalloped ring handle">
-                                </picture>
-                                <picture class="products__hover">
-                                    <source srcset="media/cup14-hover.avif" type="image/avif">
-                                    <source srcset="media/cup14-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup14-hover.jpg" alt="">
-                                </picture>
-                            </div>
-                            <div class="products__info">
-                                <p class="products__rating">
-                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
-                                        class="ri-star-fill"></i>
-                                    (152)
-                                </p>
-                                <span class="heading-h4">€28.00</span>
-                            </div>
-                            <p>Wavy cream cup, no handles</p>
-                        </a>
-                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!------------------- Banner ------------------->
+        <section class="banner section">
+            <div class="banner__background img-radius">
+                <picture>
+                    <source srcset="media/banner-index.avif" type="image/avif">
+                    <source srcset="media/banner-index.webp" type="image/webp">
+                    <img class="banner__image" src="media/banner-index.jpg" alt="">
+                </picture>
+                <div class="banner__block block">
+                    <h2>made slowly, loved daily</h2>
+                    <p>At Crema, every mug is shaped, glazed and fired by hand in small batches.
+                        No two are ever the same, just like your mornings. Pieces made to be held,
+                        used and reached for every day, from the first coffee to the last tea.</p>
+                    <a href="shop.html" class="btn btn--outline">Shop crema</a>
+                </div>
+            </div>
+        </section>
+
+        <!------------------- CTA ------------------->
+        <section class="cta section">
+            <div class="cta__block cta__block--compact block img-radius">
+                <div class="cta__content">
+                    <h2>hold it close</h2>
+                    <p>Our pinched mug is shaped to sit in both hands, keeping your coffee warm
+                        while you take the morning slowly. Raw clay outside, glossy glaze inside.</p>
+                    <a href="pdp.html" class="btn btn--outline">Pinched mug</a>
+                </div>
+                <div class="cta__image">
+                    <picture>
+                        <source srcset="media/cta-index.avif" type="image/avif">
+                        <source srcset="media/cta-index.webp" type="image/webp">
+                        <img src="media/cta-index.jpg" alt="Hands holding a pinched stoneware mug of coffee">
+                    </picture>
+                </div>
+            </div>
+        </section>
+        <!------------------- Products ------------------->
+        <section class="products section">
+            <div class="products__block block">
+                <h2 class="products__word products__word--favorites">forever favorites</h2>
+                <ul class="products__content">
                     <li class="products__card">
                         <a href="pdp.html" class="products__link">
                             <div class="products__head">
@@ -545,33 +311,195 @@
                             <p>Black cow spots on a cream glaze, wavy handle</p>
                         </a>
                     </li>
+                    <li class="products__card">
+                        <a href="pdp.html" class="products__link">
+                            <div class="products__head">
+                                <span class="products__word">vichy mug</span>
+                            </div>
+                            <div class="products__image">
+                                <picture>
+                                    <source srcset="media/cup7.avif" type="image/avif">
+                                    <source srcset="media/cup7.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup7.jpg"
+                                        alt="Blue checkered stoneware cup with a cappuccino">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cup7-hover.avif" type="image/avif">
+                                    <source srcset="media/cup7-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup7-hover.jpg" alt="">
+                                </picture>
+                            </div>
+                            <div class="products__info">
+                                <p class="products__rating">
+                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-line"></i>
+                                    (88)
+                                </p>
+                                <span class="heading-h4">€22.00</span>
+                            </div>
+                            <p>Soft blue checks on raw stoneware.</p>
+                        </a>
+                    </li>
+                    <li class="products__card">
+                        <a href="pdp.html" class="products__link">
+                            <div class="products__head">
+                                <span class="products__word">earth cup</span>
+                            </div>
+                            <div class="products__image">
+                                <picture>
+                                    <source srcset="media/cup10.avif" type="image/avif">
+                                    <source srcset="media/cup10.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup10.jpg"
+                                        alt="Rustic brown cup with saucer and latte art">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cup10-hover.avif" type="image/avif">
+                                    <source srcset="media/cup10-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup10-hover.jpg" alt="">
+                                </picture>
+                            </div>
+                            <div class="products__info">
+                                <p class="products__rating">
+                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i>
+                                    (67)
+                                </p>
+                                <span class="heading-h4">€32.00</span>
+                            </div>
+                            <p>Rustic brown glaze with a matching saucer</p>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </section>
+
+        <!------------------- Banner ------------------->
+        <section class="banner section">
+            <div class="banner__background banner__background--top img-radius">
+                <picture>
+                    <source srcset="media/banner1-index.avif" type="image/avif">
+                    <source srcset="media/banner1-index.webp" type="image/webp">
+                    <img class="banner__image" src="media/banner1-index.jpg" alt="">
+                </picture>
+                <div class="banner__block banner__block--left">
+                    <h2>Glazed for every shelf.</h2>
+                    <a href="shop.html" class="btn btn--outline">Shop all mugs</a>
+                </div>
+            </div>
+        </section>
+
+        <!------------------- Social ------------------->
+        <section class="social section">
+            <div class="social__block block img-radius">
+                <div class="social__head">
+                    <h2>you + crema</h2>
+                    <a href="https://www.instagram.com/" class="btn btn--outline">Find us on social</a>
+                </div>
+                <ul class="social__content">
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social-index.avif" type="image/avif">
+                            <source srcset="media/social-index.webp" type="image/webp">
+                            <img src="media/social-index.jpg" alt="Morning coffee in a Crema mug by the window">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social9-index.avif" type="image/avif">
+                            <source srcset="media/socia9l-index.webp" type="image/webp">
+                            <img src="media/social9-index.jpg" alt="Hands holding a speckled ceramic cup">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social1-index.avif" type="image/avif">
+                            <source srcset="media/social1-index.webp" type="image/webp">
+                            <img src="media/social1-index.jpg" alt="Latte art in a striped mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social8-index.avif" type="image/avif">
+                            <source srcset="media/social8-index.webp" type="image/webp">
+                            <img src="media/social8-index.jpg" alt="Stacked Crema mugs on a kitchen shelf">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social2-index.avif" type="image/avif">
+                            <source srcset="media/social2-index.webp" type="image/webp">
+                            <img src="media/social2-index.jpg" alt="Breakfast in bed with a ceramic mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social7-index.avif" type="image/avif">
+                            <source srcset="media/social7-index.webp" type="image/webp">
+                            <img src="media/social7-index.jpg" alt="Matcha in a pistachio green mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social3-index.avif" type="image/avif">
+                            <source srcset="media/social3-index.webp" type="image/webp">
+                            <img src="media/social3-index.jpg" alt="Matcha in a pistachio green mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social6-index.avif" type="image/avif">
+                            <source srcset="media/social6-index.webp" type="image/webp">
+                            <img src="media/social6-index.jpg" alt="Matcha in a pistachio green mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social4-index.avif" type="image/avif">
+                            <source srcset="media/social4-index.webp" type="image/webp">
+                            <img src="media/social4-index.jpg" alt="Matcha in a pistachio green mug">
+                        </picture>
+                    </li>
+                    <li class="social__card">
+                        <picture>
+                            <source srcset="media/social5-index.avif" type="image/avif">
+                            <source srcset="media/social5-index.webp" type="image/webp">
+                            <img src="media/social5-index.jpg" alt="Matcha in a pistachio green mug">
+                        </picture>
+                    </li>
+                </ul>
+                <div class="social__controls">
+                    <div class="social__progress"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!------------------- Footer ------------------->
     <footer class="footer">
         <div class="footer__block">
-            <div class="logo footer__logo"></div>
+            <div class="logo footer__logo" role="img" aria-label="Crema"></div>
+
             <div class="footer__content">
+                <!-- PEC 5: validación y envío del formulario con JavaScript -->
                 <form class="footer__newsletter">
                     <p>Join the club for slow mornings.</p>
                     <p>New drops, studio stories and restock alerts, straight to your inbox.</p>
                     <div class="footer__field">
-                        <input type="email" placeholder="Email address" required>
+                        <input type="email" placeholder="Email address" aria-label="Email address" required>
                         <button type="submit" class="btn">Subscribe</button>
                     </div>
                     <p class="footer__note">By signing up, you agree to our <a href="#">Privacy Policy</a>.</p>
                 </form>
 
-                <nav class="footer__links">
+                <nav class="footer__links" aria-label="Footer">
                     <div class="footer__col">
                         <h4 class="footer__title">Navigate</h4>
                         <ul>
                             <li><a href="shop.html">Shop</a></li>
                             <li><a href="about.html">About</a></li>
-                           
                         </ul>
                     </div>
                     <div class="footer__col">
