@@ -17,32 +17,55 @@
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
                 <li><a class="menu-link" href="about.html">About</a></li>
-                <li><a class="menu-link" href="futures.html">Futures</a></li>
+
 
                 <li class="header__logo-item">
                     <a href="index.html" aria-label="Crema, home">
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
-                <li><a class="menu-link" href="#">Search</a></li>
+                <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
                 <li><a class="menu-link" href="#">Cart (0)</a></li>
                 <li class="open__menu-item">
                     <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
                 </li>
             </ul>
+            <!------------------- Popup ------------------->
             <div id="popup-menu">
                 <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
-                    <li><a class="heading-h2" href="futures.html">Futures</a></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
                     <li><a class="heading-h2" href="#">Cart (0)</a></li>
                 </ul>
             </div>
+            <!------------------- Search ------------------->
+            <div id="search" class="search">
+                <a class="search__overlay" href="#close" aria-label="Close search"></a>
+                <div class="search__panel">
+                    <h2 class="search__title">search</h2>
+                    <a class="search__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
+                    <!-- PEC 5: resultados de búsqueda con JavaScript -->
+                    <form class="search__form" action="shop.html" method="get" role="search">
+                        <label for="search-input">Search</label>
+                        <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
+                    </form>
+                    <div class="search__suggestions">
+                        <p class="search__label">suggestions:</p>
+                        <ul class="search__list">
+                            <li><a href="pdp.html">moo cup</a></li>
+                            <li><a href="pdp.html">morning mug</a></li>
+                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="shop.html">sets &amp; gifts</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </nav>
     </header>
+
 
     <main>
         <!------------------- Hero ------------------->
@@ -177,7 +200,7 @@
 
         <!------------------- CTA ------------------->
         <section class="cta section">
-            <div class="cta__block block img-radius">
+            <div class="cta__block cta__block--compact block img-radius">
                 <div class="cta__content">
                     <h2>hold it close</h2>
                     <p>Our pinched mug is shaped to sit in both hands, keeping your coffee warm
@@ -198,7 +221,7 @@
             <div class="products__block block">
                 <h2 class="products__word products__word--favorites">forever favorites</h2>
                 <ul class="products__content">
-                   <li class="products__card">
+                    <li class="products__card">
                         <a href="pdp.html" class="products__link">
                             <div class="products__head">
                                 <span class="products__word">moo cup</span>
@@ -417,7 +440,6 @@
                         <ul>
                             <li><a href="shop.html">Shop</a></li>
                             <li><a href="about.html">About</a></li>
-                            <li><a href="futures.html">Futures</a></li>
                         </ul>
                     </div>
                     <div class="footer__col">

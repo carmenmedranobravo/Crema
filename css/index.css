@@ -10,9 +10,15 @@
     --color-white: #FFFFFF;
     --color-header-text: #67645E;
     --color-burgundy: #6B2A2A;
+    --color-search: #d0cfcb;
     --color-line: rgba(103, 100, 94, .3);
     --color-line-light: rgba(103, 100, 94, .2);
     --color-scanline: rgba(246, 242, 236, .05);
+    --color-overlay: rgba(26, 26, 26, .6);
+
+    /* Relleno del botón al pasar el ratón (se cambia en fondos oscuros) */
+    --btn-hover-bg: var(--color-header-text);
+    --btn-hover-text: var(--color-background);
 
     /* Sizes */
     --size-xxs: 8px;
@@ -23,6 +29,16 @@
     --size-lg: 64px;
 
     --size-canvas: 1440px;
+    --size-cta: clamp(36rem, 75vh, 48rem);
+    --size-banner: 44rem;
+    --size-banner-sm: 32rem;
+    --size-banner-mobile: 28rem;
+    --size-banner-sm-mobile: 20rem;
+    --size-hero: 50rem;
+    --size-hero-sm: 36rem;
+    --size-hero-mobile: 32rem;
+    --size-hero-sm-mobile: 24rem;
+    --size-search: 36rem;
 
     /* Icons */
     --size-icon-sm: 14px;
@@ -196,7 +212,7 @@ a,
     white-space: nowrap;
     cursor: pointer;
     border: none;
-    transition: opacity 250ms, border 250ms;
+    transition: opacity 250ms, background-color 250ms, border-color 250ms, color 250ms;
 
     &.btn--dark {
         background-color: var(--color-text);
@@ -218,6 +234,14 @@ a,
         background-color: transparent;
         color: inherit;
         border: .0625rem solid currentColor;
+
+        /* Se rellena al pasar el ratón, como los filtros */
+        &:hover {
+            opacity: 100%;
+            background-color: var(--btn-hover-bg);
+            border-color: var(--btn-hover-bg);
+            color: var(--btn-hover-text);
+        }
     }
 
     &:hover {
@@ -329,10 +353,6 @@ label:not([for="acceptance"]) {
 
     &>nav {
         flex: 1 1 0;
-
-        @media (max-width: 48rem) {
-            flex: none;
-        }
     }
 
     &.header--overlay {
@@ -473,7 +493,8 @@ label:not([for="acceptance"]) {
     position: fixed;
     width: 100vw;
     height: 100vh;
-    background-color: var(--color-white);
+    background-color: var(--color-text);
+    color: var(--color-background);
     top: 0;
     left: 0;
     display: none;
@@ -499,6 +520,114 @@ label:not([for="acceptance"]) {
     font-size: var(--size-icon-xl);
 }
 
+/* Search */
+.search {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    visibility: hidden;
+    transition: visibility 0s 400ms;
+
+    &:target {
+        visibility: visible;
+        transition-delay: 0s;
+
+        & .search__overlay {
+            opacity: 100%;
+        }
+
+        & .search__panel {
+            transform: translateX(0);
+        }
+    }
+}
+
+/* Fondo oscuro: al pulsarlo se cierra */
+.search__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    transition: opacity 400ms;
+}
+
+/* Panel que entra desde la derecha */
+.search__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100%, var(--size-search));
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-md);
+    padding: var(--size-sm) var(--size-md);
+    overflow-y: auto;
+    background-color: var(--color-white);
+    color: var(--color-header-text);
+    transform: translateX(100%);
+    transition: transform 400ms ease;
+
+    @media (max-width: 48rem) {
+        padding: var(--size-sm);
+    }
+}
+
+.search__title {
+    font: var(--font-h3-bold);
+    text-align: center;
+}
+
+.search__close {
+    position: absolute;
+    top: var(--size-sm);
+    right: var(--size-sm);
+    font-size: var(--size-icon-md);
+}
+
+.search__form input {
+    width: 100%;
+    border-radius: var(--radius-small);
+    font: var(--font-p);
+    background-color: var(--color-search);
+    color: var(--color-text);
+
+    &::placeholder {
+        color: var(--color-header-text);
+        opacity: 100%;
+    }
+}
+.search__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+}
+
+.search__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xxs);
+
+    & a {
+        font: var(--font-h4);
+        transition: opacity 200ms;
+
+        &:hover {
+            opacity: 70%;
+        }
+    }
+}
+
+.search__label {
+    font: var(--font-label);
+}
+
 /* Hero */
 .hero {
     width: 100%;
@@ -511,7 +640,7 @@ label:not([for="acceptance"]) {
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 90vh;
+    height: var(--size-hero);
     padding: var(--size-md);
     display: flex;
     flex-direction: column;
@@ -521,7 +650,7 @@ label:not([for="acceptance"]) {
     border-radius: var(--radius-large);
 
     @media (max-width: 48rem) {
-        min-height: 60vh;
+        height: var(--size-hero-mobile);
         padding: var(--size-sm);
     }
 
@@ -540,11 +669,11 @@ label:not([for="acceptance"]) {
 
     /* Hero bajo con el texto centrado */
     &.hero__background--small {
-        min-height: 60vh;
+        height: var(--size-hero-sm);
         justify-content: center;
 
         @media (max-width: 48rem) {
-            min-height: 40vh;
+            height: var(--size-hero-sm-mobile);
         }
     }
 }
@@ -576,6 +705,8 @@ label:not([for="acceptance"]) {
 }
 
 .hero__block {
+    --btn-hover-bg: var(--color-background);
+    --btn-hover-text: var(--color-text);
     position: relative;
     z-index: 2;
     display: flex;
@@ -626,7 +757,7 @@ label:not([for="acceptance"]) {
     &.filters__pill--active {
         background-color: var(--color-header-text);
         border-color: var(--color-header-text);
-        color: var(--color-white);
+        color: var(--color-background);
     }
 }
 
@@ -739,16 +870,16 @@ label:not([for="acceptance"]) {
 .banner__background {
     position: relative;
     overflow: hidden;
-    min-height: 75vh;
+    height: var(--size-banner);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--size-md);
-    color: var(--color-white);
+    color: var(--color-background);
     background-color: var(--color-text);
 
     @media (max-width: 48rem) {
-        min-height: 60vh;
+        height: var(--size-banner-mobile);
         padding: var(--size-sm);
     }
 
@@ -763,19 +894,29 @@ label:not([for="acceptance"]) {
     &.banner__background--top {
         align-items: start;
         justify-content: start;
-        min-height: 50vh;
+        height: var(--size-banner-sm);
 
         @media (max-width: 48rem) {
-            min-height: 40vh;
+            height: var(--size-banner-sm-mobile);
         }
     }
 
-    /* Foto clara con texto oscuro */
+    /* Banner alto con el texto arriba a la izquierda */
     &.banner__background--light {
-        color: var(--color-header-text);
+        height: var(--size-banner);
+
+        @media (max-width: 48rem) {
+            height: var(--size-banner-mobile);
+        }
 
         & .banner__image {
-            filter: none;
+            object-position: top;
+        }
+
+        /* Texto en una línea, con el botón pegado debajo */
+        & .banner__block {
+            max-width: none;
+            gap: var(--size-xs);
         }
     }
 }
@@ -789,6 +930,8 @@ label:not([for="acceptance"]) {
 }
 
 .banner__block {
+    --btn-hover-bg: var(--color-background);
+    --btn-hover-text: var(--color-text);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -833,21 +976,21 @@ label:not([for="acceptance"]) {
 .cta__block {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: 75vh;
+    height: var(--size-cta);
     overflow: hidden;
     background-color: var(--color-background);
     color: var(--color-header-text);
 
     @media (max-width: 48rem) {
         grid-template-columns: 1fr;
+        height: auto;
     }
 
-    /* Modificador: ocupa toda la pantalla */
     &.cta__block--full {
+        height: auto;
         min-height: calc(100vh - var(--size-xs));
     }
 
-    /* Imagen y contenido en dos cajas separadas */
     &.cta__block--split {
         gap: var(--size-md);
         background-color: transparent;
@@ -901,6 +1044,9 @@ label:not([for="acceptance"]) {
 }
 
 .cta__image {
+    min-height: 0;
+    overflow: hidden;
+
     @media (max-width: 48rem) {
         order: -1;
         aspect-ratio: 4 / 5;
@@ -943,6 +1089,57 @@ label:not([for="acceptance"]) {
     }
 }
 
+/* CTA con pestañas: cada categoría muestra su foto y su texto (About) */
+.cta__image--stack,
+.cta__texts {
+    display: grid;
+}
+
+.cta__photo,
+.cta__text {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 400ms;
+
+    /* La primera se ve por defecto */
+    &:first-child {
+        opacity: 100%;
+    }
+}
+
+.cta__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-md);
+}
+
+.cta__block--tabs {
+
+    /* Al pasar por una categoría se oculta la de por defecto */
+    &:has(.cta__item:is(:hover, :focus-within)) {
+
+        & .cta__photo,
+        & .cta__text {
+            opacity: 0;
+        }
+
+        & .cta__link--active {
+            opacity: 60%;
+        }
+    }
+
+    /* Y se muestra la que corresponde a la categoría */
+    &:has(.cta__item:nth-child(1):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(1),
+    &:has(.cta__item:nth-child(2):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(2),
+    &:has(.cta__item:nth-child(3):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(3) {
+        opacity: 100%;
+    }
+
+    & .cta__link:hover {
+        opacity: 100%;
+    }
+}
+
 /* Form */
 .form {
     display: flex;
@@ -951,6 +1148,10 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     width: 100%;
     max-width: 48rem;
+
+    & .btn {
+        margin-top: var(--size-sm);
+    }
 }
 
 .form__field {
@@ -968,7 +1169,7 @@ label:not([for="acceptance"]) {
     flex-direction: column;
     align-items: center;
     gap: var(--size-sm);
-    margin-top: var(--size-sm);
+    margin-top: 0;
 
     & a {
         text-decoration: underline;
@@ -1186,6 +1387,11 @@ label:not([for="acceptance"]) {
 
     & .social__card img {
         aspect-ratio: 4 / 5;
+    }
+
+    /* Sin flechas: no es un carrusel */
+    &::scroll-button(*) {
+        content: none;
     }
 }
 
