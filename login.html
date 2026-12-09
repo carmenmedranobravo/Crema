@@ -9,6 +9,7 @@
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
     <title>Login</title>
 </head>
+
 <body>
     <!------------------- Cabecera ------------------->
     <header class="header header--overlay header--solid">
@@ -17,8 +18,9 @@
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
                 <li><a class="menu-link" href="about.html">About</a></li>
 
+
                 <li class="header__logo-item">
-                    <a href="index.html">
+                    <a href="index.html" aria-label="Crema, home">
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
@@ -26,15 +28,15 @@
                 <li><a class="menu-link" href="login.html">Account</a></li>
                 <li><a class="menu-link" href="#cart">Cart (1)</a></li>
                 <li class="open__menu-item">
-                    <a class="open__menu" href="#popup-menu"><i class="ri-menu-line"></i></a>
+                    <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
                 </li>
             </ul>
+            <!------------------- Popup ------------------->
             <div id="popup-menu">
-                <a class="close-popup" href="#"><i class="ri-close-line"></i></a>
+                <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
-                
                     <li><a class="heading-h2" href="login.html">Account</a></li>
                     <li><a class="heading-h2" href="#cart">Cart (1)</a></li>
                 </ul>
@@ -95,9 +97,9 @@
         </nav>
     </header>
     <main>
- <!------------------- Login ------------------->
+        <!------------------- Login ------------------->
         <section class="cta cta--page section">
-           <div class="cta__block block img-radius">
+            <div class="cta__block block img-radius">
                 <div class="cta__image">
                     <picture>
                         <source srcset="media/login.avif" type="image/avif">
@@ -110,11 +112,13 @@
                     <form class="form" action="#" method="post">
                         <div class="form__field">
                             <label for="email">Email</label>
-                            <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+                            <input id="email" name="email" type="email" placeholder="Email" autocomplete="email"
+                                required>
                         </div>
                         <div class="form__field">
                             <label for="password">Password</label>
-                            <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                            <input id="password" name="password" type="password" placeholder="Password"
+                                autocomplete="current-password" required>
                         </div>
                         <button class="btn btn--outline" type="submit">Sign in</button>
                     </form>
@@ -128,7 +132,7 @@
     </main>
 
 
-        <!------------------- Footer ------------------->
+    <!------------------- Footer ------------------->
     <footer class="footer">
         <div class="footer__block">
             <div class="logo footer__logo" role="img" aria-label="Crema"></div>
@@ -151,7 +155,7 @@
                         <ul>
                             <li><a href="shop.html">Shop</a></li>
                             <li><a href="about.html">About</a></li>
-                        
+
                         </ul>
                     </div>
                     <div class="footer__col">
@@ -187,4 +191,5 @@
         </div>
     </footer>
 </body>
+
 </html>
