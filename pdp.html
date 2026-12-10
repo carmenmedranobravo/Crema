@@ -71,24 +71,26 @@
                     <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
                     <!-- con javascript calcular la cantidad de producto -->
                     <div class="cart__item">
-                        <picture class="cart__image">
-                            <source srcset="media/cup1.avif" type="image/avif">
-                            <source srcset="media/cup1.webp" type="image/webp">
-                            <img src="media/cup1.jpg" alt="Pink and orange checkered mug">
-                        </picture>
+                        <a href="pdp.html" class="cart__link" aria-label="View moo cup">
+                            <picture class="cart__image">
+                                <source srcset="media/cup1.avif" type="image/avif">
+                                <source srcset="media/cup1.webp" type="image/webp">
+                                <img src="media/cup1.jpg" alt="Cream cup with black cow spots">
+                            </picture>
+                        </a>
                         <div class="cart__info">
-                            <h3 class="cart__name">sun mug</h3>
-                            <p class="cart__variant">tangerine</p>
+                            <h3 class="cart__name">moo cup</h3>
+                            <p class="cart__variant">cream glaze</p>
                             <div class="cart__quantity">
                                 <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
                                 <span>1</span>
                                 <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
                             </div>
                         </div>
-                        <p class="cart__price">€29.00</p>
+                        <p class="cart__price">€27.00</p>
                     </div>
                     <div class="cart__footer">
-                        <p class="cart__subtotal">subtotal <strong>€29.00</strong></p>
+                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
                         <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
                         <a href="login.html" class="btn cart__checkout">Checkout</a>
                     </div>
@@ -96,6 +98,7 @@
             </div>
         </nav>
     </header>
+
     <main>
         <!------------------- PDP ------------------->
         <section class="pdp section">
@@ -107,18 +110,6 @@
                             <source srcset="media/cup1.webp" type="image/webp">
                             <img src="media/cup1.jpg" alt="Sun mug in tangerine with pink and orange checks">
                         </picture>
-                        <picture class="pdp__photo">
-                            <source srcset="media/cup1-pdp2.avif" type="image/avif">
-                            <source srcset="media/cup1-pdp2.webp" type="image/webp">
-                            <img src="media/cup1-pdp2.jpg"
-                                alt="Two stacked sun mugs in cherry with pink and red checks">
-                        </picture>
-                        <picture class="pdp__photo">
-                            <source srcset="media/cup1-pdp3.avif" type="image/avif">
-                            <source srcset="media/cup1-pdp3.webp" type="image/webp">
-                            <img src="media/cup1-pdp3.jpg"
-                                alt="Three sun mugs in cocoa with white and brown checks on a shelf">
-                        </picture>
                     </div>
                     <picture>
                         <source srcset="media/cup1-hover.avif" type="image/avif">
@@ -126,9 +117,9 @@
                         <img src="media/cup1-hover.jpg" alt="Sun mug filled with coffee on a table">
                     </picture>
                     <picture>
-                        <source srcset="media/cup1-detail.avif" type="image/avif">
-                        <source srcset="media/cup1-detail.webp" type="image/webp">
-                        <img src="media/cup1-detail.jpg" alt="Close-up of the hand-painted checks">
+                        <source srcset="media/cup1-pdp.avif" type="image/avif">
+                        <source srcset="media/cup1-pdp.webp" type="image/webp">
+                        <img src="media/cup1-pdp.jpg" alt="Close-up of the hand-painted checks">
                     </picture>
                 </div>
 
@@ -137,23 +128,13 @@
                         <p class="products__rating">
                             <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
-                            (212)
+                            (231)
                         </p>
-                        <h1 class="pdp__name">sun mug</h1>
-                        <p class="pdp__price">€29.00</p>
+                        <h1 class="pdp__name">moo cup</h1>
+                        <p class="pdp__price">€27.00</p>
                     </div>
-                    <p class="pdp__text">Pink and tangerine checks painted by hand on a wobbly, hand-built mug with
-                        a chunky handle. Made in small batches, so no two checks ever line up the same.</p>
-
-                    <fieldset class="pdp__options">
-                        <legend>Glaze</legend>
-                        <input id="glaze-tangerine" type="radio" name="glaze" value="tangerine" checked>
-                        <label class="filters__pill" for="glaze-tangerine">Tangerine</label>
-                        <input id="glaze-cherry" type="radio" name="glaze" value="cherry">
-                        <label class="filters__pill" for="glaze-cherry">Cherry</label>
-                        <input id="glaze-cocoa" type="radio" name="glaze" value="cocoa">
-                        <label class="filters__pill" for="glaze-cocoa">Cocoa</label>
-                    </fieldset>
+                    <p class="pdp__text">Black cow spots painted by hand on a cream-glazed, wobbly mug with a wavy
+                        handle. Hand-built in small batches, so no two spots ever land in the same place.</p>
 
                     <div class="pdp__buy">
                         <div class="cart__quantity">
@@ -161,23 +142,23 @@
                             <span>1</span>
                             <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
                         </div>
-                        <a href="#cart" class="btn cart__checkout">Add to cart · €29.00</a>
+                        <a href="#cart" class="btn cart__checkout">Add to cart · €27.00</a>
                     </div>
 
                     <div>
                         <details class="pdp__details" open>
                             <summary>Details</summary>
-                            <p>Stoneware clay, 350 ml. Hand-built and glazed in our studio, then fired at
-                                1240 °C. Each piece is one of a kind.</p>
+                            <p>Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each
+                                piece is one of a kind.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Care</summary>
-                            <p>Dishwasher and microwave safe. Hand washing keeps the glaze glossy for longer.</p>
+                            <p>Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each
+                                piece is one of a kind.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Shipping</summary>
-                            <p>Free shipping on orders over €50. Wrapped in recycled paper and shipped in 2–4
-                                working days.</p>
+                            <p>Packed with care and shipped in 2-4 working days. Free shipping on orders over €50..</p>
                         </details>
                     </div>
                 </div>
@@ -283,7 +264,7 @@
         </section>
     </main>
 
-   <!------------------- Footer ------------------->
+    <!------------------- Footer ------------------->
     <footer class="footer">
         <div class="footer__block">
             <div class="logo footer__logo" role="img" aria-label="Crema"></div>

@@ -12,7 +12,7 @@
 
 <body>
     <!------------------- Cabecera ------------------->
-   <header class="header header--overlay">
+    <header class="header header--overlay">
         <nav>
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
@@ -69,13 +69,15 @@
                 <div class="drawer__panel">
                     <h2 class="drawer__title">1 item</h2>
                     <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
-                      <!-- con javascript calcular la cantidad de producto -->
+                    <!-- con javascript calcular la cantidad de producto -->
                     <div class="cart__item">
-                        <picture class="cart__image">
-                            <source srcset="media/cup15.avif" type="image/avif">
-                            <source srcset="media/cup15.webp" type="image/webp">
-                            <img src="media/cup15.jpg" alt="Cream cup with black cow spots">
-                        </picture>
+                        <a href="pdp.html" class="cart__link" aria-label="View moo cup">
+                            <picture class="cart__image">
+                                <source srcset="media/cup1.avif" type="image/avif">
+                                <source srcset="media/cup1.webp" type="image/webp">
+                                <img src="media/cup1.jpg" alt="Cream cup with black cow spots">
+                            </picture>
+                        </a>
                         <div class="cart__info">
                             <h3 class="cart__name">moo cup</h3>
                             <p class="cart__variant">cream glaze</p>
@@ -195,15 +197,15 @@
                             </div>
                             <div class="products__image">
                                 <picture>
-                                    <source srcset="media/cup15.avif" type="image/avif">
-                                    <source srcset="media/cup15.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup15.jpg"
+                                    <source srcset="media/cup1.avif" type="image/avif">
+                                    <source srcset="media/cup1.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup1.jpg"
                                         alt="Dimpled brown cup under an espresso machine">
                                 </picture>
                                 <picture class="products__hover">
-                                    <source srcset="media/cup15-hover.avif" type="image/avif">
-                                    <source srcset="media/cup15-hover.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cup15-hover.jpg" alt="">
+                                    <source srcset="media/cup1-hover.avif" type="image/avif">
+                                    <source srcset="media/cup1-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup1-hover.jpg" alt="">
                                 </picture>
                             </div>
                             <div class="products__info">
@@ -277,9 +279,9 @@
                         </div>
                     </div>
                     <ul class="cta__list">
-                        <li class="cta__item"><a  class="cta__link cta__link--active">everyday mugs</a></li>
-                        <li class="cta__item"><a  class="cta__link">espresso cups</a></li>
-                        <li class="cta__item"><a  class="cta__link">sets &amp; gifts</a></li>
+                        <li class="cta__item"><a class="cta__link cta__link--active">everyday mugs</a></li>
+                        <li class="cta__item"><a class="cta__link">espresso cups</a></li>
+                        <li class="cta__item"><a class="cta__link">sets &amp; gifts</a></li>
                     </ul>
                 </div>
             </div>
