@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
+    <title>Crema</title>
+</head>
+
+<body>
+    <!------------------- Cabecera ------------------->
+    <header class="header header--overlay">
+        <nav>
+            <ul class="header__nav">
+                <li><a class="menu-link" href="shop.html">Shop</a></li>
+                <li><a class="menu-link" href="about.html">About</a></li>
+
+
+                <li class="header__logo-item">
+                    <a href="index.html" aria-label="Crema, home">
+                        <span class="logo header__logo"></span>
+                    </a>
+                </li>
+                <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
+                <li><a class="menu-link" href="login.html">Account</a></li>
+                <li><a class="menu-link" href="#cart">Cart (1)</a></li>
+                <li class="open__menu-item">
+                    <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
+                </li>
+            </ul>
+            <!------------------- Popup ------------------->
+            <div id="popup-menu">
+                <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
+                <ul class="popup-menu__nav">
+                    <li><a class="heading-h2" href="shop.html">Shop</a></li>
+                    <li><a class="heading-h2" href="about.html">About</a></li>
+                    <li><a class="heading-h2" href="login.html">Account</a></li>
+                    <li><a class="heading-h2" href="#cart">Cart (1)</a></li>
+                </ul>
+            </div>
+            <!------------------- Search ------------------->
+            <div id="search" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close search"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">search</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
+                    <!-- con JavaScript hare los resultados de busqueda-->
+                    <form class="search__form" action="shop.html" method="get" role="search">
+                        <label for="search-input">Search</label>
+                        <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
+                    </form>
+                    <div class="search__suggestions">
+                        <p class="search__label">suggestions:</p>
+                        <ul class="search__list">
+                            <li><a href="pdp.html">moo cup</a></li>
+                            <li><a href="pdp.html">morning mug</a></li>
+                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="shop.html">sets &amp; gifts</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!------------------- Cart ------------------->
+            <div id="cart" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close cart"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">1 item</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
+                    <!-- con javascript calcular la cantidad de producto -->
+                    <div class="cart__item">
+                        <picture class="cart__image">
+                            <source srcset="media/cup15.avif" type="image/avif">
+                            <source srcset="media/cup15.webp" type="image/webp">
+                            <img src="media/cup15.jpg" alt="Cream cup with black cow spots">
+                        </picture>
+                        <div class="cart__info">
+                            <h3 class="cart__name">moo cup</h3>
+                            <p class="cart__variant">cream glaze</p>
+                            <div class="cart__quantity">
+                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                                <span>1</span>
+                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
+                            </div>
+                        </div>
+                        <p class="cart__price">€27.00</p>
+                    </div>
+                    <div class="cart__footer">
+                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
+                        <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
+                        <a href="login.html" class="btn cart__checkout">Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!------------------- Hero ------------------->
+        <section class="hero">
+            <div class="hero__background hero__background--small img-radius">
+                <picture class="hero__image">
+                    <source srcset="media/hero-user.avif" type="image/avif">
+                    <source srcset="media/hero-user.webp" type="image/webp">
+                    <img src="media/hero-user.jpg" alt="">
+                </picture>
+                <div class="hero__block hero__block--center block">
+                    <h1 class="heading-h2">Your cups. Your CORNER.</h1>
+                </div>
+            </div>
+        </section>
+        <!------------------- User ------------------->
+        <section class="user section">
+            <div class="user__block block">
+                <div class="user__head">
+                    <h1 class="user__title">hi, alex</h1>
+                    <p>Welcome back. Here you can check your orders, addresses and account details.</p>
+                </div>
+
+                <div class="user__layout">
+                    <nav class="user__nav" aria-label="Account">
+                        <ul>
+                            <li><a class="user__link" href="#orders">orders</a></li>
+                            <li><a class="user__link" href="#addresses">addresses</a></li>
+                            <li><a class="user__link" href="#details">account details</a></li>
+                           <li><a class="user__link user__link--logout" href="login.html"><i class="ri-logout-box-line"></i>log out</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="user__content">
+                        <div id="orders" class="user__panel">
+                            <h2>orders</h2>
+                            <ul>
+                                <li class="user__order">
+                                    <picture class="cart__image">
+                                        <source srcset="media/cup1.avif" type="image/avif">
+                                        <source srcset="media/cup1.webp" type="image/webp">
+                                        <img src="media/cup1.jpg" alt="Sun mug in tangerine">
+                                    </picture>
+                                    <div class="user__info">
+                                        <p class="user__number">Order #CR1042</p>
+                                        <p class="user__date">2 December 2026 · 1 item</p>
+                                        <span class="user__status">Shipped</span>
+                                    </div>
+                                    <p class="user__total">€29.00</p>
+                                </li>
+                                <li class="user__order">
+                                    <picture class="cart__image">
+                                        <source srcset="media/cup15.avif" type="image/avif">
+                                        <source srcset="media/cup15.webp" type="image/webp">
+                                        <img src="media/cup15.jpg" alt="Moo cup with black cow spots">
+                                    </picture>
+                                    <div class="user__info">
+                                        <p class="user__number">Order #CR1017</p>
+                                        <p class="user__date">14 November 2026 · 2 items</p>
+                                        <span class="user__status">Delivered</span>
+                                    </div>
+                                    <p class="user__total">€54.00</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div id="addresses" class="user__panel">
+                            <h2>addresses</h2>
+                            <div class="user__card">
+                                <p class="user__number">Default address</p>
+                                <address>
+                                    Alex García<br>
+                                    Calle del Pez 12, 3º B<br>
+                                    28004 Madrid, Spain
+                                </address>
+                                <a href="#addresses" class="btn btn--outline">Edit address</a>
+                            </div>
+                        </div>
+                        <div id="details" class="user__panel">
+                            <h2>account details</h2>
+                            <form class="form" action="#details" method="get">
+                                <div class="form__field">
+                                    <label for="user-first-name">First Name</label>
+                                    <input id="user-first-name" name="first-name" type="text" value="Alex"
+                                        placeholder="First Name" autocomplete="given-name" required>
+                                </div>
+                                <div class="form__field">
+                                    <label for="user-last-name">Last Name</label>
+                                    <input id="user-last-name" name="last-name" type="text" value="García"
+                                        placeholder="Last Name" autocomplete="family-name" required>
+                                </div>
+                                <div class="form__field">
+                                    <label for="user-email">Email</label>
+                                    <input id="user-email" name="email" type="email" value="alex@email.com"
+                                        placeholder="Email" autocomplete="email" required>
+                                </div>
+                                <button class="btn btn--outline" type="submit">Save changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!------------------- Footer ------------------->
+    <footer class="footer">
+        <div class="footer__block">
+            <div class="logo footer__logo" role="img" aria-label="Crema"></div>
+            <div class="footer__content">
+                <form class="footer__newsletter">
+                    <p>Join the club for slow mornings.</p>
+                    <p>New drops, studio stories and restock alerts, straight to your inbox.</p>
+                    <div class="footer__field">
+                        <input type="email" placeholder="Email address" aria-label="Email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </div>
+                    <p class="footer__note">By signing up, you agree to our <a href="#">Privacy Policy</a>.</p>
+                </form>
+                <nav class="footer__links" aria-label="Footer">
+                    <div class="footer__col">
+                        <h4 class="footer__title">Navigate</h4>
+                        <ul>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Social</h4>
+                        <ul>
+                            <li><a href="#"><i class="ri-instagram-line"></i>Instagram</a></li>
+                            <li><a href="#"><i class="ri-tiktok-line"></i>TikTok</a></li>
+                            <li><a href="#"><i class="ri-pinterest-line"></i>Pinterest</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Official</h4>
+                        <ul>
+                            <li><a href="#">Privacy</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Support</h4>
+                        <ul>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="login.html">Account</a></li>
+                            <li><a href="#">Shipping</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <small>© 2026 Crema. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

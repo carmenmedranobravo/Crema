@@ -1263,7 +1263,9 @@ label:not([for="acceptance"]) {
 }
 
 /* PDP */
-.pdp {
+/* PDP y User: dejan sitio arriba para el header fijo */
+.pdp,
+.user {
     padding-top: calc(var(--size-lg) * 2);
 }
 
@@ -1416,6 +1418,175 @@ label:not([for="acceptance"]) {
 
     & p {
         padding-bottom: var(--size-sm);
+    }
+}
+
+/* User */
+.user__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-lg);
+    color: var(--color-header-text);
+
+    @media (max-width: 48rem) {
+        gap: var(--size-md);
+    }
+}
+
+.user__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+
+    & p {
+        font: var(--font-lead);
+    }
+}
+
+.user__title {
+    font: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+}
+
+.user__layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--size-lg);
+
+    @media (max-width: 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--size-md);
+    }
+}
+
+.user__nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+
+    @media (max-width: 48rem) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--size-xs) var(--size-md);
+    }
+}
+.user__link {
+    font: var(--font-h3-bold);
+    opacity: 60%;
+    transition: opacity 200ms;
+
+    &:hover {
+        opacity: 100%;
+    }
+
+    &.user__link--logout {
+        color: var(--color-burgundy);
+        opacity: 100%;
+
+        &:hover {
+            opacity: 70%;
+        }
+    }
+}
+
+
+.user__panel {
+    display: none;
+    flex-direction: column;
+    gap: var(--size-md);
+    padding: var(--size-md);
+    scroll-margin-top: calc(7rem + var(--size-md));
+    background-color: var(--color-background);
+    border-radius: var(--radius-small);
+
+    @media (max-width: 48rem) {
+        padding: var(--size-sm);
+    }
+    &:target {
+        display: flex;
+    }
+
+    & h2 {
+        font: var(--font-h2-bold);
+        letter-spacing: var(--tracking-title);
+    }
+
+    & .form {
+        align-items: start;
+    }
+}
+/* me he ayudado con la Claude  */
+/* se ven los pedidos por defecto */
+.user__content:not(:has(.user__panel:target)) .user__panel:first-child {
+    display: flex;
+}
+
+/* Enlace del menú según el panel */
+.user__layout:not(:has(.user__panel:target)) .user__link[href="#orders"],
+.user__layout:has(#orders:target) .user__link[href="#orders"],
+.user__layout:has(#addresses:target) .user__link[href="#addresses"],
+.user__layout:has(#details:target) .user__link[href="#details"] {
+    opacity: 100%;
+}
+
+.user__order {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--size-sm);
+    padding: var(--size-sm) 0;
+    border-top: .0625rem solid var(--color-line);
+   
+
+    &:last-child {
+        border-bottom: .0625rem solid var(--color-line);
+    }
+}
+
+.user__info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--size-xxs);
+}
+
+.user__number {
+    font: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+}
+
+.user__date {
+    font: var(--font-small);
+}
+
+.user__status {
+    padding: .125rem var(--size-xs);
+    font: var(--font-small);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    border: .0625rem solid currentColor;
+    border-radius: var(--radius-pill);
+}
+
+.user__total {
+    font: var(--font-h3-bold);
+}
+
+
+.user__card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--size-sm);
+    padding: var(--size-md);
+    background-color: var(--color-background);
+    border-radius: var(--radius-small);
+
+    & address {
+        font: var(--font-lead);
+        font-style: normal;
     }
 }
 
