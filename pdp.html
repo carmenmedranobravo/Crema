@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
+    <title>Sun mug | Crema</title>
+</head>
+
+<body>
+    <!------------------- Cabecera ------------------->
+    <header class="header header--overlay header--solid">
+        <nav>
+            <ul class="header__nav">
+                <li><a class="menu-link" href="shop.html">Shop</a></li>
+                <li><a class="menu-link" href="about.html">About</a></li>
+
+
+                <li class="header__logo-item">
+                    <a href="index.html" aria-label="Crema, home">
+                        <span class="logo header__logo"></span>
+                    </a>
+                </li>
+                <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
+                <li><a class="menu-link" href="login.html">Account</a></li>
+                <li><a class="menu-link" href="#cart">Cart (1)</a></li>
+                <li class="open__menu-item">
+                    <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
+                </li>
+            </ul>
+            <!------------------- Popup ------------------->
+            <div id="popup-menu">
+                <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
+                <ul class="popup-menu__nav">
+                    <li><a class="heading-h2" href="shop.html">Shop</a></li>
+                    <li><a class="heading-h2" href="about.html">About</a></li>
+                    <li><a class="heading-h2" href="login.html">Account</a></li>
+                    <li><a class="heading-h2" href="#cart">Cart (1)</a></li>
+                </ul>
+            </div>
+            <!------------------- Search ------------------->
+            <div id="search" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close search"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">search</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
+                    <!-- con JavaScript hare los resultados de busqueda-->
+                    <form class="search__form" action="shop.html" method="get" role="search">
+                        <label for="search-input">Search</label>
+                        <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
+                    </form>
+                    <div class="search__suggestions">
+                        <p class="search__label">suggestions:</p>
+                        <ul class="search__list">
+                            <li><a href="pdp.html">moo cup</a></li>
+                            <li><a href="pdp.html">morning mug</a></li>
+                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="shop.html">sets &amp; gifts</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!------------------- Cart ------------------->
+            <div id="cart" class="drawer">
+                <a class="drawer__overlay" href="#close" aria-label="Close cart"></a>
+                <div class="drawer__panel">
+                    <h2 class="drawer__title">1 item</h2>
+                    <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
+                    <!-- con javascript calcular la cantidad de producto -->
+                    <div class="cart__item">
+                        <picture class="cart__image">
+                            <source srcset="media/cup1.avif" type="image/avif">
+                            <source srcset="media/cup1.webp" type="image/webp">
+                            <img src="media/cup1.jpg" alt="Pink and orange checkered mug">
+                        </picture>
+                        <div class="cart__info">
+                            <h3 class="cart__name">sun mug</h3>
+                            <p class="cart__variant">tangerine</p>
+                            <div class="cart__quantity">
+                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                                <span>1</span>
+                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
+                            </div>
+                        </div>
+                        <p class="cart__price">€29.00</p>
+                    </div>
+                    <div class="cart__footer">
+                        <p class="cart__subtotal">subtotal <strong>€29.00</strong></p>
+                        <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
+                        <a href="login.html" class="btn cart__checkout">Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!------------------- PDP ------------------->
+        <section class="pdp section">
+            <div class="pdp__block block">
+                <div class="pdp__gallery">
+                    <div class="pdp__photos">
+                        <picture class="pdp__photo">
+                            <source srcset="media/cup1.avif" type="image/avif">
+                            <source srcset="media/cup1.webp" type="image/webp">
+                            <img src="media/cup1.jpg" alt="Sun mug in tangerine with pink and orange checks">
+                        </picture>
+                        <picture class="pdp__photo">
+                            <source srcset="media/cup1-pdp2.avif" type="image/avif">
+                            <source srcset="media/cup1-pdp2.webp" type="image/webp">
+                            <img src="media/cup1-pdp2.jpg"
+                                alt="Two stacked sun mugs in cherry with pink and red checks">
+                        </picture>
+                        <picture class="pdp__photo">
+                            <source srcset="media/cup1-pdp3.avif" type="image/avif">
+                            <source srcset="media/cup1-pdp3.webp" type="image/webp">
+                            <img src="media/cup1-pdp3.jpg"
+                                alt="Three sun mugs in cocoa with white and brown checks on a shelf">
+                        </picture>
+                    </div>
+                    <picture>
+                        <source srcset="media/cup1-hover.avif" type="image/avif">
+                        <source srcset="media/cup1-hover.webp" type="image/webp">
+                        <img src="media/cup1-hover.jpg" alt="Sun mug filled with coffee on a table">
+                    </picture>
+                    <picture>
+                        <source srcset="media/cup1-detail.avif" type="image/avif">
+                        <source srcset="media/cup1-detail.webp" type="image/webp">
+                        <img src="media/cup1-detail.jpg" alt="Close-up of the hand-painted checks">
+                    </picture>
+                </div>
+
+                <div class="pdp__info">
+                    <div class="pdp__head">
+                        <p class="products__rating">
+                            <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
+                            (212)
+                        </p>
+                        <h1 class="pdp__name">sun mug</h1>
+                        <p class="pdp__price">€29.00</p>
+                    </div>
+                    <p class="pdp__text">Pink and tangerine checks painted by hand on a wobbly, hand-built mug with
+                        a chunky handle. Made in small batches, so no two checks ever line up the same.</p>
+
+                    <fieldset class="pdp__options">
+                        <legend>Glaze</legend>
+                        <input id="glaze-tangerine" type="radio" name="glaze" value="tangerine" checked>
+                        <label class="filters__pill" for="glaze-tangerine">Tangerine</label>
+                        <input id="glaze-cherry" type="radio" name="glaze" value="cherry">
+                        <label class="filters__pill" for="glaze-cherry">Cherry</label>
+                        <input id="glaze-cocoa" type="radio" name="glaze" value="cocoa">
+                        <label class="filters__pill" for="glaze-cocoa">Cocoa</label>
+                    </fieldset>
+
+                    <div class="pdp__buy">
+                        <div class="cart__quantity">
+                            <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                            <span>1</span>
+                            <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
+                        </div>
+                        <a href="#cart" class="btn cart__checkout">Add to cart · €29.00</a>
+                    </div>
+
+                    <div>
+                        <details class="pdp__details" open>
+                            <summary>Details</summary>
+                            <p>Stoneware clay, 350 ml. Hand-built and glazed in our studio, then fired at
+                                1240 °C. Each piece is one of a kind.</p>
+                        </details>
+                        <details class="pdp__details">
+                            <summary>Care</summary>
+                            <p>Dishwasher and microwave safe. Hand washing keeps the glaze glossy for longer.</p>
+                        </details>
+                        <details class="pdp__details">
+                            <summary>Shipping</summary>
+                            <p>Free shipping on orders over €50. Wrapped in recycled paper and shipped in 2–4
+                                working days.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!------------------- Products ------------------->
+        <section class="products section">
+            <div class="products__block block">
+                <h2 class="products__word products__word--favorites">you may also like</h2>
+                <ul class="products__content">
+                    <li class="products__card">
+                        <a href="pdp.html" class="products__link">
+                            <div class="products__head">
+                                <span class="products__word">cloud cup</span>
+                            </div>
+                            <div class="products__image">
+                                <picture>
+                                    <source srcset="media/cup14.avif" type="image/avif">
+                                    <source srcset="media/cup14.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup14.jpg" alt="Wavy cream cup without a handle">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cup14-hover.avif" type="image/avif">
+                                    <source srcset="media/cup14-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup14-hover.jpg" alt="">
+                                </picture>
+                            </div>
+                            <div class="products__info">
+                                <p class="products__rating">
+                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i>
+                                    (152)
+                                </p>
+                                <span class="heading-h4">€28.00</span>
+                            </div>
+                            <p>Wavy cream cup, no handles</p>
+                        </a>
+                    </li>
+                    <li class="products__card">
+                        <a href="pdp.html" class="products__link">
+                            <div class="products__head">
+                                <span class="products__word">vichy mug</span>
+                            </div>
+                            <div class="products__image">
+                                <picture>
+                                    <source srcset="media/cup7.avif" type="image/avif">
+                                    <source srcset="media/cup7.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup7.jpg"
+                                        alt="Blue checkered stoneware cup with a cappuccino">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cup7-hover.avif" type="image/avif">
+                                    <source srcset="media/cup7-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup7-hover.jpg" alt="">
+                                </picture>
+                            </div>
+                            <div class="products__info">
+                                <p class="products__rating">
+                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-line"></i>
+                                    (88)
+                                </p>
+                                <span class="heading-h4">€22.00</span>
+                            </div>
+                            <p>Soft blue checks on raw stoneware.</p>
+                        </a>
+                    </li>
+                    <li class="products__card">
+                        <a href="pdp.html" class="products__link">
+                            <div class="products__head">
+                                <span class="products__word">mocha cup</span>
+                            </div>
+                            <div class="products__image">
+                                <picture>
+                                    <source srcset="media/cup12.avif" type="image/avif">
+                                    <source srcset="media/cup12.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup12.jpg"
+                                        alt="Dimpled brown cup under an espresso machine">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cup12-hover.avif" type="image/avif">
+                                    <source srcset="media/cup12-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cup12-hover.jpg" alt="">
+                                </picture>
+                            </div>
+                            <div class="products__info">
+                                <p class="products__rating">
+                                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                        class="ri-star-line"></i>
+                                    (76)
+                                </p>
+                                <span class="heading-h4">€21.00</span>
+                            </div>
+                            <p>Dimpled cocoa glaze, no handle, made for espresso</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+   <!------------------- Footer ------------------->
+    <footer class="footer">
+        <div class="footer__block">
+            <div class="logo footer__logo" role="img" aria-label="Crema"></div>
+            <div class="footer__content">
+                <form class="footer__newsletter">
+                    <p>Join the club for slow mornings.</p>
+                    <p>New drops, studio stories and restock alerts, straight to your inbox.</p>
+                    <div class="footer__field">
+                        <input type="email" placeholder="Email address" aria-label="Email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </div>
+                    <p class="footer__note">By signing up, you agree to our <a href="#">Privacy Policy</a>.</p>
+                </form>
+                <nav class="footer__links" aria-label="Footer">
+                    <div class="footer__col">
+                        <h4 class="footer__title">Navigate</h4>
+                        <ul>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Social</h4>
+                        <ul>
+                            <li><a href="#"><i class="ri-instagram-line"></i>Instagram</a></li>
+                            <li><a href="#"><i class="ri-tiktok-line"></i>TikTok</a></li>
+                            <li><a href="#"><i class="ri-pinterest-line"></i>Pinterest</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Official</h4>
+                        <ul>
+                            <li><a href="#">Privacy</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__title">Support</h4>
+                        <ul>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="login.html">Account</a></li>
+                            <li><a href="#">Shipping</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <small>© 2026 Crema. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

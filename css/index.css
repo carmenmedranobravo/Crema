@@ -825,10 +825,13 @@ label:not([for="acceptance"]) {
 
 .filters__list {
     display: flex;
-    justify-content: safe center;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--size-sm);
-    overflow-x: auto;
-    scrollbar-width: none;
+
+    @media (max-width: 48rem) {
+        gap: var(--size-xs);
+    }
 }
 
 .filters__pill {
@@ -841,8 +844,13 @@ label:not([for="acceptance"]) {
     border-radius: var(--radius-pill);
     transition: background-color 200ms, color 200ms;
 
+    @media (max-width: 48rem) {
+        padding: var(--size-xxs) var(--size-sm);
+    }
+
     &:hover,
-    &.filters__pill--active {
+    &.filters__pill--active,
+    :checked+& {
         background-color: var(--color-header-text);
         border-color: var(--color-header-text);
         color: var(--color-background);
@@ -1153,6 +1161,32 @@ label:not([for="acceptance"]) {
     }
 }
 
+/* CTA con el texto fijo bajo el header mientras la foto sube (Index) */
+.cta__block--sticky {
+    /* clip en vez de hidden: con hidden el sticky no funciona */
+    overflow: clip;
+
+    & .cta__content {
+        justify-content: start;
+    }
+}
+
+/* Zona por la que se mueve el texto: todo el hueco que queda encima de la lista (About) */
+.cta__area {
+    flex: 1;
+    align-self: stretch;
+}
+
+.cta__sticky {
+    position: sticky;
+    /* Altura del header + un poco de aire */
+    top: calc(7rem + var(--size-md));
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--size-md);
+}
+
 /* Lista de categorías del CTA */
 .cta__list {
     width: 100%;
@@ -1228,7 +1262,164 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Form */
+/* PDP */
+.pdp {
+    padding-top: calc(var(--size-lg) * 2);
+}
+
+.pdp__block {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    gap: var(--size-lg);
+    color: var(--color-header-text);
+
+    @media (max-width: 64rem) {
+        grid-template-columns: 1fr;
+        gap: var(--size-md);
+    }
+}
+
+.pdp__gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--size-sm);
+
+    & picture:first-child {
+        grid-column: 1 / -1;
+    }
+
+    & img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center;
+        border-radius: var(--radius-small);
+    }
+}
+
+.pdp__photos {
+    grid-column: 1 / -1;
+    display: grid;
+}
+
+.pdp__photo {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 400ms;
+}
+/* Cambia según el color que se escoge, me he ayudado con la Claude */
+.pdp__block:has(.pdp__options input:nth-of-type(1):checked) .pdp__photo:nth-child(1),
+.pdp__block:has(.pdp__options input:nth-of-type(2):checked) .pdp__photo:nth-child(2),
+.pdp__block:has(.pdp__options input:nth-of-type(3):checked) .pdp__photo:nth-child(3) {
+    opacity: 100%;
+}
+
+.pdp__info {
+    position: sticky;
+    top: calc(var(--size-lg) * 2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-md);
+
+    @media (max-width: 64rem) {
+        position: static;
+    }
+}
+
+.pdp__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+}
+
+.pdp__name {
+    font: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+}
+
+.pdp__price {
+    font: var(--font-h3-bold);
+}
+
+.pdp__text {
+    font: var(--font-lead);
+}
+
+/* Opciones de esmalte: radios con el aspecto de los filtros */
+.pdp__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-xs);
+    border: none;
+
+    & legend {
+        width: 100%;
+        margin-bottom: var(--size-xs);
+        font: var(--font-label);
+        text-transform: uppercase;
+        letter-spacing: var(--tracking-wide);
+    }
+
+    & input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    & label {
+        display: inline-block;
+        cursor: pointer;
+    }
+}
+
+.pdp__buy {
+    display: flex;
+    gap: var(--size-sm);
+
+    & .cart__checkout {
+        flex: 1;
+    }
+}
+
+/* Desplegables; me he ayudado con la IA para hacerlo sin JavaSript*/
+.pdp__details {
+    border-top: .0625rem solid var(--color-line);
+
+    &:last-child {
+        border-bottom: .0625rem solid var(--color-line);
+    }
+
+    & summary {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--size-sm) 0;
+        font: var(--font-label);
+        text-transform: uppercase;
+        letter-spacing: var(--tracking-wide);
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: "+";
+            transition: transform 200ms;
+        }
+    }
+
+    &[open] summary::after {
+        transform: rotate(45deg);
+    }
+
+    & p {
+        padding-bottom: var(--size-sm);
+    }
+}
+
+/* Login y Register */
 .form {
     display: flex;
     flex-direction: column;
@@ -1283,6 +1474,7 @@ label:not([for="acceptance"]) {
 
 .social__head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: var(--size-sm);
@@ -1292,7 +1484,6 @@ label:not([for="acceptance"]) {
         letter-spacing: var(--tracking-title);
     }
 
-    /* Título con texto debajo (About) */
     &.social__head--column {
         flex-direction: column;
         align-items: start;
@@ -1544,11 +1735,11 @@ label:not([for="acceptance"]) {
 
 .footer__content {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     border-top: .0625rem solid var(--color-line);
 
     @media (max-width: 48rem) {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1589,12 +1780,12 @@ label:not([for="acceptance"]) {
 
 .footer__links {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--size-md);
     padding: var(--size-md);
 
     @media (max-width: 64rem) {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
