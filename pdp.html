@@ -11,14 +11,12 @@
 </head>
 
 <body>
-    <!------------------- Cabecera ------------------->
+    <!-- Cabecera -->
     <header class="header header--overlay header--solid">
         <nav>
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
                 <li><a class="menu-link" href="about.html">About</a></li>
-
-
                 <li class="header__logo-item">
                     <a href="index.html" aria-label="Crema, home">
                         <span class="logo header__logo"></span>
@@ -31,23 +29,24 @@
                     <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
                 </li>
             </ul>
-            <!------------------- Popup ------------------->
+            <!-- Popup -->
             <div id="popup-menu">
                 <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
+                     <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
                     <li><a class="heading-h2" href="#cart">Cart (1)</a></li>
                 </ul>
             </div>
-            <!------------------- Search ------------------->
+            <!-- Search -->
             <div id="search" class="drawer">
                 <a class="drawer__overlay" href="#close" aria-label="Close search"></a>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
                     <a class="drawer__close" href="#close" aria-label="Close search"><i class="ri-close-line"></i></a>
-                    <!-- con JavaScript hare los resultados de busqueda-->
+                    <!-- con JavaScript hare los resultados de busqueda -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
@@ -63,7 +62,7 @@
                     </div>
                 </div>
             </div>
-            <!------------------- Cart ------------------->
+            <!-- Cart -->
             <div id="cart" class="drawer">
                 <a class="drawer__overlay" href="#close" aria-label="Close cart"></a>
                 <div class="drawer__panel">
@@ -100,7 +99,7 @@
     </header>
 
     <main>
-        <!------------------- PDP ------------------->
+        <!-- PDP -->
         <section class="pdp section">
             <div class="pdp__block block">
                 <div class="pdp__gallery">
@@ -165,7 +164,7 @@
             </div>
         </section>
 
-        <!------------------- Products ------------------->
+        <!-- Products -->
         <section class="products section">
             <div class="products__block block">
                 <h2 class="products__word products__word--favorites">you may also like</h2>
@@ -264,7 +263,7 @@
         </section>
     </main>
 
-    <!------------------- Footer ------------------->
+   <!-- Footer -->
     <footer class="footer">
         <div class="footer__block">
             <div class="logo footer__logo" role="img" aria-label="Crema"></div>
@@ -280,7 +279,7 @@
                 </form>
                 <nav class="footer__links" aria-label="Footer">
                     <div class="footer__col">
-                        <h4 class="footer__title">Navigate</h4>
+                        <h3 class="footer__title">Navigate</h3>
                         <ul>
                             <li><a href="shop.html">Shop</a></li>
                             <li><a href="about.html">About</a></li>
@@ -288,7 +287,7 @@
                         </ul>
                     </div>
                     <div class="footer__col">
-                        <h4 class="footer__title">Social</h4>
+                        <h3 class="footer__title">Social</h3>
                         <ul>
                             <li><a href="#"><i class="ri-instagram-line"></i>Instagram</a></li>
                             <li><a href="#"><i class="ri-tiktok-line"></i>TikTok</a></li>
@@ -296,7 +295,7 @@
                         </ul>
                     </div>
                     <div class="footer__col">
-                        <h4 class="footer__title">Official</h4>
+                        <h3 class="footer__title">Official</h3>
                         <ul>
                             <li><a href="#">Privacy</a></li>
                             <li><a href="#">Terms</a></li>
@@ -304,7 +303,7 @@
                         </ul>
                     </div>
                     <div class="footer__col">
-                        <h4 class="footer__title">Support</h4>
+                        <h3 class="footer__title">Support</h3>
                         <ul>
                             <li><a href="#">Contact</a></li>
                             <li><a href="login.html">Account</a></li>
