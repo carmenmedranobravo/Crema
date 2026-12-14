@@ -34,7 +34,7 @@
     --size-banner-sm: 32rem;
     --size-banner-mobile: 28rem;
     --size-banner-sm-mobile: 20rem;
-    --size-hero: 50rem;
+    --size-hero: min(50rem, calc(100svh - var(--size-xs) * 2));
     --size-hero-sm: 36rem;
     --size-hero-mobile: 32rem;
     --size-hero-sm-mobile: 24rem;
@@ -304,7 +304,7 @@ label:not([for="acceptance"]) {
     margin: 0 auto;
 
     @media (max-width: 48rem) {
-        padding: var(--size-ml) var(--size-sm);
+        padding: var(--size-ml) var(--size-xs);
     }
 }
 
@@ -363,6 +363,11 @@ label:not([for="acceptance"]) {
         max-width: calc(var(--size-canvas) - 2 * var(--size-xs));
         z-index: 5;
         padding: var(--size-md);
+
+        @media (max-width: 48rem) {
+            padding: var(--size-sm);
+        }
+
         border-radius: var(--radius-large) var(--radius-large) 0 0;
         color: var(--color-background);
         animation: header-solid linear both;
@@ -424,10 +429,23 @@ label:not([for="acceptance"]) {
     }
 }
 
+.header__logo {
+    width: min(160px, 40vw);
+
+    @media (max-width: 48rem) {
+        -webkit-mask-position: left center;
+        mask-position: left center;
+    }
+}
+
 .header__nav {
     display: flex;
     align-items: center;
     gap: var(--size-md);
+
+    @media (max-width: 48rem) {
+        gap: var(--size-sm);
+    }
 
     & .menu-link {
         font: var(--font-nav);
@@ -446,10 +464,6 @@ label:not([for="acceptance"]) {
 
 .header__logo-item+li {
     margin-left: auto;
-}
-
-.header__logo {
-    width: 160px;
 }
 
 .open__menu-item {
@@ -604,6 +618,7 @@ label:not([for="acceptance"]) {
         opacity: 100%;
     }
 }
+
 .search__suggestions {
     display: flex;
     flex-direction: column;
@@ -1067,6 +1082,7 @@ label:not([for="acceptance"]) {
 
 .cta.cta--page {
     padding-top: var(--size-xs);
+    padding-bottom: 0;
 }
 
 .cta__block {
@@ -1101,6 +1117,17 @@ label:not([for="acceptance"]) {
             border-radius: var(--radius-small);
         }
     }
+
+    &.cta__block--form {
+        border-radius: var(--radius-large);
+
+        @media (max-width: 48rem) {
+            & .cta__image {
+                display: none;
+            }
+        }
+    }
+
 }
 
 .cta__content {
@@ -1260,8 +1287,14 @@ label:not([for="acceptance"]) {
 
 /* PDP */
 .pdp,
-.user {
+.user,
+.checkout {
     padding-top: calc(var(--size-lg) * 2);
+}
+
+.user,
+.checkout {
+    padding-bottom: 0;
 }
 
 .pdp__block {
@@ -1410,7 +1443,8 @@ label:not([for="acceptance"]) {
 }
 
 /* User */
-.user__block {
+.user__block,
+.checkout__block {
     display: flex;
     flex-direction: column;
     gap: var(--size-lg);
@@ -1459,6 +1493,7 @@ label:not([for="acceptance"]) {
         gap: var(--size-xs) var(--size-md);
     }
 }
+
 .user__link {
     font: var(--font-h3-bold);
     opacity: 60%;
@@ -1478,6 +1513,16 @@ label:not([for="acceptance"]) {
     }
 }
 
+/* Pasos del checkout: solo indican el paso, no se pueden pulsar */
+.user__nav--steps .user__link {
+    cursor: default;
+
+    &:hover {
+        opacity: 60%;
+    }
+}
+
+
 
 .user__panel {
     display: none;
@@ -1486,11 +1531,12 @@ label:not([for="acceptance"]) {
     padding: var(--size-md);
     scroll-margin-top: calc(7rem + var(--size-md));
     background-color: var(--color-background);
-    border-radius: var(--radius-small);
+    border-radius: var(--radius-large);
 
     @media (max-width: 48rem) {
         padding: var(--size-sm);
     }
+
     &:target {
         display: flex;
     }
@@ -1503,18 +1549,28 @@ label:not([for="acceptance"]) {
     & .form {
         align-items: start;
     }
+
+    & .form,
+    & .form__links {
+        align-items: start;
+    }
 }
+
 /* me he ayudado con la Claude  */
 /* se ven los pedidos por defecto */
 .user__content:not(:has(.user__panel:target)) .user__panel:first-child {
     display: flex;
 }
 
+
 /* enlace del menú según el panel */
-.user__layout:not(:has(.user__panel:target)) .user__link[href="#orders"],
+.user__layout:not(:has(.user__panel:target)) .user__nav li:first-child .user__link,
 .user__layout:has(#orders:target) .user__link[href="#orders"],
 .user__layout:has(#addresses:target) .user__link[href="#addresses"],
-.user__layout:has(#details:target) .user__link[href="#details"] {
+.user__layout:has(#details:target) .user__link[href="#details"],
+.user__layout:has(#shipping:target) .user__nav li:nth-child(1) .user__link,
+.user__layout:has(#payment:target) .user__nav li:nth-child(2) .user__link,
+.user__layout:has(:is(#review, #confirmed):target) .user__nav li:nth-child(3) .user__link {
     opacity: 100%;
 }
 
@@ -1525,7 +1581,7 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     padding: var(--size-sm) 0;
     border-top: .0625rem solid var(--color-line);
-   
+
 
     &:last-child {
         border-bottom: .0625rem solid var(--color-line);
