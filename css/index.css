@@ -791,10 +791,6 @@ label:not([for="acceptance"]) {
     filter: contrast(.85) saturate(.8) brightness(.95) blur(.5px);
 }
 
-.hero__video::-webkit-media-controls-start-playback-button {
-    display: none;
-}
-
 .hero__image {
     position: absolute;
     top: 0;
