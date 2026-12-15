@@ -1276,6 +1276,7 @@ label:not([for="acceptance"]) {
     letter-spacing: var(--tracking-title);
     opacity: 60%;
     transition: opacity 200ms;
+    cursor: pointer;
 
     &:hover,
     &.cta__link--active {
