@@ -1353,6 +1353,31 @@ label:not([for="acceptance"]) {
         opacity: 100%;
         outline: none;
     }
+
+    /* Móvil: imagen al lado del texto para ver el cambio al tocar */
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--size-xs);
+
+        & .cta__image {
+            order: 0;
+            aspect-ratio: auto;
+        }
+
+        & .cta__content {
+            padding: var(--size-sm) var(--size-xs);
+            gap: var(--size-sm);
+        }
+
+        & .cta__text h2,
+        & .cta__link {
+            font: var(--font-h3-bold);
+        }
+
+        & .cta__text p {
+            font: var(--font-p);
+        }
+    }
 }
 
 /* PDP */
