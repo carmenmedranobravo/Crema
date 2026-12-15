@@ -885,13 +885,35 @@ label:not([for="acceptance"]) {
 
 .products__content {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--size-md);
     row-gap: var(--size-ml);
+
+    /* Tablet: dos productos por fila */
+    @media (max-width: 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Móvil: dos productos por fila */
+    @media (max-width: 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--size-xs);
+        row-gap: var(--size-md);
+    }
 }
 
 .products__card {
     min-width: 0;
+
+    /* Producto extra: oculto con 3 por fila, aparece con 2 por fila
+       para que la última fila no se quede coja */
+    &.products__card--extra {
+        display: none;
+
+        @media (max-width: 64rem) {
+            display: block;
+        }
+    }
 }
 
 .products__link {
@@ -907,6 +929,12 @@ label:not([for="acceptance"]) {
     &:hover .products__hover {
         opacity: 1;
     }
+
+    @media (max-width: 48rem) {
+        & p {
+            font: var(--font-small);
+        }
+    }
 }
 
 .products__head {
@@ -920,6 +948,11 @@ label:not([for="acceptance"]) {
     font: var(--font-display);
     letter-spacing: var(--tracking-tight);
     opacity: 75%;
+
+    @media (max-width: 48rem) {
+        font: var(--font-display-sm);
+        line-height: 1;
+    }
 
     /* Sección "forever favorites" */
     &.products__word--favorites {
@@ -975,6 +1008,17 @@ label:not([for="acceptance"]) {
     align-items: center;
     gap: var(--size-sm);
     text-transform: uppercase;
+
+    /* Móvil: valoración y precio uno debajo del otro para que quepan */
+    @media (max-width: 48rem) {
+        flex-direction: column-reverse;
+        align-items: start;
+        gap: .125rem;
+
+        & .heading-h4 {
+            font: var(--font-label);
+        }
+    }
 }
 
 /* Banner */
@@ -1557,7 +1601,7 @@ label:not([for="acceptance"]) {
 }
 
 /* me he ayudado con la Claude  */
-/* se ven los pedidos por defecto */
+/* se ve el primer panel por defecto (pedidos en user, login en checkout) */
 .user__content:not(:has(.user__panel:target)) .user__panel:first-child {
     display: flex;
 }
@@ -1568,9 +1612,10 @@ label:not([for="acceptance"]) {
 .user__layout:has(#orders:target) .user__link[href="#orders"],
 .user__layout:has(#addresses:target) .user__link[href="#addresses"],
 .user__layout:has(#details:target) .user__link[href="#details"],
-.user__layout:has(#shipping:target) .user__nav li:nth-child(1) .user__link,
-.user__layout:has(#payment:target) .user__nav li:nth-child(2) .user__link,
-.user__layout:has(:is(#review, #confirmed):target) .user__nav li:nth-child(3) .user__link {
+.user__layout:has(#login:target) .user__nav li:nth-child(1) .user__link,
+.user__layout:has(#shipping:target) .user__nav li:nth-child(2) .user__link,
+.user__layout:has(#payment:target) .user__nav li:nth-child(3) .user__link,
+.user__layout:has(:is(#review, #confirmed):target) .user__nav li:nth-child(4) .user__link {
     opacity: 100%;
 }
 

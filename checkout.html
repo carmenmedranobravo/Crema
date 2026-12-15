@@ -91,7 +91,7 @@
                     <div class="cart__footer">
                         <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
                         <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
-                        <a href="logincompra.html" class="btn cart__checkout">Checkout</a>
+                        <a href="checkout.html" class="btn cart__checkout">Checkout</a>
                     </div>
                 </div>
             </div>
@@ -111,14 +111,37 @@
                     <!-- Pasos del proceso de compra: solo indican el paso, no se puede volver atrás -->
                     <nav class="user__nav user__nav--steps" aria-label="Checkout steps">
                         <ul>
-                            <li><span class="user__link">1. shipping</span></li>
-                            <li><span class="user__link">2. payment</span></li>
-                            <li><span class="user__link">3. review</span></li>
+                            <li><span class="user__link">1. login</span></li>
+                            <li><span class="user__link">2. shipping</span></li>
+                            <li><span class="user__link">3. payment</span></li>
+                            <li><span class="user__link">4. review</span></li>
                         </ul>
                     </nav>
 
                     <div class="user__content">
-                        <!-- Paso 1: envío (se ve por defecto) -->
+                        <!-- Paso 1: login (se ve por defecto) -->
+                        <div id="login" class="user__panel">
+                            <h2>login</h2>
+                            <form class="form" action="#shipping" method="get">
+                                <div class="form__field">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" type="email" placeholder="Email"
+                                        autocomplete="email" required>
+                                </div>
+                                <div class="form__field">
+                                    <label for="password">Password</label>
+                                    <input id="password" name="password" type="password" placeholder="Password"
+                                        autocomplete="current-password" required>
+                                </div>
+                                <button class="btn btn--outline" type="submit">Sign in</button>
+                            </form>
+                            <div class="form__links">
+                                <a href="#">Forgot your password?</a>
+                                <a href="#shipping">Continue as guest</a>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2: envío -->
                         <div id="shipping" class="user__panel">
                             <h2>shipping</h2>
                             <form class="form" action="#payment" method="get">
@@ -156,7 +179,7 @@
                             </form>
                         </div>
 
-                        <!-- Paso 2: pago -->
+                        <!-- Paso 3: pago -->
                         <div id="payment" class="user__panel">
                             <h2>payment</h2>
                             <form class="form" action="#review" method="get">
@@ -184,7 +207,7 @@
                             </form>
                         </div>
 
-                        <!-- Paso 3: resumen del pedido -->
+                        <!-- Paso 4: resumen del pedido -->
                         <div id="review" class="user__panel">
                             <h2>review</h2>
                             <!-- con JavaScript se rellenará con los datos del carrito y del formulario -->
@@ -196,7 +219,7 @@
                                 </picture>
                                 <div class="cart__info">
                                     <h3 class="cart__name">moo cup</h3>
-                                    <p class="cart__variant">cream glaze · qty 1</p>
+                                    <p class="cart__variant">cream glaze · 1</p>
                                 </div>
                                 <p class="cart__price">€27.00</p>
                             </div>
