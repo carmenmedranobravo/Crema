@@ -15,8 +15,6 @@
     --color-line-light: rgba(103, 100, 94, .2);
     --color-scanline: rgba(246, 242, 236, .05);
     --color-overlay: rgba(26, 26, 26, .6);
-
-    /* Relleno del botón al pasar el ratón (se cambia en fondos oscuros) */
     --btn-hover-bg: var(--color-header-text);
     --btn-hover-text: var(--color-background);
 
@@ -27,7 +25,6 @@
     --size-md: 2rem;
     --size-ml: 3rem;
     --size-lg: 4rem;
-
     --size-canvas: 90rem;
     --size-cta: clamp(36rem, 75vh, 48rem);
     --size-banner: 44rem;
@@ -62,8 +59,8 @@
 
     --font-h1-bold: 700 clamp(3rem, 5vw, 4rem) "Inter", sans-serif;
     --font-h2-bold: 700 clamp(1.5rem, 5vw, 2.125rem) "Inter", sans-serif;
-    --font-h3-bold: 700 clamp(1.1875rem, 5vw, 1.5rem) "Inter", sans-serif;
     --font-h2-light: 400 clamp(1.5rem, 5vw, 2.125rem) "Inter", sans-serif;
+    --font-h3-bold: 700 clamp(1.1875rem, 5vw, 1.5rem) "Inter", sans-serif;
     --font-display: 800 clamp(3rem, 5vw, 4rem)/.9 "DM Sans", sans-serif;
     --font-display-sm: 800 clamp(1.5rem, 5vw, 2.125rem) "DM Sans", sans-serif;
     --font-lead: 400 clamp(1.0625rem, 5vw, 1.1875rem)/1.5 "Inter", sans-serif;
@@ -240,7 +237,6 @@ a,
         color: inherit;
         border: .0625rem solid currentColor;
 
-        /* Se rellena al pasar el ratón, como los filtros */
         &:hover {
             opacity: 100%;
             background-color: var(--btn-hover-bg);
@@ -317,6 +313,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-secondary);
 }
 
+/*me he ayudado con claude para generar el granulado del logo*/
 /* Logo granate con granulado */
 .logo {
     position: relative;
@@ -347,6 +344,7 @@ label:not([for="acceptance"]) {
         }
     }
 }
+
 
 /* Header */
 .header {
@@ -382,7 +380,7 @@ label:not([for="acceptance"]) {
         animation-timeline: scroll();
         animation-range: 0 9.375rem;
 
-        /* Tapa el hueco de encima de la barra */
+        /* me he ayudado de claude para hacer el efecto del header al hacer scroll; en before y after*/
         &::before {
             content: "";
             position: absolute;
@@ -393,7 +391,6 @@ label:not([for="acceptance"]) {
             background-color: var(--color-white);
         }
 
-        /* Hueco de fuera de las esquinas redondeadas */
         &::after {
             content: "";
             position: absolute;
@@ -415,7 +412,6 @@ label:not([for="acceptance"]) {
             }
         }
 
-        /* Logo crema sobre el vídeo, granate al hacer scroll */
         & .header__logo {
             background-color: var(--color-background);
             animation: logo-color linear both;
@@ -424,7 +420,7 @@ label:not([for="acceptance"]) {
         }
     }
 
-    /* Barra sólida desde el principio --> Todas las páginas menos el index */
+    /* header solido para register, login, user y checkout*/
     &.header--solid {
         animation: none;
         background-color: var(--color-background);
@@ -498,7 +494,6 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Header sólido desde el principio */
 @supports not (animation-timeline: scroll()) {
     .header.header--overlay {
         background-color: var(--color-background);
@@ -515,8 +510,8 @@ label:not([for="acceptance"]) {
     position: fixed;
     width: 100vw;
     height: 100vh;
-    background-color: var(--color-text);
-    color: var(--color-background);
+    background-color: var(--color-white);
+    color: var(--color-header-text);
     top: 0;
     left: 0;
     display: none;
@@ -542,7 +537,7 @@ label:not([for="acceptance"]) {
     font-size: var(--size-icon-xl);
 }
 
-/* Drawer: panel lateral que se usa en Search y Cart */
+/* panel lateral que se usa en Search y Cart */
 .drawer {
     position: fixed;
     top: 0;
@@ -886,7 +881,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-.filters + .products {
+.filters+.products {
     padding-top: 0;
 }
 
