@@ -1335,6 +1335,10 @@ label:not([for="acceptance"]) {
 .user,
 .checkout {
     padding-top: calc(var(--size-lg) * 2);
+
+    @media (max-width: 48rem) {
+        padding-top: calc(var(--size-lg) + var(--size-md));
+    }
 }
 
 .user,
@@ -1393,12 +1397,9 @@ label:not([for="acceptance"]) {
 
     @media (max-width: 64rem) {
         position: static;
+        display: contents;
 
-        .pdp__info {
-            display: contents;
-        }
-
-        .pdp__head {
+        & .pdp__head {
             order: -1;
         }
     }
