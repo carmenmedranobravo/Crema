@@ -1150,7 +1150,7 @@ label:not([for="acceptance"]) {
     }
 
     &.cta__block--split {
-        gap: var(--size-md);
+        gap: var(--size-xs);
         background-color: transparent;
 
         & .cta__image {
