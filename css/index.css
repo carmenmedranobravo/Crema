@@ -875,6 +875,14 @@ label:not([for="acceptance"]) {
 /* Products */
 .products {
     padding-top: var(--size-lg);
+
+    @media (max-width: 48rem) {
+        padding-top: var(--size-md);
+    }
+}
+
+.filters + .products {
+    padding-top: 0;
 }
 
 .products__block {
