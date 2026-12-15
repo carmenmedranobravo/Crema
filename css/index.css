@@ -281,7 +281,7 @@ label:not([for="acceptance"]) {
 }
 
 .menu-link {
-    opacity: 50%;
+    opacity: 70%;
     transition: opacity 200ms;
 
     &:hover {
@@ -299,12 +299,12 @@ label:not([for="acceptance"]) {
 }
 
 .section {
-    padding: var(--size-md) var(--size-xs);
+    padding: var(--size-ml) var(--size-xs);
     max-width: var(--size-canvas);
     margin: 0 auto;
 
     @media (max-width: 48rem) {
-        padding: var(--size-ml) var(--size-xs);
+        padding: var(--size-md) var(--size-xs);
     }
 }
 
@@ -791,6 +791,10 @@ label:not([for="acceptance"]) {
     filter: contrast(.85) saturate(.8) brightness(.95) blur(.5px);
 }
 
+.hero__video::-webkit-media-controls-start-playback-button {
+    display: none;
+}
+
 .hero__image {
     position: absolute;
     top: 0;
@@ -1025,7 +1029,7 @@ label:not([for="acceptance"]) {
 .banner__background {
     position: relative;
     overflow: hidden;
-    height: var(--size-banner);
+    min-height: var(--size-banner);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1034,7 +1038,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-text);
 
     @media (max-width: 48rem) {
-        height: var(--size-banner-mobile);
+        min-height: var(--size-banner-mobile);
         padding: var(--size-sm);
     }
 
@@ -1049,19 +1053,19 @@ label:not([for="acceptance"]) {
     &.banner__background--top {
         align-items: start;
         justify-content: start;
-        height: var(--size-banner-sm);
+        min-height: var(--size-banner-sm);
 
         @media (max-width: 48rem) {
-            height: var(--size-banner-sm-mobile);
+            min-height: var(--size-banner-sm-mobile);
         }
     }
 
     /* Banner alto con el texto arriba a la izquierda */
     &.banner__background--light {
-        height: var(--size-banner);
+        min-height: var(--size-banner);
 
         @media (max-width: 48rem) {
-            height: var(--size-banner-mobile);
+            min-height: var(--size-banner-mobile);
         }
 
         & .banner__image {
@@ -1540,7 +1544,7 @@ label:not([for="acceptance"]) {
 
 .user__link {
     font: var(--font-h3-bold);
-    opacity: 60%;
+    opacity: 70%;
     transition: opacity 200ms;
 
     &:hover {
@@ -2028,6 +2032,7 @@ label:not([for="acceptance"]) {
     }
 
     & .btn {
+        background-color: transparent;
         color: var(--color-header-text);
         border-left: .0625rem solid var(--color-line);
         border-radius: 0;
