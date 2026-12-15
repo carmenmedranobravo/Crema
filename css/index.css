@@ -1393,6 +1393,14 @@ label:not([for="acceptance"]) {
 
     @media (max-width: 64rem) {
         position: static;
+
+        .pdp__info {
+            display: contents;
+        }
+
+        .pdp__head {
+            order: -1;
+        }
     }
 }
 
