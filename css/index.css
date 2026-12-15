@@ -1304,8 +1304,8 @@ label:not([for="acceptance"]) {
 
 .cta__block--tabs {
 
-    /* Al pasar por una categoría se oculta la de por defecto */
-    &:has(.cta__item:is(:hover, :focus-within)) {
+    /* Al tocar una categoría (móvil y teclado) se oculta la de por defecto */
+    &:has(.cta__item:focus-within) {
 
         & .cta__photo,
         & .cta__text {
@@ -1318,14 +1318,40 @@ label:not([for="acceptance"]) {
     }
 
     /* Y se muestra la que corresponde a la categoría */
-    &:has(.cta__item:nth-child(1):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(1),
-    &:has(.cta__item:nth-child(2):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(2),
-    &:has(.cta__item:nth-child(3):is(:hover, :focus-within)) :is(.cta__photo, .cta__text):nth-child(3) {
+    &:has(.cta__item:nth-child(1):focus-within) :is(.cta__photo, .cta__text):nth-child(1),
+    &:has(.cta__item:nth-child(2):focus-within) :is(.cta__photo, .cta__text):nth-child(2),
+    &:has(.cta__item:nth-child(3):focus-within) :is(.cta__photo, .cta__text):nth-child(3) {
         opacity: 100%;
     }
 
-    & .cta__link:hover {
+    /* Hover solo en dispositivos con ratón (en móvil el hover se queda pegado) */
+    @media (hover: hover) {
+        &:has(.cta__item:hover) {
+
+            & .cta__photo,
+            & .cta__text {
+                opacity: 0;
+            }
+
+            & .cta__link--active {
+                opacity: 60%;
+            }
+        }
+
+        &:has(.cta__item:nth-child(1):hover) :is(.cta__photo, .cta__text):nth-child(1),
+        &:has(.cta__item:nth-child(2):hover) :is(.cta__photo, .cta__text):nth-child(2),
+        &:has(.cta__item:nth-child(3):hover) :is(.cta__photo, .cta__text):nth-child(3) {
+            opacity: 100%;
+        }
+
+        & .cta__link:hover {
+            opacity: 100%;
+        }
+    }
+
+    & .cta__link:focus {
         opacity: 100%;
+        outline: none;
     }
 }
 
