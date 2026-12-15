@@ -4,6 +4,7 @@ Tienda online estática de tazas de cerámica hechas a mano, maquetada a partir 
 
 Web publicada: https://crema-ruddy.vercel.app/
 Repositorio GitHub: https://github.com/carmenmedranobravo/Crema.git
+Enlace PEC2 y PEC3 Stich: https://stitch.google.com/projects/1492147144327138460
 
 ## Estructura del proyecto
 

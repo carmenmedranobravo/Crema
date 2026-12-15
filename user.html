@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crema | Checkout</title>
+    <title>Crema | My account</title>
     <meta name="description"
         content="Handmade ceramic mugs and cups, shaped, glazed and fired by hand in small batches. Made slowly, loved daily.">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Crema">
-    <meta property="og:title" content="Crema | Checkout">
+    <meta property="og:title" content="Crema | My account">
     <meta property="og:description"
         content="Handmade ceramic mugs and cups, shaped, glazed and fired by hand in small batches.">
-    <meta property="og:url" content="https://crema-ruddy.vercel.app/checkout.html">
+    <meta property="og:url" content="https://crema-ruddy.vercel.app/user.html">
     <meta property="og:image" content="https://crema-ruddy.vercel.app/media/og-crema.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -22,21 +22,19 @@
 
     <!-- X (Twitter) -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Crema | Checkout">
+    <meta name="twitter:title" content="Crema | My account">
     <meta name="twitter:description"
         content="Handmade ceramic mugs and cups, shaped, glazed and fired by hand in small batches.">
     <meta name="twitter:image" content="https://crema-ruddy.vercel.app/media/og-crema.jpg">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
-    <script defer src="js/index.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
-
 </head>
 
 <body>
     <!-- Cabecera -->
-    <header class="header header--overlay header--solid">
+    <header class="header header--overlay">
         <nav>
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
@@ -54,8 +52,7 @@
                 </li>
             </ul>
             <!-- Popup -->
-            <!-- con JavaScript cambiare el popup a id="trigger-menu" -->
-            <div id="popup-menu" class="popup-menu">
+            <div  id="popup-menu" class="popup-menu">
                 <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
@@ -93,12 +90,13 @@
                 <div class="drawer__panel">
                     <h2 class="drawer__title">1 item</h2>
                     <a class="drawer__close" href="#close" aria-label="Close cart"><i class="ri-close-line"></i></a>
+                    <!-- con javascript calcular la cantidad de producto -->
                     <div class="cart__item">
                         <a href="pdp.html" class="cart__link" aria-label="View moo cup">
                             <picture class="cart__image">
-                                <source srcset="media/cup1.avif" type="image/avif">
-                                <source srcset="media/cup1.webp" type="image/webp">
-                                <img src="media/cup1.jpg" alt="Cream cup with black cow spots">
+                                <source srcset="media/moo-mug.avif" type="image/avif">
+                                <source srcset="media/moo-mug.webp" type="image/webp">
+                                <img src="media/moo-mug.jpg" alt="Cream cup with black cow spots">
                             </picture>
                         </a>
                         <div class="cart__info">
@@ -122,140 +120,103 @@
         </nav>
     </header>
     <main>
-        <!-- Checkout -->
-        <section class="checkout section">
-            <div class="checkout__block block">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero__background hero__background--small img-radius">
+                <picture class="hero__image">
+                    <source srcset="media/hero-user.avif" type="image/avif">
+                    <source srcset="media/hero-user.webp" type="image/webp">
+                    <img src="media/hero-user.jpg" alt="">
+                </picture>
+                <div class="hero__block hero__block--center block">
+                    <h1 class="heading-h2">Your cups. Your CORNER.</h1>
+                </div>
+            </div>
+        </section>
+        <!-- User -->
+        <section class="user section">
+            <div class="user__block block">
                 <div class="user__head">
-                    <h1 class="user__title">checkout</h1>
-                    <p>Add your shipping details and pay. Your mug is almost on its way.</p>
+                    <h2 class="user__title">hi, lucía</h2>
+                    <p>Welcome back. Here you can check your orders, addresses and account details.</p>
                 </div>
 
                 <div class="user__layout">
-                    <nav class="user__nav user__nav--steps" aria-label="Checkout steps">
+                    <nav class="user__nav" aria-label="Account">
                         <ul>
-                            <li><span class="user__link">1. login</span></li>
-                            <li><span class="user__link">2. shipping</span></li>
-                            <li><span class="user__link">3. payment</span></li>
-                            <li><span class="user__link">4. review</span></li>
+                            <li><a class="user__link" href="#orders">orders</a></li>
+                            <li><a class="user__link" href="#addresses">addresses</a></li>
+                            <li><a class="user__link" href="#details">account details</a></li>
+                            <li><a class="user__link user__link--logout" href="index.html"><i
+                                        class="ri-logout-box-line"></i>log out</a></li>
                         </ul>
                     </nav>
+
                     <div class="user__content">
-                        <div id="login" class="user__panel">
-                            <h2>login</h2>
-                            <form class="form" action="#shipping" method="get">
-                                <div class="form__field">
-                                    <label for="email">Email</label>
-                                    <input id="email" name="email" type="email" placeholder="Email" autocomplete="email"
-                                        required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="password">Password</label>
-                                    <input id="password" name="password" type="password" placeholder="Password"
-                                        autocomplete="current-password" required>
-                                </div>
-                                <button class="btn btn--outline" type="submit">Sign in</button>
-                            </form>
-                            <div class="form__links">
-                                <a href="#">Forgot your password?</a>
-                                <a href="#shipping">Continue as guest</a>
-                            </div>
-                        </div>
-                        <div id="shipping" class="user__panel">
-                            <h2>shipping</h2>
-                            <form class="form" action="#payment" method="get">
-                                <div class="form__field">
-                                    <label for="ship-first-name">First Name</label>
-                                    <input id="ship-first-name" name="first-name" type="text" placeholder="First Name"
-                                        autocomplete="given-name" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="ship-last-name">Last Name</label>
-                                    <input id="ship-last-name" name="last-name" type="text" placeholder="Last Name"
-                                        autocomplete="family-name" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="ship-address">Address</label>
-                                    <input id="ship-address" name="address" type="text" placeholder="Address"
-                                        autocomplete="address-line1" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="ship-postal">Postal Code</label>
-                                    <input id="ship-postal" name="postal-code" type="text" placeholder="Postal Code"
-                                        autocomplete="postal-code" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="ship-city">City</label>
-                                    <input id="ship-city" name="city" type="text" placeholder="City"
-                                        autocomplete="address-level2" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="ship-country">Country</label>
-                                    <input id="ship-country" name="country" type="text" placeholder="Country"
-                                        autocomplete="country-name" required>
-                                </div>
-                                <button class="btn btn--outline" type="submit">Continue to payment</button>
-                            </form>
-                        </div>
-                        <div id="payment" class="user__panel">
-                            <h2>payment</h2>
-                            <form class="form" action="#review" method="get">
-                                <div class="form__field">
-                                    <label for="card-name">Name on card</label>
-                                    <input id="card-name" name="card-name" type="text" placeholder="Name on card"
-                                        autocomplete="cc-name" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="card-number">Card number</label>
-                                    <input id="card-number" name="card-number" type="text" inputmode="numeric"
-                                        placeholder="Card number" autocomplete="cc-number" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="card-expiry">Expiry date</label>
-                                    <input id="card-expiry" name="card-expiry" type="text" placeholder="MM / YY"
-                                        autocomplete="cc-exp" required>
-                                </div>
-                                <div class="form__field">
-                                    <label for="card-cvc">CVC</label>
-                                    <input id="card-cvc" name="card-cvc" type="text" inputmode="numeric"
-                                        placeholder="CVC" autocomplete="cc-csc" required>
-                                </div>
-                                <button class="btn btn--outline" type="submit">Review order</button>
-                            </form>
+                        <div id="orders" class="user__panel">
+                            <h2>orders</h2>
+                            <ul>
+                                <li class="user__order">
+                                    <picture class="cart__image">
+                                        <source srcset="media/moo-mug.avif" type="image/avif">
+                                        <source srcset="media/moo-mug.webp" type="image/webp">
+                                        <img src="media/moo-mug.jpg" alt="Sun mug in tangerine">
+                                    </picture>
+                                    <div class="user__info">
+                                        <p class="user__number">Order #CR1042</p>
+                                        <p class="user__date">2 December 2026 · 1 item</p>
+                                        <span class="user__status">Shipped</span>
+                                    </div>
+                                    <p class="user__total">€27.00</p>
+                                </li>
+                                <li class="user__order">
+                                    <picture class="cart__image">
+                                        <source srcset="media/sun-mug.avif" type="image/avif">
+                                        <source srcset="media/sun-mug.webp" type="image/webp">
+                                        <img src="media/sun-mug.jpg" alt="Moo cup with black cow spots">
+                                    </picture>
+                                    <div class="user__info">
+                                        <p class="user__number">Order #CR1017</p>
+                                        <p class="user__date">14 November 2026 · 2 items</p>
+                                        <span class="user__status">Delivered</span>
+                                    </div>
+                                    <p class="user__total">€54.00</p>
+                                </li>
+                            </ul>
                         </div>
 
-                        <div id="review" class="user__panel">
-                            <h2>review</h2>
-                            <div class="cart__item">
-                                <picture class="cart__image">
-                                    <source srcset="media/cup1.avif" type="image/avif">
-                                    <source srcset="media/cup1.webp" type="image/webp">
-                                    <img src="media/cup1.jpg" alt="Cream cup with black cow spots" loading="lazy">
-                                </picture>
-                                <div class="cart__info">
-                                    <h3 class="cart__name">moo cup</h3>
-                                    <p class="cart__variant">cream glaze · 1</p>
-                                </div>
-                                <p class="cart__price">€27.00</p>
-                            </div>
+                        <div id="addresses" class="user__panel">
+                            <h2>addresses</h2>
                             <div class="user__card">
-                                <p class="user__number">Ship to</p>
+                                <p class="user__number">Default address</p>
                                 <address>
                                     Lucia García Tomás<br>
                                     Calle de las Torres, 2<br>
                                     46056 Valencia, Spain
                                 </address>
-                            </div>
-                            <div class="cart__footer">
-                                <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
-                                <p class="cart__subtotal">shipping <strong>€0.00</strong></p>
-                                <p class="cart__subtotal">total <strong>€27.00</strong></p>
-                                <a href="#confirmed" class="btn cart__checkout">Place order</a>
+                                <a href="#addresses" class="btn btn--outline">Edit address</a>
                             </div>
                         </div>
-                        <div id="confirmed" class="user__panel">
-                            <h2>thank you!</h2>
-                            <p>Your order #CR1056 is confirmed. We'll send you an email when your mug is on its way.</p>
-                            <a href="user.html#orders" class="btn btn--outline">See my orders</a>
+                        <div id="details" class="user__panel">
+                            <h2>account details</h2>
+                            <form class="form" action="#details" method="get">
+                                <div class="form__field">
+                                    <label for="user-first-name">First Name</label>
+                                    <input id="user-first-name" name="first-name" type="text" value="Lucía"
+                                        placeholder="First Name" autocomplete="given-name" required>
+                                </div>
+                                <div class="form__field">
+                                    <label for="user-last-name">Last Name</label>
+                                    <input id="user-last-name" name="last-name" type="text" value="García Tomás"
+                                        placeholder="Last Name" autocomplete="family-name" required>
+                                </div>
+                                <div class="form__field">
+                                    <label for="user-email">Email</label>
+                                    <input id="user-email" name="email" type="email" value="lucia@email.com"
+                                        placeholder="Email" autocomplete="email" required>
+                                </div>
+                                <button class="btn btn--outline" type="submit">Save changes</button>
+                            </form>
                         </div>
                     </div>
                 </div>
