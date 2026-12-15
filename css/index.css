@@ -313,7 +313,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-secondary);
 }
 
-/*me he ayudado con claude para generar el granulado del logo*/
+/*me he ayudado con Claude para generar el granulado del logo*/
 /* Logo granate con granulado */
 .logo {
     position: relative;
@@ -380,7 +380,7 @@ label:not([for="acceptance"]) {
         animation-timeline: scroll();
         animation-range: 0 9.375rem;
 
-        /* me he ayudado de claude para hacer el efecto del header al hacer scroll; en before y after*/
+        /* me he ayudado de Claude para hacer el efecto del header al hacer scroll; en before y after*/
         &::before {
             content: "";
             position: absolute;
@@ -686,7 +686,6 @@ label:not([for="acceptance"]) {
     font: var(--font-small);
 }
 
-/* Selector de cantidad: - 1 + */
 .cart__quantity {
     display: inline-flex;
     align-items: center;
@@ -702,7 +701,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Subtotal y botón abajo del todo */
+
 .cart__footer {
     display: flex;
     flex-direction: column;
@@ -770,7 +769,6 @@ label:not([for="acceptance"]) {
         pointer-events: none;
     }
 
-    /* Hero bajo con el texto centrado */
     &.hero__background--small {
         height: var(--size-hero-sm);
         justify-content: center;
@@ -897,12 +895,11 @@ label:not([for="acceptance"]) {
     column-gap: var(--size-md);
     row-gap: var(--size-ml);
 
-    /* Tablet: dos productos por fila */
     @media (max-width: 1024px) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Móvil: dos productos por fila */
+    /* separación más pequeña para que quepa mejor */
     @media (max-width: 768px) {
         column-gap: var(--size-xs);
         row-gap: var(--size-md);
@@ -912,8 +909,7 @@ label:not([for="acceptance"]) {
 .products__card {
     min-width: 0;
 
-    /* Producto extra: oculto con 3 por fila, aparece con 2 por fila
-       para que la última fila no se quede coja */
+    /* he añadido un producto extra porque al ser impares al ponerse de 2 en 2 la última fila se quedaba coja */
     &.products__card--extra {
         display: none;
 
@@ -961,7 +957,6 @@ label:not([for="acceptance"]) {
         line-height: 1;
     }
 
-    /* Sección "forever favorites" */
     &.products__word--favorites {
         font: var(--font-display-sm);
         text-align: center;
@@ -988,7 +983,6 @@ label:not([for="acceptance"]) {
         object-position: center;
     }
 
-    /* Segunda foto que aparece al pasar el ratón */
     & .products__hover {
         position: absolute;
         top: 0;
@@ -1016,7 +1010,6 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     text-transform: uppercase;
 
-    /* Móvil: valoración y precio uno debajo del otro para que quepan */
     @media (max-width: 768px) {
         flex-direction: column-reverse;
         align-items: start;
@@ -1063,13 +1056,11 @@ label:not([for="acceptance"]) {
         }
     }
 
-    /* Banner alto con el texto arriba a la izquierda */
     &.banner__background--light {
         & .banner__image {
             object-position: top;
         }
 
-        /* Texto en una línea, con el botón pegado debajo */
         & .banner__block {
             max-width: none;
             gap: var(--size-xs);
@@ -1123,7 +1114,6 @@ label:not([for="acceptance"]) {
 }
 
 /* CTA */
-
 .cta.cta--page {
     padding-top: var(--size-xs);
     padding-bottom: 0;
@@ -1201,7 +1191,6 @@ label:not([for="acceptance"]) {
         max-width: 36rem;
     }
 
-    /* Modificador: contenido centrado (Login) */
     &.cta__content--center {
         justify-content: center;
         align-items: center;
@@ -1302,7 +1291,6 @@ label:not([for="acceptance"]) {
 
 .cta__block--tabs {
 
-    /* Al tocar una categoría (móvil y teclado) se oculta la de por defecto */
     &:has(.cta__item:focus-within) {
 
         & .cta__photo,
@@ -1314,15 +1302,15 @@ label:not([for="acceptance"]) {
             opacity: 60%;
         }
     }
-
-    /* Y se muestra la que corresponde a la categoría */
+    /* me he ayudado con Claude  */
+    /* muestra la que corresponde a la categoría */
     &:has(.cta__item:nth-child(1):focus-within) :is(.cta__photo, .cta__text):nth-child(1),
     &:has(.cta__item:nth-child(2):focus-within) :is(.cta__photo, .cta__text):nth-child(2),
     &:has(.cta__item:nth-child(3):focus-within) :is(.cta__photo, .cta__text):nth-child(3) {
         opacity: 100%;
     }
 
-    /* Hover solo en dispositivos con ratón (en móvil el hover se queda pegado) */
+    /* en móvil el hover se queda pegado */
     @media (hover: hover) {
         &:has(.cta__item:hover) {
 
@@ -1352,7 +1340,6 @@ label:not([for="acceptance"]) {
         outline: none;
     }
 
-    /* Móvil: imagen al lado del texto para ver el cambio al tocar */
     @media (max-width: 768px) {
         grid-template-columns: 1fr 1fr;
 
@@ -1471,7 +1458,6 @@ label:not([for="acceptance"]) {
     font: var(--font-lead);
 }
 
-/* Opciones de esmalte: radios con el aspecto de los filtros */
 .pdp__options {
     display: flex;
     flex-wrap: wrap;
@@ -1614,7 +1600,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Pasos del checkout: solo indican el paso, no se pueden pulsar */
+/* solo indica el paso*/
 .user__nav--steps .user__link {
     cursor: default;
 
@@ -1651,7 +1637,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* me he ayudado con la Claude  */
+/* me he ayudado con Claude  */
 /* se ve el primer panel por defecto (pedidos en user, login en checkout) */
 .user__content:not(:has(.user__panel:target)) .user__panel:first-child {
     display: flex;
@@ -1876,14 +1862,14 @@ label:not([for="acceptance"]) {
         animation-timeline: --social;
     }
 }
-
-/* Navegadores sin soporte: se oculta el relleno de la barra */
+/* me he ayudado con claude */
+/* para navegadores sin soporte: se oculta el relleno de la barra */
 @supports not (animation-timeline: scroll()) {
     .social__progress::after {
         display: none;
     }
 }
-
+/* me he ayudado con claude */
 /* Flechas del carrusel, generadas por CSS (Chrome y Edge) */
 @supports selector(::scroll-button(right)) {
     .social__content {
@@ -1936,13 +1922,12 @@ label:not([for="acceptance"]) {
         }
     }
 
-    /* Deja hueco a la derecha de la barra para las flechas */
     .social__controls {
         padding-right: calc(2 * 2.75rem + var(--size-xs) + var(--size-md));
     }
 }
 
-/* Social: variante en cuadrícula (About, sin carrusel) */
+/* social sin carrusel */
 .social__content--grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1970,7 +1955,6 @@ label:not([for="acceptance"]) {
         aspect-ratio: 4 / 5;
     }
 
-    /* Sin flechas: no es un carrusel */
     &::scroll-button(*) {
         content: none;
     }
