@@ -29,12 +29,24 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/loader.css">
     <script defer src="js/index.js"></script>
+    <script defer src="js/loader.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
 </head>
 
-<body>
+<body class="is-loading">
+    <!-- Pantalla de carga -->
+    <div class="loader" role="status" aria-label="Loading">
+        <span class="logo loader__logo"></span>
+        <div class="loader__art">
+            <img src="media/loader-portafilter.png" alt="">
+            <img class="loader__stream" src="media/loader-coffee-stream.png" alt="">
+            <img class="loader__steam" src="media/loader-coffee-steam.png" alt="">
+        </div>
+    </div>
+    <noscript><style>.loader { display: none; } body.is-loading { overflow: auto; }</style></noscript>
     <!-- Cabecera -->
     <header class="header header--overlay">
         <nav>
