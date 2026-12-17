@@ -29,7 +29,6 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/loader.css">
     <script defer src="js/index.js"></script>
     <script defer src="js/loader.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
@@ -61,14 +60,11 @@
                 <li><a class="menu-link" href="#search" aria-label="Search"><i class="ri-search-line"></i></a></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
                 <li><a class="menu-link" href="#cart">Cart (1)</a></li>
-                <li class="open__menu-item">
-                    <a class="open__menu" href="#popup-menu" aria-label="Open menu"><i class="ri-menu-line"></i></a>
-                </li>
             </ul>
             <!-- Popup -->
-            <!-- con JavaScript cambiare el popup a id="trigger-menu" -->
+            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
             <div id="popup-menu" class="popup-menu">
-                <a class="close-popup" href="#" aria-label="Close menu"><i class="ri-close-line"></i></a>
+                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i class="ri-close-line"></i></button>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>

@@ -15,6 +15,8 @@
     --color-line-light: rgba(103, 100, 94, .2);
     --color-scanline: rgba(246, 242, 236, .05);
     --color-overlay: rgba(26, 26, 26, .6);
+
+    /* Relleno del botón al pasar el ratón (se cambia en fondos oscuros) */
     --btn-hover-bg: var(--color-header-text);
     --btn-hover-text: var(--color-background);
 
@@ -25,6 +27,7 @@
     --size-md: 2rem;
     --size-ml: 3rem;
     --size-lg: 4rem;
+
     --size-canvas: 90rem;
     --size-cta: clamp(36rem, 75vh, 48rem);
     --size-banner: 44rem;
@@ -43,6 +46,10 @@
     --size-icon-lg: 1.5rem;
     --size-icon-xl: 2rem;
 
+    /* Loading */
+    --size-loader-logo: min(20rem, 75vw);
+    --size-loader-art: min(12rem, 45vw);
+
     /* Radius */
     --radius-small: .3125rem;
     --radius-large: .75rem;
@@ -59,8 +66,8 @@
 
     --font-h1-bold: 700 clamp(3rem, 5vw, 4rem) "Inter", sans-serif;
     --font-h2-bold: 700 clamp(1.5rem, 5vw, 2.125rem) "Inter", sans-serif;
-    --font-h2-light: 400 clamp(1.5rem, 5vw, 2.125rem) "Inter", sans-serif;
     --font-h3-bold: 700 clamp(1.1875rem, 5vw, 1.5rem) "Inter", sans-serif;
+    --font-h2-light: 400 clamp(1.5rem, 5vw, 2.125rem) "Inter", sans-serif;
     --font-display: 800 clamp(3rem, 5vw, 4rem)/.9 "DM Sans", sans-serif;
     --font-display-sm: 800 clamp(1.5rem, 5vw, 2.125rem) "DM Sans", sans-serif;
     --font-lead: 400 clamp(1.0625rem, 5vw, 1.1875rem)/1.5 "Inter", sans-serif;
@@ -129,6 +136,33 @@
     }
 }
 
+@keyframes pour {
+    0% {
+        clip-path: inset(0 0 54.5% 0);
+    }
+
+    35%,
+    75% {
+        clip-path: inset(0 0 0 0);
+    }
+
+    100% {
+        clip-path: inset(71% 0 0 0);
+    }
+}
+
+@keyframes steam {
+    from {
+        opacity: .2;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-3%);
+    }
+}
+
 /* Reset */
 * {
     padding: 0;
@@ -139,11 +173,17 @@
 
 html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
 }
 
 body {
     background-color: var(--color-white);
     color: var(--color-text);
+}
+
+/*no se puede hacer scroll mientras se carga la pagina*/
+body.is-loading {
+    overflow: hidden;
 }
 
 img {
@@ -237,6 +277,7 @@ a,
         color: inherit;
         border: .0625rem solid currentColor;
 
+        /* Se rellena al pasar el ratón, como los filtros */
         &:hover {
             opacity: 100%;
             background-color: var(--btn-hover-bg);
@@ -313,7 +354,6 @@ label:not([for="acceptance"]) {
     background-color: var(--color-secondary);
 }
 
-/*me he ayudado con Claude para generar el granulado del logo*/
 /* Logo granate con granulado */
 .logo {
     position: relative;
@@ -344,7 +384,6 @@ label:not([for="acceptance"]) {
         }
     }
 }
-
 
 /* Header */
 .header {
@@ -380,7 +419,7 @@ label:not([for="acceptance"]) {
         animation-timeline: scroll();
         animation-range: 0 9.375rem;
 
-        /* me he ayudado de Claude para hacer el efecto del header al hacer scroll; en before y after*/
+        /* Tapa el hueco de encima de la barra */
         &::before {
             content: "";
             position: absolute;
@@ -391,6 +430,7 @@ label:not([for="acceptance"]) {
             background-color: var(--color-white);
         }
 
+        /* Hueco de fuera de las esquinas redondeadas */
         &::after {
             content: "";
             position: absolute;
@@ -412,6 +452,7 @@ label:not([for="acceptance"]) {
             }
         }
 
+        /* Logo crema sobre el vídeo, granate al hacer scroll */
         & .header__logo {
             background-color: var(--color-background);
             animation: logo-color linear both;
@@ -420,7 +461,7 @@ label:not([for="acceptance"]) {
         }
     }
 
-    /* header solido para register, login, user y checkout*/
+    /* Barra sólida desde el principio --> Todas las páginas menos el index */
     &.header--solid {
         animation: none;
         background-color: var(--color-background);
@@ -470,16 +511,21 @@ label:not([for="acceptance"]) {
     margin-left: auto;
 }
 
-.open__menu-item {
+/* Botón del menú (solo en móvil) */
+.header__burguer {
     display: none;
-}
-
-.open__menu {
+    color: inherit;
     font-size: var(--size-icon-lg);
 }
 
 @media (max-width: 768px) {
-    .header__nav>li:not(.header__logo-item):not(.open__menu-item) {
+    .header>nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header__nav>li:not(.header__logo-item) {
         display: none;
     }
 
@@ -488,12 +534,12 @@ label:not([for="acceptance"]) {
         transform: none;
     }
 
-    .open__menu-item {
+    .header__burguer {
         display: block;
-        margin-left: auto;
     }
 }
 
+/* Header sólido desde el principio */
 @supports not (animation-timeline: scroll()) {
     .header.header--overlay {
         background-color: var(--color-background);
@@ -510,8 +556,8 @@ label:not([for="acceptance"]) {
     position: fixed;
     width: 100vw;
     height: 100vh;
-    background-color: var(--color-white);
-    color: var(--color-header-text);
+    background-color: var(--color-text);
+    color: var(--color-background);
     top: 0;
     left: 0;
     display: none;
@@ -519,7 +565,8 @@ label:not([for="acceptance"]) {
     padding: var(--size-lg);
     z-index: 10;
 
-    &:target {
+    /* La clase active la pone js/index.js */
+    &.active {
         display: flex;
     }
 }
@@ -535,9 +582,13 @@ label:not([for="acceptance"]) {
     top: 1rem;
     right: 1rem;
     font-size: var(--size-icon-xl);
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
-/* panel lateral que se usa en Search y Cart */
+/* Drawer: panel lateral que se usa en Search y Cart */
 .drawer {
     position: fixed;
     top: 0;
@@ -686,6 +737,7 @@ label:not([for="acceptance"]) {
     font: var(--font-small);
 }
 
+/* Selector de cantidad: - 1 + */
 .cart__quantity {
     display: inline-flex;
     align-items: center;
@@ -701,7 +753,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-
+/* Subtotal y botón abajo del todo */
 .cart__footer {
     display: flex;
     flex-direction: column;
@@ -769,6 +821,7 @@ label:not([for="acceptance"]) {
         pointer-events: none;
     }
 
+    /* Hero bajo con el texto centrado */
     &.hero__background--small {
         height: var(--size-hero-sm);
         justify-content: center;
@@ -895,11 +948,12 @@ label:not([for="acceptance"]) {
     column-gap: var(--size-md);
     row-gap: var(--size-ml);
 
+    /* Tablet: dos productos por fila */
     @media (max-width: 1024px) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* separación más pequeña para que quepa mejor */
+    /* Móvil: dos productos por fila */
     @media (max-width: 768px) {
         column-gap: var(--size-xs);
         row-gap: var(--size-md);
@@ -909,7 +963,8 @@ label:not([for="acceptance"]) {
 .products__card {
     min-width: 0;
 
-    /* he añadido un producto extra porque al ser impares al ponerse de 2 en 2 la última fila se quedaba coja */
+    /* Producto extra: oculto con 3 por fila, aparece con 2 por fila
+       para que la última fila no se quede coja */
     &.products__card--extra {
         display: none;
 
@@ -957,6 +1012,7 @@ label:not([for="acceptance"]) {
         line-height: 1;
     }
 
+    /* Sección "forever favorites" */
     &.products__word--favorites {
         font: var(--font-display-sm);
         text-align: center;
@@ -983,6 +1039,7 @@ label:not([for="acceptance"]) {
         object-position: center;
     }
 
+    /* Segunda foto que aparece al pasar el ratón */
     & .products__hover {
         position: absolute;
         top: 0;
@@ -1010,6 +1067,7 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     text-transform: uppercase;
 
+    /* Móvil: valoración y precio uno debajo del otro para que quepan */
     @media (max-width: 768px) {
         flex-direction: column-reverse;
         align-items: start;
@@ -1056,11 +1114,13 @@ label:not([for="acceptance"]) {
         }
     }
 
+    /* Banner alto con el texto arriba a la izquierda */
     &.banner__background--light {
         & .banner__image {
             object-position: top;
         }
 
+        /* Texto en una línea, con el botón pegado debajo */
         & .banner__block {
             max-width: none;
             gap: var(--size-xs);
@@ -1114,6 +1174,7 @@ label:not([for="acceptance"]) {
 }
 
 /* CTA */
+
 .cta.cta--page {
     padding-top: var(--size-xs);
     padding-bottom: 0;
@@ -1191,6 +1252,7 @@ label:not([for="acceptance"]) {
         max-width: 36rem;
     }
 
+    /* Modificador: contenido centrado (Login) */
     &.cta__content--center {
         justify-content: center;
         align-items: center;
@@ -1291,6 +1353,7 @@ label:not([for="acceptance"]) {
 
 .cta__block--tabs {
 
+    /* Al tocar una categoría (móvil y teclado) se oculta la de por defecto */
     &:has(.cta__item:focus-within) {
 
         & .cta__photo,
@@ -1302,15 +1365,15 @@ label:not([for="acceptance"]) {
             opacity: 60%;
         }
     }
-    /* me he ayudado con Claude  */
-    /* muestra la que corresponde a la categoría */
+
+    /* Y se muestra la que corresponde a la categoría */
     &:has(.cta__item:nth-child(1):focus-within) :is(.cta__photo, .cta__text):nth-child(1),
     &:has(.cta__item:nth-child(2):focus-within) :is(.cta__photo, .cta__text):nth-child(2),
     &:has(.cta__item:nth-child(3):focus-within) :is(.cta__photo, .cta__text):nth-child(3) {
         opacity: 100%;
     }
 
-    /* en móvil el hover se queda pegado */
+    /* Hover solo en dispositivos con ratón (en móvil el hover se queda pegado) */
     @media (hover: hover) {
         &:has(.cta__item:hover) {
 
@@ -1340,6 +1403,7 @@ label:not([for="acceptance"]) {
         outline: none;
     }
 
+    /* Móvil: imagen al lado del texto para ver el cambio al tocar */
     @media (max-width: 768px) {
         grid-template-columns: 1fr 1fr;
 
@@ -1458,6 +1522,7 @@ label:not([for="acceptance"]) {
     font: var(--font-lead);
 }
 
+/* Opciones de esmalte: radios con el aspecto de los filtros */
 .pdp__options {
     display: flex;
     flex-wrap: wrap;
@@ -1600,7 +1665,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* solo indica el paso*/
+/* Pasos del checkout: solo indican el paso, no se pueden pulsar */
 .user__nav--steps .user__link {
     cursor: default;
 
@@ -1637,7 +1702,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* me he ayudado con Claude  */
+/* me he ayudado con la Claude  */
 /* se ve el primer panel por defecto (pedidos en user, login en checkout) */
 .user__content:not(:has(.user__panel:target)) .user__panel:first-child {
     display: flex;
@@ -1862,14 +1927,14 @@ label:not([for="acceptance"]) {
         animation-timeline: --social;
     }
 }
-/* me he ayudado con claude */
-/* para navegadores sin soporte: se oculta el relleno de la barra */
+
+/* Navegadores sin soporte: se oculta el relleno de la barra */
 @supports not (animation-timeline: scroll()) {
     .social__progress::after {
         display: none;
     }
 }
-/* me he ayudado con claude */
+
 /* Flechas del carrusel, generadas por CSS (Chrome y Edge) */
 @supports selector(::scroll-button(right)) {
     .social__content {
@@ -1922,12 +1987,13 @@ label:not([for="acceptance"]) {
         }
     }
 
+    /* Deja hueco a la derecha de la barra para las flechas */
     .social__controls {
         padding-right: calc(2 * 2.75rem + var(--size-xs) + var(--size-md));
     }
 }
 
-/* social sin carrusel */
+/* Social: variante en cuadrícula (About, sin carrusel) */
 .social__content--grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1955,6 +2021,7 @@ label:not([for="acceptance"]) {
         aspect-ratio: 4 / 5;
     }
 
+    /* Sin flechas: no es un carrusel */
     &::scroll-button(*) {
         content: none;
     }
@@ -1993,6 +2060,62 @@ label:not([for="acceptance"]) {
     width: clamp(8.75rem, 18vw, 13.75rem);
     height: auto;
 }
+
+/* Cargar la página de inicio con la animación */
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-md);
+    background-color: var(--color-white);
+    transition: transform .8s cubic-bezier(.7, 0, .3, 1);
+}
+
+.loader--hidden {
+    transform: translateY(-100%);
+}
+
+.loader__logo {
+    width: var(--size-loader-logo)
+}
+
+/* dibujo de la animación */
+.loader__art {
+    position: relative;
+    width: var(--size-loader-art);
+    aspect-ratio: 600 / 470;
+
+    & img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* movimiento de la animación */
+.loader__stream {
+    animation: pour 2.6s ease-in infinite;
+}
+
+.loader__steam {
+    animation: steam 1.3s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader__stream {
+        animation-duration: 6s;
+    }
+
+    .loader__steam {
+        animation: none;
+    }
+}
+
 
 /* Footer */
 .footer {
