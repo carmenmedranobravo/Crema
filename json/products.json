@@ -1,0 +1,434 @@
+[
+  {
+    "id": "moo-mug",
+    "name": "moo cup",
+    "price": 27,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 231,
+    "shortDescription": "Black cow spots on a cream glaze, wavy handle",
+    "description": "Black cow spots painted by hand on a cream-glazed, wobbly mug with a wavy handle. Hand-built in small batches, so no two spots ever land in the same place.",
+    "details": "Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/moo-mug.avif",
+        "webp": "media/moo-mug.webp",
+        "jpg": "media/moo-mug.jpg",
+        "alt": "Cream cup with black cow spots and a wavy handle"
+      },
+      {
+        "avif": "media/moo-mug-hover.avif",
+        "webp": "media/moo-mug-hover.webp",
+        "jpg": "media/moo-mug-hover.jpg",
+        "alt": "Moo cup filled with coffee on a table"
+      },
+      {
+        "avif": "media/moo-mug-pdp.avif",
+        "webp": "media/moo-mug-pdp.webp",
+        "jpg": "media/moo-mug-pdp.jpg",
+        "alt": "Close-up of the hand-painted cow spots"
+      }
+    ]
+  },
+  {
+    "id": "stripe-mug",
+    "name": "stripe mug",
+    "price": 24,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 184,
+    "shortDescription": "Hand-painted navy stripes on a cream glaze",
+    "description": "Navy stripes brushed on by hand over a soft cream glaze. A classic everyday mug, a little wonky in all the right places.",
+    "details": "Stoneware clay, 330 ml. Hand-painted and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/stripe-mug.avif",
+        "webp": "media/stripe-mug.webp",
+        "jpg": "media/stripe-mug.jpg",
+        "alt": "Cream mug with hand-painted navy stripes"
+      },
+      {
+        "avif": "media/stripe-mug-hover.avif",
+        "webp": "media/stripe-mug-hover.webp",
+        "jpg": "media/stripe-mug-hover.jpg",
+        "alt": "Stripe mug with coffee on a kitchen table"
+      }
+    ]
+  },
+  {
+    "id": "morning-mug",
+    "name": "morning mug",
+    "price": 27,
+    "currency": "EUR",
+    "rating": 5,
+    "reviews": 326,
+    "shortDescription": "Speckled clay with a hand-carved good morning",
+    "description": "Speckled clay with a good morning carved by hand into the side, so the first coffee of the day always comes with a hello.",
+    "details": "Speckled stoneware, 350 ml. Hand-carved and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/morning-mug.avif",
+        "webp": "media/morning-mug.webp",
+        "jpg": "media/morning-mug.jpg",
+        "alt": "Speckled stoneware mug with carved 'good morning' lettering"
+      },
+      {
+        "avif": "media/morning-mug-hover.avif",
+        "webp": "media/morning-mug-hover.webp",
+        "jpg": "media/morning-mug-hover.jpg",
+        "alt": "Morning mug with fresh coffee in the morning light"
+      }
+    ]
+  },
+  {
+    "id": "mosaic-mug",
+    "name": "mosaic mug",
+    "price": 25,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 158,
+    "shortDescription": "Tiny cobalt flowers on a classic cream mug",
+    "description": "Tiny cobalt flowers painted one by one on a classic cream mug. Small enough to hold in one hand, pretty enough to leave out on the shelf.",
+    "details": "Stoneware clay, 300 ml. Hand-painted and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/mosaic-mug.avif",
+        "webp": "media/mosaic-mug.webp",
+        "jpg": "media/mosaic-mug.jpg",
+        "alt": "Cream mug with tiny blue flowers under an espresso machine"
+      },
+      {
+        "avif": "media/mosaic-mug-hover.avif",
+        "webp": "media/mosaic-mug-hover.webp",
+        "jpg": "media/mosaic-mug-hover.jpg",
+        "alt": "Mosaic mug with coffee, close-up of the blue flowers"
+      }
+    ]
+  },
+  {
+    "id": "gray-mug",
+    "name": "gray mug",
+    "price": 26,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 143,
+    "shortDescription": "Charcoal glaze with a raw clay rim",
+    "description": "A deep charcoal glaze that stops just short of the rim, leaving a band of raw clay. Calm, simple and made for long, slow lattes.",
+    "details": "Stoneware clay, 350 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/gray-mug.avif",
+        "webp": "media/gray-mug.webp",
+        "jpg": "media/gray-mug.jpg",
+        "alt": "Charcoal grey mug with a latte held in both hands"
+      },
+      {
+        "avif": "media/gray-mug-hover.avif",
+        "webp": "media/gray-mug-hover.webp",
+        "jpg": "media/gray-mug-hover.jpg",
+        "alt": "Gray mug with a latte on a wooden table"
+      }
+    ]
+  },
+  {
+    "id": "bloom-cup",
+    "name": "bloom cup",
+    "price": 26,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 143,
+    "shortDescription": "Rust bloom with red flecks on a white glaze, no handle",
+    "description": "A rust bloom with red flecks spreading over a white glaze. No handle, so you can wrap both hands around it on cold mornings.",
+    "details": "Stoneware clay, 250 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/bloom-cup.avif",
+        "webp": "media/bloom-cup.webp",
+        "jpg": "media/bloom-cup.jpg",
+        "alt": "White cup without a handle with a rust bloom and red flecks"
+      },
+      {
+        "avif": "media/bloom-cup-hover.avif",
+        "webp": "media/bloom-cup-hover.webp",
+        "jpg": "media/bloom-cup-hover.jpg",
+        "alt": "Bloom cup with coffee held in two hands"
+      }
+    ]
+  },
+  {
+    "id": "vichy-mug",
+    "name": "vichy mug",
+    "price": 22,
+    "currency": "EUR",
+    "rating": 4,
+    "reviews": 88,
+    "shortDescription": "Soft blue checks on raw stoneware",
+    "description": "Soft blue checks painted straight onto raw stoneware, like a picnic tablecloth you can drink from. Light, simple and easy to love.",
+    "details": "Raw stoneware, 280 ml. Hand-painted in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/vichy-mug.avif",
+        "webp": "media/vichy-mug.webp",
+        "jpg": "media/vichy-mug.jpg",
+        "alt": "Blue checkered stoneware cup with a cappuccino"
+      },
+      {
+        "avif": "media/vichy-mug-hover.avif",
+        "webp": "media/vichy-mug-hover.webp",
+        "jpg": "media/vichy-mug-hover.jpg",
+        "alt": "Vichy mug with a cappuccino on a table"
+      }
+    ]
+  },
+  {
+    "id": "daisy-mug",
+    "name": "daisy mug",
+    "price": 27,
+    "currency": "EUR",
+    "rating": 5,
+    "reviews": 241,
+    "shortDescription": "Wavy rim with hand-painted blue daisies",
+    "description": "Blue daisies painted by hand around a wavy rim. A cheerful little mug that makes every coffee feel like spring.",
+    "details": "Stoneware clay, 300 ml. Hand-built and painted in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/daisy-mug.avif",
+        "webp": "media/daisy-mug.webp",
+        "jpg": "media/daisy-mug.jpg",
+        "alt": "Wavy cream mug with hand-painted blue daisies"
+      },
+      {
+        "avif": "media/daisy-mug-hover.avif",
+        "webp": "media/daisy-mug-hover.webp",
+        "jpg": "media/daisy-mug-hover.jpg",
+        "alt": "Daisy mug with coffee, close-up of the painted daisies"
+      }
+    ]
+  },
+  {
+    "id": "speckle-mug",
+    "name": "speckle mug",
+    "price": 24,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 119,
+    "shortDescription": "Red speckles and a twisted handle, stacks in threes",
+    "description": "Red speckles scattered over a creamy glaze and a twisted handle you'll want to hold all day. Made to stack in threes on the shelf.",
+    "details": "Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/speckle-mug.avif",
+        "webp": "media/speckle-mug.webp",
+        "jpg": "media/speckle-mug.jpg",
+        "alt": "Three stacked cups with red speckles and twisted handles"
+      },
+      {
+        "avif": "media/speckle-mug-hover.avif",
+        "webp": "media/speckle-mug-hover.webp",
+        "jpg": "media/speckle-mug-hover.jpg",
+        "alt": "Speckle mug with coffee, showing the twisted handle"
+      }
+    ]
+  },
+  {
+    "id": "earth-cup",
+    "name": "earth cup",
+    "price": 32,
+    "currency": "EUR",
+    "rating": 5,
+    "reviews": 67,
+    "shortDescription": "Rustic brown glaze with a matching saucer",
+    "description": "A rustic brown glaze with an earthy, uneven finish, served with its own matching saucer. Made for cappuccinos and slow weekend mornings.",
+    "details": "Stoneware clay, 250 ml cup with matching saucer. Hand-built and glazed in our studio, then fired at 1240 °C. Each set is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/earth-cup.avif",
+        "webp": "media/earth-cup.webp",
+        "jpg": "media/earth-cup.jpg",
+        "alt": "Rustic brown cup with saucer and latte art"
+      },
+      {
+        "avif": "media/earth-cup-hover.avif",
+        "webp": "media/earth-cup-hover.webp",
+        "jpg": "media/earth-cup-hover.jpg",
+        "alt": "Earth cup and saucer with a cappuccino on a table"
+      }
+    ]
+  },
+  {
+    "id": "cherry-cup",
+    "name": "cherry cup",
+    "price": 28,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 203,
+    "shortDescription": "Glossy tomato red with a scalloped ring handle",
+    "description": "A glossy tomato red glaze with a scalloped ring handle. Bold, bright and impossible to lose in the cupboard.",
+    "details": "Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/cherry-cup.avif",
+        "webp": "media/cherry-cup.webp",
+        "jpg": "media/cherry-cup.jpg",
+        "alt": "Glossy red mug with a scalloped ring handle"
+      },
+      {
+        "avif": "media/cherry-cup-hover.avif",
+        "webp": "media/cherry-cup-hover.webp",
+        "jpg": "media/cherry-cup-hover.jpg",
+        "alt": "Cherry cup with coffee, close-up of the scalloped handle"
+      }
+    ]
+  },
+  {
+    "id": "mocha-cup",
+    "name": "mocha cup",
+    "price": 21,
+    "currency": "EUR",
+    "rating": 4,
+    "reviews": 76,
+    "shortDescription": "Dimpled cocoa glaze, no handle, made for espresso",
+    "description": "A small dimpled cup in a deep cocoa glaze, with no handle and just the right size for an espresso. Your thumb fits right in the dimples.",
+    "details": "Stoneware clay, 120 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/mocha-cup.avif",
+        "webp": "media/mocha-cup.webp",
+        "jpg": "media/mocha-cup.jpg",
+        "alt": "Dimpled brown cup under an espresso machine"
+      },
+      {
+        "avif": "media/mocha-cup-hover.avif",
+        "webp": "media/mocha-cup-hover.webp",
+        "jpg": "media/mocha-cup-hover.jpg",
+        "alt": "Mocha cup with an espresso, close-up of the dimples"
+      }
+    ]
+  },
+  {
+    "id": "candy-mug",
+    "name": "candy mug",
+    "price": 23,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 188,
+    "shortDescription": "Hand-painted rainbow stripes, sized for a flat white",
+    "description": "Rainbow stripes painted by hand, one colour at a time. Sized for a flat white and guaranteed to brighten a grey morning.",
+    "details": "Stoneware clay, 220 ml. Hand-painted and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/candy-mug.avif",
+        "webp": "media/candy-mug.webp",
+        "jpg": "media/candy-mug.jpg",
+        "alt": "Cream mug with hand-painted rainbow stripes"
+      },
+      {
+        "avif": "media/candy-mug-hover.avif",
+        "webp": "media/candy-mug-hover.webp",
+        "jpg": "media/candy-mug-hover.jpg",
+        "alt": "Candy mug with a flat white on a table"
+      }
+    ]
+  },
+  {
+    "id": "cloud-cup",
+    "name": "cloud cup",
+    "price": 28,
+    "currency": "EUR",
+    "rating": 5,
+    "reviews": 152,
+    "shortDescription": "Wavy cream cup, no handles",
+    "description": "A soft, wavy cream cup with no handles, shaped like a little cloud. Light in the hand and lovely for tea or lattes.",
+    "details": "Stoneware clay, 250 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/cloud-cup.avif",
+        "webp": "media/cloud-cup.webp",
+        "jpg": "media/cloud-cup.jpg",
+        "alt": "Wavy cream cup without a handle"
+      },
+      {
+        "avif": "media/cloud-cup-hover.avif",
+        "webp": "media/cloud-cup-hover.webp",
+        "jpg": "media/cloud-cup-hover.jpg",
+        "alt": "Cloud cup with a latte held in two hands"
+      }
+    ]
+  },
+  {
+    "id": "sun-mug",
+    "name": "sun mug",
+    "price": 29,
+    "currency": "EUR",
+    "rating": 4.5,
+    "reviews": 212,
+    "shortDescription": "Pink and tangerine checks on a wobbly hand-built mug",
+    "description": "Pink and tangerine checks painted by hand on a wobbly, hand-built mug. A little bit of sunshine for your morning coffee.",
+    "details": "Stoneware clay, 300 ml. Hand-built and painted in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/sun-mug.avif",
+        "webp": "media/sun-mug.webp",
+        "jpg": "media/sun-mug.jpg",
+        "alt": "Pink and orange checkered mug held against a white t-shirt"
+      },
+      {
+        "avif": "media/sun-mug-hover.avif",
+        "webp": "media/sun-mug-hover.webp",
+        "jpg": "media/sun-mug-hover.jpg",
+        "alt": "Sun mug filled with coffee on a table"
+      }
+    ]
+  },
+  {
+    "id": "smiley-mug",
+    "name": "smiley mug",
+    "price": 25,
+    "currency": "EUR",
+    "rating": 5,
+    "reviews": 176,
+    "shortDescription": "Pastel pink and sky blue with hand-painted yellow smiles",
+    "description": "Pastel pink or sky blue, with a yellow smile painted by hand on every mug. The easiest gift to give, and the hardest one to give away.",
+    "details": "Stoneware clay, 300 ml. Hand-built and painted in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
+    "images": [
+      {
+        "avif": "media/smiley-mug.avif",
+        "webp": "media/smiley-mug.webp",
+        "jpg": "media/smiley-mug.jpg",
+        "alt": "Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
+      }
+    ]
+  }
+]

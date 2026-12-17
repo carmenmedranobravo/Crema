@@ -30,13 +30,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
+    <script defer src="js/pdp.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
 </head>
 
 <body>
-   <!-- Cabecera -->
-    <header class="header header--overlay">
+    <!-- Cabecera -->
+    <header class="header header--overlay header--solid">
         <nav>
             <ul class="header__nav">
                 <li><a class="menu-link" href="shop.html">Shop</a></li>
@@ -76,9 +77,9 @@
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
                         <ul class="search__list">
-                            <li><a href="pdp.html">moo cup</a></li>
-                            <li><a href="pdp.html">morning mug</a></li>
-                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="pdp.html?id=moo-mug">moo cup</a></li>
+                            <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
+                            <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
                             <li><a href="shop.html">sets &amp; gifts</a></li>
                         </ul>
                     </div>
@@ -91,7 +92,7 @@
                     <h2 class="drawer__title">1 item</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
                     <div class="cart__item">
-                        <a href="pdp.html" class="cart__link" aria-label="View moo cup">
+                        <a href="pdp.html?id=moo-mug" class="cart__link" aria-label="View moo cup">
                             <picture class="cart__image">
                                 <source srcset="media/moo-mug.avif" type="image/avif">
                                 <source srcset="media/moo-mug.webp" type="image/webp">
@@ -118,43 +119,44 @@
             </div>
         </nav>
     </header>
-    <!-- con JavaScript hare que aparezcan los datos del producto que se ha seleccionado -->
+
     <main>
         <!-- PDP -->
+        <!-- pdp.js rellena esta sección con el producto de la URL (pdp.html?id=moo-mug) -->
         <section class="pdp section">
             <div class="pdp__block block">
-                <div class="pdp__gallery">
+                <div class="pdp__gallery" id="pdp-gallery">
                     <div class="pdp__photos">
                         <picture class="pdp__photo">
                             <source srcset="media/moo-mug.avif" type="image/avif">
                             <source srcset="media/moo-mug.webp" type="image/webp">
-                            <img src="media/moo-mug.jpg" alt="Sun mug in tangerine with pink and orange checks">
+                            <img src="media/moo-mug.jpg" alt="Cream cup with black cow spots and a wavy handle">
                         </picture>
                     </div>
                     <picture>
                         <source srcset="media/moo-mug-hover.avif" type="image/avif">
                         <source srcset="media/moo-mug-hover.webp" type="image/webp">
-                        <img src="media/moo-mug-hover.jpg" alt="Sun mug filled with coffee on a table" loading="lazy">
+                        <img src="media/moo-mug-hover.jpg" alt="Moo cup filled with coffee on a table" loading="lazy">
                     </picture>
                     <picture>
                         <source srcset="media/moo-mug-pdp.avif" type="image/avif">
                         <source srcset="media/moo-mug-pdp.webp" type="image/webp">
-                        <img src="media/moo-mug-pdp.jpg" alt="Close-up of the hand-painted checks" loading="lazy">
+                        <img src="media/moo-mug-pdp.jpg" alt="Close-up of the hand-painted cow spots" loading="lazy">
                     </picture>
                 </div>
 
                 <div class="pdp__info">
                     <div class="pdp__head">
-                        <p class="products__rating">
+                        <p class="products__rating" id="pdp-rating">
                             <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
                             (231)
                         </p>
-                        <h1 class="pdp__name">moo cup</h1>
-                        <p class="pdp__price">€27.00</p>
+                        <h1 class="pdp__name" id="pdp-name">moo cup</h1>
+                        <p class="pdp__price" id="pdp-price">€27.00</p>
                     </div>
-                    <p class="pdp__text">Black cow spots painted by hand on a cream-glazed, wobbly mug with a wavy
-                        handle. Hand-built in small batches, so no two spots ever land in the same place.</p>
+                    <p class="pdp__text" id="pdp-description">Black cow spots painted by hand on a cream-glazed, wobbly
+                        mug with a wavy handle. Hand-built in small batches, so no two spots ever land in the same place.</p>
 
                     <div class="pdp__buy">
                         <div class="cart__quantity">
@@ -163,23 +165,24 @@
                             <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
                         </div>
                         <!-- con JavaScript hare que se actualice el carrito -->
-                        <a href="#cart" class="btn cart__checkout">Add to cart · €27.00</a>
+                        <button type="button" class="btn cart__checkout open-cart" id="pdp-add">Add to cart · €27.00</button>
                     </div>
 
                     <div>
                         <details class="pdp__details" open>
                             <summary>Details</summary>
-                            <p>Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each
-                                piece is one of a kind.</p>
+                            <p id="pdp-details">Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at
+                                1240 °C. Each piece is one of a kind.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Care</summary>
-                            <p>Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each
-                                piece is one of a kind.</p>
+                            <p id="pdp-care">Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted
+                                glaze bright for longer.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Shipping</summary>
-                            <p>Packed with care and shipped in 2-4 working days. Free shipping on orders over €50..</p>
+                            <p id="pdp-shipping">Packed with care and shipped in 2-4 working days. Free shipping on orders
+                                over €50.</p>
                         </details>
                     </div>
                 </div>
@@ -192,7 +195,7 @@
                 <h2 class="products__word products__word--favorites">you may also like</h2>
                 <ul class="products__content">
                     <li class="products__card">
-                        <a href="pdp.html" class="products__link">
+                        <a href="pdp.html?id=cloud-cup" class="products__link">
                             <div class="products__head">
                                 <span class="products__word">cloud cup</span>
                             </div>
@@ -200,8 +203,7 @@
                                 <picture>
                                     <source srcset="media/cloud-cup.avif" type="image/avif">
                                     <source srcset="media/cloud-cup.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cloud-cup.jpg"
-                                        alt="Wavy cream cup without a handle" loading="lazy">
+                                    <img class="img-radius" src="media/cloud-cup.jpg" alt="Wavy cream cup without a handle" loading="lazy">
                                 </picture>
                                 <picture class="products__hover">
                                     <source srcset="media/cloud-cup-hover.avif" type="image/avif">
@@ -222,7 +224,7 @@
                         </a>
                     </li>
                     <li class="products__card">
-                        <a href="pdp.html" class="products__link">
+                        <a href="pdp.html?id=vichy-mug" class="products__link">
                             <div class="products__head">
                                 <span class="products__word">vichy mug</span>
                             </div>
@@ -252,7 +254,7 @@
                         </a>
                     </li>
                     <li class="products__card">
-                        <a href="pdp.html" class="products__link">
+                        <a href="pdp.html?id=mocha-cup" class="products__link">
                             <div class="products__head">
                                 <span class="products__word">mocha cup</span>
                             </div>
@@ -283,7 +285,7 @@
                     </li>
                     <!-- Solo se ve cuando hay 2 productos por fila, para completar la última fila -->
                     <li class="products__card products__card--extra">
-                        <a href="pdp.html" class="products__link">
+                        <a href="pdp.html?id=smiley-mug" class="products__link">
                             <div class="products__head">
                                 <span class="products__word">smiley mug</span>
                             </div>
@@ -292,8 +294,7 @@
                                     <source srcset="media/cta-about-gifts.avif" type="image/avif">
                                     <source srcset="media/cta-about-gifts.webp" type="image/webp">
                                     <img class="img-radius" src="media/cta-about-gifts.jpg"
-                                        alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
-                                        loading="lazy">
+                                        alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands" loading="lazy">
                                 </picture>
                             </div>
                             <div class="products__info">
