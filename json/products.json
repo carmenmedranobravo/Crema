@@ -424,10 +424,22 @@
     "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
     "images": [
       {
-        "avif": "media/smiley-mug.avif",
-        "webp": "media/smiley-mug.webp",
-        "jpg": "media/smiley-mug.jpg",
+        "avif": "media/cta-about-gifts.avif",
+        "webp": "media/cta-about-gifts.webp",
+        "jpg": "media/cta-about-gifts.jpg",
         "alt": "Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
+      },
+      {
+        "avif": "media/cta-about-gifts-hover.avif",
+        "webp": "media/cta-about-gifts-hover.webp",
+        "jpg": "media/scta-about-gifts-hover.jpg",
+        "alt": "Sun mug filled with coffee on a table"
+      },
+      {
+        "avif": "media/cta-about-gifts-pdp.avif",
+        "webp": "media/cta-about-gifts-pdp.webp",
+        "jpg": "media/cta-about-gifts-pdp.jpg",
+        "alt": "Sun mug filled with coffee on a table"
       }
     ]
   }
