@@ -46,7 +46,7 @@
     --size-icon-lg: 1.5rem;
     --size-icon-xl: 2rem;
 
-    /* Loading */
+    /* Loader */
     --size-loader-logo: min(20rem, 75vw);
     --size-loader-art: min(12rem, 45vw);
 
@@ -207,6 +207,8 @@ button {
     border: none;
     background: none;
     cursor: pointer;
+    color: inherit;
+    font: inherit;
 }
 
 /* Components */
@@ -556,8 +558,8 @@ label:not([for="acceptance"]) {
     position: fixed;
     width: 100vw;
     height: 100vh;
-    background-color: var(--color-text);
-    color: var(--color-background);
+    background-color: var(--color-white);
+    color: var(--color-header-text);
     top: 0;
     left: 0;
     display: none;
@@ -599,7 +601,8 @@ label:not([for="acceptance"]) {
     visibility: hidden;
     transition: visibility 0s 400ms;
 
-    &:target {
+    /* La clase active la pone js/index.js */
+    &.active {
         visibility: visible;
         transition-delay: 0s;
 
