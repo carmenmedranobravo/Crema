@@ -573,6 +573,10 @@ label:not([for="acceptance"]) {
     }
 }
 
+.header:has(.popup-menu.active) .header__logo-item {
+    visibility: hidden;
+}
+
 .popup-menu__nav {
     display: flex;
     flex-direction: column;
