@@ -616,7 +616,6 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Fondo oscuro: al pulsarlo se cierra */
 .drawer__overlay {
     position: absolute;
     top: 0;
@@ -628,7 +627,7 @@ label:not([for="acceptance"]) {
     transition: opacity 400ms;
 }
 
-/* Panel que entra desde la derecha */
+/* Panel que entra, search y cart */
 .drawer__panel {
     position: absolute;
     top: 0;
@@ -671,6 +670,7 @@ label:not([for="acceptance"]) {
     width: 100%;
     border-radius: var(--radius-small);
     font: var(--font-p);
+    font-size: 1rem;
     background-color: var(--color-search);
     color: var(--color-text);
 
@@ -679,7 +679,7 @@ label:not([for="acceptance"]) {
         opacity: 100%;
     }
 
-    /* quita la X del navegador */
+    /* la x no me gusta, la quito y añado otra jj*/
     &::-webkit-search-cancel-button {
         display: none;
     }
@@ -725,7 +725,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Resultados del buscador: foto, nombre y precio en 2 columnas */
+/* resultado del buscador en 2 columnas */
 .search__list--grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
