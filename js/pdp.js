@@ -1,10 +1,6 @@
-// PDP: muestra el producto que llega en la URL, por ejemplo pdp.html?id=moo-mug
-
-// 1. Leo el id de la URL (si no hay, enseño el moo cup)
 const PARAMS = new URLSearchParams(window.location.search)
 const PRODUCT_ID = PARAMS.get('id') || 'moo-mug'
 
-// 2. Huecos de pdp.html que voy a rellenar
 const GALLERY = document.getElementById('pdp-gallery')
 const RATING = document.getElementById('pdp-rating')
 const NAME = document.getElementById('pdp-name')
@@ -15,10 +11,10 @@ const DETAILS = document.getElementById('pdp-details')
 const CARE = document.getElementById('pdp-care')
 const SHIPPING = document.getElementById('pdp-shipping')
 
-// 27 → "€27.00"
+// transforma el formato del precio para que aparezca el sibolo del €
 const formatPrice = (price) => `€${price.toFixed(2)}`
 
-// 4.5 → 4 estrellas llenas, 1 media y ninguna vacía
+// rating
 const createStars = (rating) => {
     let stars = ''
     for (let i = 1; i <= 5; i++) {
@@ -33,7 +29,7 @@ const createStars = (rating) => {
     return stars
 }
 
-// Un <picture> con avif, webp y jpg
+// image
 const createPicture = (image, className, lazy) => `
     <picture${className ? ` class="${className}"` : ''}>
         <source srcset="${image.avif}" type="image/avif">
@@ -41,7 +37,7 @@ const createPicture = (image, className, lazy) => `
         <img src="${image.jpg}" alt="${image.alt}"${lazy ? ' loading="lazy"' : ''}>
     </picture>`
 
-// 3. Pinto el producto en la página
+// datos del producto
 const showProduct = (product) => {
     document.title = `Crema | ${product.name}`
 
@@ -54,16 +50,17 @@ const showProduct = (product) => {
     CARE.textContent = product.care
     SHIPPING.textContent = product.shipping
 
-    // La primera foto va dentro de .pdp__photos; las demás, debajo
+    // la primera foto en grande, las otras dos debajo
     const [firstImage, ...otherImages] = product.images
     let gallery = `<div class="pdp__photos">${createPicture(firstImage, 'pdp__photo', false)}</div>`
     otherImages.forEach((image) => {
         gallery += createPicture(image, '', true)
     })
     GALLERY.innerHTML = gallery
+    document.querySelector('.pdp').classList.remove('pdp--loading')
 }
 
-// 4. Cargo el JSON y busco el producto por su id
+// carga el json y filtro por id
 fetch('json/products.json')
     .then((response) => response.json())
     .then((products) => {

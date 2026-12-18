@@ -1449,7 +1449,7 @@ label:not([for="acceptance"]) {
 
 .pdp__block {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: var(--size-lg);
     color: var(--color-header-text);
@@ -1458,6 +1458,11 @@ label:not([for="acceptance"]) {
         grid-template-columns: 1fr;
         gap: var(--size-md);
     }
+    transition: opacity 300ms;
+}
+
+.pdp--loading .pdp__block {
+    opacity: 0;
 }
 
 .pdp__gallery {
@@ -1478,16 +1483,20 @@ label:not([for="acceptance"]) {
         border-radius: var(--radius-small);
     }
 }
-
 .pdp__photos {
     grid-column: 1 / -1;
     display: grid;
+}
+
+.pdp__photos img {
+    max-height: calc(100vh - 12rem);
 }
 
 .pdp__photo {
     grid-area: 1 / 1;
     opacity: 1;
 }
+
 
 .pdp__info {
     position: sticky;

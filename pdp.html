@@ -47,14 +47,17 @@
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
-                <li><button class="menu-link open-search" type="button" aria-label="Search"><i class="ri-search-line"></i></button></li>
+                <li><button class="menu-link open-search" type="button" aria-label="Search"><i
+                            class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
                 <li><button class="menu-link open-cart" type="button">Cart (1)</button></li>
             </ul>
             <!-- Popup -->
-            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i
+                    class="ri-menu-line"></i></button>
             <div id="popup-menu" class="popup-menu">
-                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i class="ri-close-line"></i></button>
+                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i
+                        class="ri-close-line"></i></button>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
@@ -68,7 +71,8 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i
+                            class="ri-close-line"></i></button>
                     <!-- con JavaScript hare los resultados de busqueda -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
@@ -90,7 +94,8 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">1 item</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i
+                            class="ri-close-line"></i></button>
                     <div class="cart__item">
                         <a href="pdp.html?id=moo-mug" class="cart__link" aria-label="View moo cup">
                             <picture class="cart__image">
@@ -122,8 +127,7 @@
 
     <main>
         <!-- PDP -->
-        <!-- pdp.js rellena esta sección con el producto de la URL (pdp.html?id=moo-mug) -->
-        <section class="pdp section">
+        <section class="pdp section pdp--loading">
             <div class="pdp__block block">
                 <div class="pdp__gallery" id="pdp-gallery">
                     <div class="pdp__photos">
@@ -156,7 +160,8 @@
                         <p class="pdp__price" id="pdp-price">€27.00</p>
                     </div>
                     <p class="pdp__text" id="pdp-description">Black cow spots painted by hand on a cream-glazed, wobbly
-                        mug with a wavy handle. Hand-built in small batches, so no two spots ever land in the same place.</p>
+                        mug with a wavy handle. Hand-built in small batches, so no two spots ever land in the same
+                        place.</p>
 
                     <div class="pdp__buy">
                         <div class="cart__quantity">
@@ -165,23 +170,27 @@
                             <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
                         </div>
                         <!-- con JavaScript hare que se actualice el carrito -->
-                        <button type="button" class="btn cart__checkout open-cart" id="pdp-add">Add to cart · €27.00</button>
+                        <button type="button" class="btn cart__checkout open-cart" id="pdp-add">Add to cart ·
+                            €27.00</button>
                     </div>
 
                     <div>
                         <details class="pdp__details" open>
                             <summary>Details</summary>
-                            <p id="pdp-details">Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired at
+                            <p id="pdp-details">Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired
+                                at
                                 1240 °C. Each piece is one of a kind.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Care</summary>
-                            <p id="pdp-care">Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted
+                            <p id="pdp-care">Dishwasher and microwave safe. Hand-wash now and then to keep the
+                                hand-painted
                                 glaze bright for longer.</p>
                         </details>
                         <details class="pdp__details">
                             <summary>Shipping</summary>
-                            <p id="pdp-shipping">Packed with care and shipped in 2-4 working days. Free shipping on orders
+                            <p id="pdp-shipping">Packed with care and shipped in 2-4 working days. Free shipping on
+                                orders
                                 over €50.</p>
                         </details>
                     </div>
@@ -203,7 +212,8 @@
                                 <picture>
                                     <source srcset="media/cloud-cup.avif" type="image/avif">
                                     <source srcset="media/cloud-cup.webp" type="image/webp">
-                                    <img class="img-radius" src="media/cloud-cup.jpg" alt="Wavy cream cup without a handle" loading="lazy">
+                                    <img class="img-radius" src="media/cloud-cup.jpg"
+                                        alt="Wavy cream cup without a handle" loading="lazy">
                                 </picture>
                                 <picture class="products__hover">
                                     <source srcset="media/cloud-cup-hover.avif" type="image/avif">
@@ -294,7 +304,13 @@
                                     <source srcset="media/cta-about-gifts.avif" type="image/avif">
                                     <source srcset="media/cta-about-gifts.webp" type="image/webp">
                                     <img class="img-radius" src="media/cta-about-gifts.jpg"
-                                        alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands" loading="lazy">
+                                        alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
+                                        loading="lazy">
+                                </picture>
+                                <picture class="products__hover">
+                                    <source srcset="media/cta-about-gifts-hover.avif" type="image/avif">
+                                    <source srcset="media/cta-about-gifts-hover.webp" type="image/webp">
+                                    <img class="img-radius" src="media/cta-about-gifts-hover.jpg" alt="" loading="lazy">
                                 </picture>
                             </div>
                             <div class="products__info">
