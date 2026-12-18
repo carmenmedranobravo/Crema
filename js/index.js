@@ -48,6 +48,7 @@ CLOSE_DRAWER.forEach((button) => {
 
 const SEARCH_INPUT = document.getElementById('search-input')
 const SEARCH_RESULTS = document.getElementById('search-results')
+const SEARCH_CLEAR = document.getElementById('search-clear')
 let allProducts = []
 
 // cargo los productos una vez
@@ -62,6 +63,7 @@ const DEFAULT_SUGGESTIONS = SEARCH_RESULTS.innerHTML
 
 // cada vez que se escribe una letra
 SEARCH_INPUT.addEventListener('input', () => {
+    SEARCH_CLEAR.classList.toggle('active', SEARCH_INPUT.value !== '')
     const text = SEARCH_INPUT.value.toLowerCase()
 
     // buscador vacío: vuelven las sugerencias de siempre, en lista
@@ -98,6 +100,12 @@ SEARCH_INPUT.addEventListener('input', () => {
 
     SEARCH_RESULTS.innerHTML = list
     SEARCH_RESULTS.classList.add('search__list--grid')
+})
+
+SEARCH_CLEAR.addEventListener('click', () => {
+    SEARCH_INPUT.value = ''
+    SEARCH_INPUT.dispatchEvent(new Event('input'))
+    SEARCH_INPUT.focus()
 })
 
 /*-------------------------------------------------------------*/

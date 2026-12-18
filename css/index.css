@@ -662,6 +662,10 @@ label:not([for="acceptance"]) {
     font-size: var(--size-icon-md);
 }
 
+#search .drawer__panel {
+    scrollbar-width: none;
+}
+
 /* Search */
 .search__form input {
     width: 100%;
@@ -673,6 +677,30 @@ label:not([for="acceptance"]) {
     &::placeholder {
         color: var(--color-header-text);
         opacity: 100%;
+    }
+
+    /* quita la X del navegador */
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+
+.search__form {
+    position: relative;
+}
+
+/* no me gusta la x que hay por defecto, la cambio*/
+.search__clear {
+    position: absolute;
+    top: 50%;
+    right: var(--size-sm);
+    transform: translateY(-50%);
+    font-size: var(--size-icon-md);
+    color: var(--color-header-text);
+    display: none;
+
+    &.active {
+        display: flex;
     }
 }
 
@@ -697,31 +725,29 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Pégalo en css/index.css, debajo de .search__list (sustituye lo que pegaste antes) */
-
 /* Resultados del buscador: foto, nombre y precio en 2 columnas */
 .search__list--grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--size-sm);
+    gap: var(--size-md);
+    padding-block: var(--size-sm);
 }
 
 .search__item {
     display: flex;
     flex-direction: column;
-    gap: var(--size-xxs);
+    gap: var(--size-xs);
 
     & img {
         display: block;
         width: 100%;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 4 / 5;
         object-fit: cover;
         object-position: center;
-        border-radius: var(--radius-small);
+    
     }
 }
 
-/* Nombre a la izquierda y precio a la derecha */
 .search__info {
     display: flex;
     justify-content: space-between;
@@ -729,9 +755,14 @@ label:not([for="acceptance"]) {
 
     & span {
         font: var(--font-p);
+
+        &:first-child {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
     }
 }
-
 
 .search__label {
     font: var(--font-label);
