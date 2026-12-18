@@ -697,6 +697,42 @@ label:not([for="acceptance"]) {
     }
 }
 
+/* Pégalo en css/index.css, debajo de .search__list (sustituye lo que pegaste antes) */
+
+/* Resultados del buscador: foto, nombre y precio en 2 columnas */
+.search__list--grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--size-sm);
+}
+
+.search__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xxs);
+
+    & img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: center;
+        border-radius: var(--radius-small);
+    }
+}
+
+/* Nombre a la izquierda y precio a la derecha */
+.search__info {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--size-xs);
+
+    & span {
+        font: var(--font-p);
+    }
+}
+
+
 .search__label {
     font: var(--font-label);
 }
@@ -1429,6 +1465,20 @@ label:not([for="acceptance"]) {
             font: var(--font-p);
         }
     }
+}
+
+.cta__block--gifts {
+    & :is(.cta__photo, .cta__text):first-child {
+        opacity: 0;
+    }
+
+    & :is(.cta__photo, .cta__text):nth-child(3) {
+        opacity: 100%;
+    }
+}
+
+#gifts {
+    scroll-margin-top: 7rem;
 }
 
 /* PDP */

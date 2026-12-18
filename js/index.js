@@ -64,19 +64,32 @@ const DEFAULT_SUGGESTIONS = SEARCH_RESULTS.innerHTML
 SEARCH_INPUT.addEventListener('input', () => {
     const text = SEARCH_INPUT.value.toLowerCase()
 
-    // buscador vacío: vuelven las sugerencias de siempre
+    // buscador vacío: vuelven las sugerencias de siempre, en lista
     if (text === '') {
         SEARCH_RESULTS.innerHTML = DEFAULT_SUGGESTIONS
+        SEARCH_RESULTS.classList.remove('search__list--grid')
         return
     }
 
     const results = allProducts.filter((product) => product.name.includes(text))
 
     let list = ''
-    results.forEach((product, index) => {
-        if (index < 4) {
-            list += `<li><a href="pdp.html?id=${product.id}">${product.name}</a></li>`
-        }
+    results.forEach((product) => {
+        const image = product.images[0]
+        list += `
+            <li>
+                <a href="pdp.html?id=${product.id}" class="search__item">
+                    <picture>
+                        <source srcset="${image.avif}" type="image/avif">
+                        <source srcset="${image.webp}" type="image/webp">
+                        <img src="${image.jpg}" alt="${image.alt}">
+                    </picture>
+                    <div class="search__info">
+                        <span>${product.name}</span>
+                        <span>€${product.price.toFixed(2)}</span>
+                    </div>
+                </a>
+            </li>`
     })
 
     if (results.length === 0) {
@@ -84,6 +97,7 @@ SEARCH_INPUT.addEventListener('input', () => {
     }
 
     SEARCH_RESULTS.innerHTML = list
+    SEARCH_RESULTS.classList.add('search__list--grid')
 })
 
 /*-------------------------------------------------------------*/
@@ -91,5 +105,7 @@ SEARCH_INPUT.addEventListener('input', () => {
 // en sugestions aparece "sets & gifts", quiero que lleve al cta de about
 if (window.location.hash === '#gifts') {
     const CTA_LINKS = document.querySelectorAll('.cta__link')
-    CTA_LINKS[2].focus({ preventScroll: true })
+    CTA_LINKS[0].classList.remove('cta__link--active')
+    CTA_LINKS[2].classList.add('cta__link--active')
+    document.querySelector('.cta__block--tabs').classList.add('cta__block--gifts')
 }
