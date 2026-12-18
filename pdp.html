@@ -80,11 +80,11 @@
                     </form>
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
-                        <ul class="search__list">
+                         <ul class="search__list" id="search-results">
                             <li><a href="pdp.html?id=moo-mug">moo cup</a></li>
                             <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
                             <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
-                            <li><a href="shop.html">sets &amp; gifts</a></li>
+                            <li><a href="about.html#gifts">sets &amp; gifts</a></li>
                         </ul>
                     </div>
                 </div>
@@ -175,24 +175,21 @@
                     </div>
 
                     <div>
-                        <details class="pdp__details" open>
-                            <summary>Details</summary>
+                        <div class="pdp__details active">
+                            <button class="pdp__toggle" type="button">Details</button>
                             <p id="pdp-details">Stoneware clay, 300 ml. Hand-built and glazed in our studio, then fired
-                                at
-                                1240 °C. Each piece is one of a kind.</p>
-                        </details>
-                        <details class="pdp__details">
-                            <summary>Care</summary>
+                                at 1240 °C. Each piece is one of a kind.</p>
+                        </div>
+                        <div class="pdp__details">
+                            <button class="pdp__toggle" type="button">Care</button>
                             <p id="pdp-care">Dishwasher and microwave safe. Hand-wash now and then to keep the
-                                hand-painted
-                                glaze bright for longer.</p>
-                        </details>
-                        <details class="pdp__details">
-                            <summary>Shipping</summary>
+                                hand-painted glaze bright for longer.</p>
+                        </div>
+                        <div class="pdp__details">
+                            <button class="pdp__toggle" type="button">Shipping</button>
                             <p id="pdp-shipping">Packed with care and shipped in 2-4 working days. Free shipping on
-                                orders
-                                over €50.</p>
-                        </details>
+                                orders over €50.</p>
+                        </div>
                     </div>
                 </div>
             </div>

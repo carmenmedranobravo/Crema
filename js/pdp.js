@@ -51,10 +51,13 @@ const showProduct = (product) => {
     SHIPPING.textContent = product.shipping
 
     // la primera foto en grande, las otras dos debajo
-    const [firstImage, ...otherImages] = product.images
-    let gallery = `<div class="pdp__photos">${createPicture(firstImage, 'pdp__photo', false)}</div>`
-    otherImages.forEach((image) => {
-        gallery += createPicture(image, '', true)
+    let gallery = ''
+    product.images.forEach((image, index) => {
+        if (index === 0) {
+            gallery += `<div class="pdp__photos">${createPicture(image, 'pdp__photo', false)}</div>`
+        } else {
+            gallery += createPicture(image, '', true)
+        }
     })
     GALLERY.innerHTML = gallery
     document.querySelector('.pdp').classList.remove('pdp--loading')
@@ -69,4 +72,14 @@ fetch('json/products.json')
     })
     .catch((error) => {
         console.error('No se ha podido cargar products.json', error)
+        document.querySelector('.pdp').classList.remove('pdp--loading')
     })
+
+// Desplegables Details, Care y Shipping
+const TOGGLES = document.querySelectorAll('.pdp__toggle')
+
+TOGGLES.forEach((button) => {
+    button.addEventListener('click', () => {
+        button.parentElement.classList.toggle('active')
+    })
+})

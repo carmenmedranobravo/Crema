@@ -1569,7 +1569,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Desplegables; me he ayudado con la IA para hacerlo sin JavaSript*/
+/* Cambiado a java script */
 .pdp__details {
     border-top: .0625rem solid var(--color-line);
 
@@ -1577,19 +1577,14 @@ label:not([for="acceptance"]) {
         border-bottom: .0625rem solid var(--color-line);
     }
 
-    & summary {
+    & .pdp__toggle {
         display: flex;
         justify-content: space-between;
+        width: 100%;
         padding: var(--size-sm) 0;
         font: var(--font-label);
         text-transform: uppercase;
         letter-spacing: var(--tracking-wide);
-        list-style: none;
-        cursor: pointer;
-
-        &::-webkit-details-marker {
-            display: none;
-        }
 
         &::after {
             content: "+";
@@ -1597,12 +1592,19 @@ label:not([for="acceptance"]) {
         }
     }
 
-    &[open] summary::after {
-        transform: rotate(45deg);
+    & p {
+        display: none;
+        padding-bottom: var(--size-sm);
     }
 
-    & p {
-        padding-bottom: var(--size-sm);
+    &.active {
+        & p {
+            display: block;
+        }
+
+        & .pdp__toggle::after {
+            transform: rotate(45deg);
+        }
     }
 }
 
