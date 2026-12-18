@@ -32,36 +32,36 @@
       }
     ]
   },
-  {
-    "id": "stripe-mug",
-    "name": "stripe mug",
+   {
+    "id": "star-mug",
+    "name": "star mug",
     "price": 24,
     "currency": "EUR",
     "rating": 4.5,
     "reviews": 184,
-    "shortDescription": "Hand-painted navy stripes on a cream glaze",
-    "description": "Navy stripes brushed on by hand over a soft cream glaze. A classic everyday mug, a little wonky in all the right places.",
-    "details": "Stoneware clay, 330 ml. Hand-painted and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
-    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the hand-painted glaze bright for longer.",
+    "shortDescription": "A raised star on a glossy plum or rose glaze",
+    "description": "A chunky little mug with a star pressed by hand into the side, glazed in deep plum or dusty rose. Stack them together and make a constellation.",
+    "details": "Stoneware clay, 250 ml. Hand-built and glazed in our studio, then fired at 1240 °C. Each piece is one of a kind.",
+    "care": "Dishwasher and microwave safe. Hand-wash now and then to keep the glossy glaze bright for longer.",
     "shipping": "Packed with care and shipped in 2-4 working days. Free shipping on orders over €50.",
     "images": [
       {
-        "avif": "media/stripe-mug.avif",
-        "webp": "media/stripe-mug.webp",
-        "jpg": "media/stripe-mug.jpg",
-        "alt": "Cream mug with hand-painted navy stripes"
+        "avif": "media/star-mug.avif",
+        "webp": "media/star-mug.webp",
+        "jpg": "media/star-mug.jpg",
+        "alt": "Plum and rose star mugs stacked in one hand"
       },
       {
-        "avif": "media/stripe-mug-hover.avif",
-        "webp": "media/stripe-mug-hover.webp",
-        "jpg": "media/stripe-mug-hover.jpg",
-        "alt": "Stripe mug with coffee on a kitchen table"
+        "avif": "media/star-mug-hover.avif",
+        "webp": "media/star-mug-hover.webp",
+        "jpg": "media/star-mug-hover.jpg",
+        "alt": "Plum star mug on a white shelf"
       },
       {
-        "avif": "media/stripe-mug-pdp.avif",
-        "webp": "media/stripe-mug-pdp.webp",
-        "jpg": "media/stripe-mug-pdp.jpg",
-        "alt": "Stripe mug with coffee on a kitchen table"
+        "avif": "media/star-mug-pdp.avif",
+        "webp": "media/star-mug-pdp.webp",
+        "jpg": "media/star-mug-pdp.jpg",
+        "alt": "Rose star mug on a white shelf"
       }
     ]
   },
