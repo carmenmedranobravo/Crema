@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
-    <script defer src="js/pdp.js"></script>
+    <script defer src="js/shop.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
 </head>
@@ -78,7 +78,7 @@
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
                          <ul class="search__list" id="search-results">
-                            <li><a href="pdp.html?id=moo-mug">moo cup</a></li>
+                            <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
                             <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
                             <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
                             <li><a href="about.html#gifts">sets &amp; gifts</a></li>
@@ -93,7 +93,7 @@
                     <h2 class="drawer__title">1 item</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
                     <div class="cart__item">
-                        <a href="pdp.html?id=moo-mug" class="cart__link" aria-label="View moo cup">
+                        <a href="pdp.html?id=moo-mug" class="cart__link" aria-label="View moo mug">
                             <picture class="cart__image">
                                 <source srcset="media/moo-mug.avif" type="image/avif">
                                 <source srcset="media/moo-mug.webp" type="image/webp">
@@ -101,7 +101,7 @@
                             </picture>
                         </a>
                         <div class="cart__info">
-                            <h3 class="cart__name">moo cup</h3>
+                            <h3 class="cart__name">moo mug</h3>
                             <p class="cart__variant">cream glaze</p>
                             <div class="cart__quantity">
                                 <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
@@ -139,11 +139,10 @@
         <div class="filters section">
             <div class="filters__block block">
                 <ul class="filters__list">
-                    <!-- con JavaScript filtraré los productos por categorías -->
-                    <li><a class="filters__pill" href="#">Mugs</a></li>
-                    <li><a class="filters__pill" href="#">Cups</a></li>
-                    <li><a class="filters__pill" href="#">Sets</a></li>
-                    <li><a class="filters__pill" href="#" aria-current="page">Shop all</a></li>
+                    <!-- js/shop.js filtra los productos por el nombre (mug o cup) -->
+                    <li><button class="filters__pill" type="button" data-filter="mug">Mugs</button></li>
+                    <li><button class="filters__pill" type="button" data-filter="cup">Cups</button></li>
+                    <li><button class="filters__pill filters__pill--active" type="button" data-filter="all">Shop all</button></li>
                 </ul>
             </div>
         </div>
@@ -154,7 +153,7 @@
                     <li class="products__card">
                         <a href="pdp.html?id=moo-mug" class="products__link">
                             <div class="products__head">
-                                <span class="products__word">moo cup</span>
+                                <span class="products__word">moo mug</span>
                             </div>
                             <div class="products__image">
                                 <picture>
@@ -611,14 +610,14 @@
                             <div class="products__image">
                                 <picture>
                                     <source srcset="media/cta-about-gifts.avif" type="image/avif">
-                                    <source srcset="media/scta-about-gifts.webp" type="image/webp">
+                                    <source srcset="media/cta-about-gifts.webp" type="image/webp">
                                     <img class="img-radius" src="media/cta-about-gifts.jpg"
                                         alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
                                         loading="lazy">
                                 </picture>
                                <picture class="products__hover">
                                     <source srcset="media/cta-about-gifts-hover.avif" type="image/avif">
-                                    <source srcset="media/scta-about-gifts-hover.webp" type="image/webp">
+                                    <source srcset="media/cta-about-gifts-hover.webp" type="image/webp">
                                     <img class="img-radius" src="media/cta-about-gifts-hover.jpg"
                                         alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
                                         loading="lazy">

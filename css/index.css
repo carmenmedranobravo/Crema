@@ -748,7 +748,7 @@ label:not([for="acceptance"]) {
         aspect-ratio: 4 / 5;
         object-fit: cover;
         object-position: center;
-    
+
     }
 }
 
@@ -996,6 +996,11 @@ label:not([for="acceptance"]) {
         color: var(--color-background);
     }
 }
+
+.products__content .products__card.hidden {
+    display: none;
+}
+
 
 /* Products */
 .products {
@@ -1543,6 +1548,7 @@ label:not([for="acceptance"]) {
         grid-template-columns: 1fr;
         gap: var(--size-md);
     }
+
     transition: opacity 300ms;
 }
 
@@ -1568,6 +1574,7 @@ label:not([for="acceptance"]) {
         border-radius: var(--radius-small);
     }
 }
+
 .pdp__photos {
     grid-column: 1 / -1;
     display: grid;
@@ -1604,6 +1611,13 @@ label:not([for="acceptance"]) {
     display: flex;
     flex-direction: column;
     gap: var(--size-xs);
+
+    /* Móvil y tablet: nombre, valoración y precio */
+    @media (max-width: 1024px) {
+        & .pdp__name {
+            order: -1;
+        }
+    }
 }
 
 .pdp__name {
