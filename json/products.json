@@ -56,6 +56,12 @@
         "webp": "media/stripe-mug-hover.webp",
         "jpg": "media/stripe-mug-hover.jpg",
         "alt": "Stripe mug with coffee on a kitchen table"
+      },
+      {
+        "avif": "media/stripe-mug-pdp.avif",
+        "webp": "media/stripe-mug-pdp.webp",
+        "jpg": "media/stripe-mug-pdp.jpg",
+        "alt": "Stripe mug with coffee on a kitchen table"
       }
     ]
   },
@@ -82,6 +88,12 @@
         "avif": "media/morning-mug-hover.avif",
         "webp": "media/morning-mug-hover.webp",
         "jpg": "media/morning-mug-hover.jpg",
+        "alt": "Morning mug with fresh coffee in the morning light"
+      },
+      {
+        "avif": "media/morning-mug-pdp.avif",
+        "webp": "media/morning-mug-pdp.webp",
+        "jpg": "media/morning-mug-pdp.jpg",
         "alt": "Morning mug with fresh coffee in the morning light"
       }
     ]
@@ -110,6 +122,12 @@
         "webp": "media/mosaic-mug-hover.webp",
         "jpg": "media/mosaic-mug-hover.jpg",
         "alt": "Mosaic mug with coffee, close-up of the blue flowers"
+      },
+      {
+        "avif": "media/mosaic-mug-pdp.avif",
+        "webp": "media/mosaic-mug-pdp.webp",
+        "jpg": "media/mosaic-mug-pdp.jpg",
+        "alt": "Mosaic mug with coffee, close-up of the blue flowers"
       }
     ]
   },
@@ -136,6 +154,12 @@
         "avif": "media/gray-mug-hover.avif",
         "webp": "media/gray-mug-hover.webp",
         "jpg": "media/gray-mug-hover.jpg",
+        "alt": "Gray mug with a latte on a wooden table"
+      },
+       {
+        "avif": "media/gray-mug-pdp.avif",
+        "webp": "media/gray-mug-pdp.webp",
+        "jpg": "media/gray-mug-pdp.jpg",
         "alt": "Gray mug with a latte on a wooden table"
       }
     ]
@@ -164,6 +188,12 @@
         "webp": "media/bloom-cup-hover.webp",
         "jpg": "media/bloom-cup-hover.jpg",
         "alt": "Bloom cup with coffee held in two hands"
+      },
+      {
+        "avif": "media/bloom-cup-pdp.avif",
+        "webp": "media/bloom-cup-pdp.webp",
+        "jpg": "media/bloom-cup-pdp.jpg",
+        "alt": "Vichy mug with a cappuccino on a table"
       }
     ]
   },
@@ -190,6 +220,12 @@
         "avif": "media/vichy-mug-hover.avif",
         "webp": "media/vichy-mug-hover.webp",
         "jpg": "media/vichy-mug-hover.jpg",
+        "alt": "Vichy mug with a cappuccino on a table"
+      },
+      {
+        "avif": "media/vichy-mug-pdp.avif",
+        "webp": "media/vichy-mug-pdp.webp",
+        "jpg": "media/vichy-mug-pdp.jpg",
         "alt": "Vichy mug with a cappuccino on a table"
       }
     ]
@@ -218,6 +254,12 @@
         "webp": "media/daisy-mug-hover.webp",
         "jpg": "media/daisy-mug-hover.jpg",
         "alt": "Daisy mug with coffee, close-up of the painted daisies"
+      },
+       {
+        "avif": "media/daisy-mug-pdp.avif",
+        "webp": "media/daisy-mug-pdp.webp",
+        "jpg": "media/daisy-mug-pdp.jpg",
+        "alt": "Daisy mug with coffee, close-up of the painted daisies"
       }
     ]
   },
@@ -244,6 +286,12 @@
         "avif": "media/speckle-mug-hover.avif",
         "webp": "media/speckle-mug-hover.webp",
         "jpg": "media/speckle-mug-hover.jpg",
+        "alt": "Speckle mug with coffee, showing the twisted handle"
+      },
+      {
+        "avif": "media/speckle-mug-pdp.avif",
+        "webp": "media/speckle-mug-pdp.webp",
+        "jpg": "media/speckle-mug-pdp.jpg",
         "alt": "Speckle mug with coffee, showing the twisted handle"
       }
     ]
@@ -272,6 +320,12 @@
         "webp": "media/earth-cup-hover.webp",
         "jpg": "media/earth-cup-hover.jpg",
         "alt": "Earth cup and saucer with a cappuccino on a table"
+      },
+      {
+        "avif": "media/earth-cup-pdp.avif",
+        "webp": "media/earth-cup-pdp.webp",
+        "jpg": "media/earth-cup-pdp.jpg",
+        "alt": "Rustic brown cup with saucer and latte art"
       }
     ]
   },
@@ -298,6 +352,12 @@
         "avif": "media/cherry-cup-hover.avif",
         "webp": "media/cherry-cup-hover.webp",
         "jpg": "media/cherry-cup-hover.jpg",
+        "alt": "Cherry cup with coffee, close-up of the scalloped handle"
+      },
+       {
+        "avif": "media/cherry-cup-pdp.avif",
+        "webp": "media/cherry-cup-pdp.webp",
+        "jpg": "media/cherry-cup-pdp.jpg",
         "alt": "Cherry cup with coffee, close-up of the scalloped handle"
       }
     ]
@@ -326,6 +386,12 @@
         "webp": "media/mocha-cup-hover.webp",
         "jpg": "media/mocha-cup-hover.jpg",
         "alt": "Mocha cup with an espresso, close-up of the dimples"
+      },
+      {
+        "avif": "media/mocha-cup-pdp.avif",
+        "webp": "media/mocha-cup-pdp.webp",
+        "jpg": "media/mocha-cup-pdp.jpg",
+        "alt": "Mocha cup with an espresso, close-up of the dimples"
       }
     ]
   },
@@ -352,6 +418,12 @@
         "avif": "media/candy-mug-hover.avif",
         "webp": "media/candy-mug-hover.webp",
         "jpg": "media/candy-mug-hover.jpg",
+        "alt": "Candy mug with a flat white on a table"
+      },
+      {
+        "avif": "media/candy-mug-pdp.avif",
+        "webp": "media/candy-mug-pdp.webp",
+        "jpg": "media/candy-mug-pdp.jpg",
         "alt": "Candy mug with a flat white on a table"
       }
     ]
@@ -380,6 +452,12 @@
         "webp": "media/cloud-cup-hover.webp",
         "jpg": "media/cloud-cup-hover.jpg",
         "alt": "Cloud cup with a latte held in two hands"
+      },
+      {
+        "avif": "media/cloud-cup-pdp.avif",
+        "webp": "media/cloud-cup-pdp.webp",
+        "jpg": "media/cloud-cup-pdp.jpg",
+        "alt": "Cloud cup with a latte held in two hands"
       }
     ]
   },
@@ -406,6 +484,12 @@
         "avif": "media/sun-mug-hover.avif",
         "webp": "media/sun-mug-hover.webp",
         "jpg": "media/sun-mug-hover.jpg",
+        "alt": "Sun mug filled with coffee on a table"
+      },
+      {
+        "avif": "media/sun-mug-pdp.avif",
+        "webp": "media/sun-mug-pdp.webp",
+        "jpg": "media/sun-mug-pdp.jpg",
         "alt": "Sun mug filled with coffee on a table"
       }
     ]
