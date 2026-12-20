@@ -30,7 +30,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
-    <script defer src="js/pdp.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/checkout.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
 </head>
@@ -49,7 +51,7 @@
                 </li>
                 <li><button class="menu-link open-search" type="button" aria-label="Search"><i class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (1)</button></li>
+                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
             </ul>
             <!-- Popup -->
             <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
@@ -60,7 +62,7 @@
                     <li><a class="heading-h2" href="about.html">About</a></li>
                     <li><button class="heading-h2 open-search" type="button">Search</button></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><button class="heading-h2 open-cart" type="button">Cart (1)</button></li>
+                    <li><button class="heading-h2 open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
@@ -69,7 +71,7 @@
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i class="ri-close-line"></i></button>
-                    <!-- con JavaScript hare los resultados de busqueda -->
+                    <!-- resultados de busqueda hechos con JS; index.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
@@ -78,9 +80,9 @@
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
                          <ul class="search__list" id="search-results">
-                            <li><a href="pdp.html">moo mug</a></li>
-                            <li><a href="pdp.html">morning mug</a></li>
-                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
+                            <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
+                            <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
                             <li><a href="about.html#gifts">sets &amp; gifts</a></li>
                         </ul>
                     </div>
@@ -90,29 +92,14 @@
             <div id="cart" class="drawer">
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
-                    <h2 class="drawer__title">1 item</h2>
+                    <h2 class="drawer__title" id="cart-title">0 items</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
-                    <div class="cart__item">
-                        <a href="pdp.html" class="cart__link" aria-label="View moo mug">
-                            <picture class="cart__image">
-                                <source srcset="media/moo-mug.avif" type="image/avif">
-                                <source srcset="media/moo-mug.webp" type="image/webp">
-                                <img src="media/moo-mug.jpg" alt="Cream cup with black cow spots">
-                            </picture>
-                        </a>
-                        <div class="cart__info">
-                            <h3 class="cart__name">moo mug</h3>
-                            <p class="cart__variant">cream glaze</p>
-                            <div class="cart__quantity">
-                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
-                                <span>1</span>
-                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
-                            </div>
-                        </div>
-                        <p class="cart__price">€27.00</p>
+                    <!-- cart.js pinta aquí los productos guardados en localStorage -->
+                    <div class="cart__items" id="cart-items">
+                        <p class="cart__empty">Your cart is empty.</p>
                     </div>
                     <div class="cart__footer">
-                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
+                        <p class="cart__subtotal">subtotal <strong id="cart-subtotal">€0.00</strong></p>
                         <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
                         <a href="checkout.html" class="btn cart__checkout">Checkout</a>
                     </div>
@@ -141,7 +128,7 @@
                     <div class="user__content">
                         <div id="login" class="user__panel">
                             <h2>login</h2>
-                            <form class="form" action="#shipping" method="get">
+                            <form class="form" id="login-form" action="#shipping" method="get">
                                 <div class="form__field">
                                     <label for="email">Email</label>
                                     <input id="email" name="email" type="email" placeholder="Email" autocomplete="email"
@@ -152,6 +139,7 @@
                                     <input id="password" name="password" type="password" placeholder="Password"
                                         autocomplete="current-password" required>
                                 </div>
+                                <p class="form__error" id="login-error"></p>
                                 <button class="btn btn--outline" type="submit">Sign in</button>
                             </form>
                             <div class="form__links">
@@ -161,7 +149,7 @@
                         </div>
                         <div id="shipping" class="user__panel">
                             <h2>shipping</h2>
-                            <form class="form" action="#payment" method="get">
+                            <form class="form" id="shipping-form" action="#payment" method="get">
                                 <div class="form__field">
                                     <label for="ship-first-name">First Name</label>
                                     <input id="ship-first-name" name="first-name" type="text" placeholder="First Name"
@@ -197,7 +185,7 @@
                         </div>
                         <div id="payment" class="user__panel">
                             <h2>payment</h2>
-                            <form class="form" action="#review" method="get">
+                            <form class="form" id="payment-form" action="#review" method="get">
                                 <div class="form__field">
                                     <label for="card-name">Name on card</label>
                                     <input id="card-name" name="card-name" type="text" placeholder="Name on card"
@@ -224,36 +212,30 @@
 
                         <div id="review" class="user__panel">
                             <h2>review</h2>
-                            <div class="cart__item">
-                                <picture class="cart__image">
-                                    <source srcset="media/moo-mug.avif" type="image/avif">
-                                    <source srcset="media/moo-mug.webp" type="image/webp">
-                                    <img src="media/moo-mug.jpg" alt="Cream cup with black cow spots" loading="lazy">
-                                </picture>
-                                <div class="cart__info">
-                                    <h3 class="cart__name">moo mug</h3>
-                                    <p class="cart__variant">cream glaze · 1</p>
-                                </div>
-                                <p class="cart__price">€27.00</p>
+                            <!-- cart.js pinta aquí los productos del pedido -->
+                            <div class="cart__items" id="checkout-items">
+                                <p class="cart__empty">Your cart is empty.</p>
                             </div>
+                            <!-- checkout.js rellena estos datos con lo escrito en shipping y payment -->
                             <div class="user__card">
                                 <p class="user__number">Ship to</p>
-                                <address>
-                                    Lucia García Tomás<br>
-                                    Calle de las Torres, 2<br>
-                                    46056 Valencia, Spain
-                                </address>
+                                <address id="review-address">-</address>
+                            </div>
+                            <div class="user__card">
+                                <p class="user__number">Payment</p>
+                                <p id="review-payment">-</p>
                             </div>
                             <div class="cart__footer">
-                                <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
-                                <p class="cart__subtotal">shipping <strong>€0.00</strong></p>
-                                <p class="cart__subtotal">total <strong>€27.00</strong></p>
-                                <a href="#confirmed" class="btn cart__checkout">Place order</a>
+                                <p class="cart__subtotal">subtotal <strong id="checkout-subtotal">€0.00</strong></p>
+                                <p class="cart__subtotal">shipping <strong id="checkout-shipping">€0.00</strong></p>
+                                <p class="cart__subtotal">total <strong id="checkout-total">€0.00</strong></p>
+                                <a href="#confirmed" class="btn cart__checkout" id="place-order">Place order</a>
                             </div>
                         </div>
                         <div id="confirmed" class="user__panel">
                             <h2>thank you!</h2>
-                            <p>Your order #CR1056 is confirmed. We'll send you an email when your mug is on its way.</p>
+                            <!-- checkout.js pone el número de pedido -->
+                            <p>Your order <span id="order-number">#CR1056</span> is confirmed. We'll send you an email when your mug is on its way.</p>
                             <a href="user.html#orders" class="btn btn--outline">See my orders</a>
                         </div>
                     </div>

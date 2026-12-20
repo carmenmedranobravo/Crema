@@ -1,4 +1,4 @@
-// FILTROS DEL SHOP: Mugs, Cups y Shop all
+// filtros de selección de productos en el shop: cups, mugs, 
 const FILTERS = document.querySelectorAll('.filters__pill[data-filter]')
 const CARDS = document.querySelectorAll('.products__card')
 

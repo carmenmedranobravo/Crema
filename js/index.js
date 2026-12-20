@@ -1,4 +1,4 @@
-// Popup menu
+// POP UP MENU
 const TRIGGER_MENU = document.getElementById('trigger-menu')
 const POPUP_MENU = document.getElementById('popup-menu')
 const CLOSE_MENU = document.getElementById('close-menu')
@@ -110,10 +110,12 @@ SEARCH_CLEAR.addEventListener('click', () => {
 
 /*-------------------------------------------------------------*/
 
-// en sugestions aparece "sets & gifts", quiero que lleve al cta de about
-if (window.location.hash === '#gifts') {
-    const CTA_LINKS = document.querySelectorAll('.cta__link')
-    CTA_LINKS[0].classList.remove('cta__link--active')
-    CTA_LINKS[2].classList.add('cta__link--active')
-    document.querySelector('.cta__block--tabs').classList.add('cta__block--gifts')
+
+//si ha iniciado sesión, account lleva a user.html en vez de a login.html
+const ACCOUNT_LINKS = document.querySelectorAll('a[href="login.html"]')
+
+if (localStorage.getItem('loggedIn') === 'true') {
+    ACCOUNT_LINKS.forEach((link) => {
+        link.setAttribute('href', 'user.html')
+    })
 }

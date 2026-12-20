@@ -29,6 +29,10 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.min.css">
     <link rel="stylesheet" href="css/index.css">
+    <script defer src="js/index.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/account.js"></script>
+    <script defer src="js/user.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 </head>
 
@@ -46,7 +50,7 @@
                 </li>
                 <li><button class="menu-link open-search" type="button" aria-label="Search"><i class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (1)</button></li>
+                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
             </ul>
             <!-- Popup -->
             <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
@@ -57,7 +61,7 @@
                     <li><a class="heading-h2" href="about.html">About</a></li>
                     <li><button class="heading-h2 open-search" type="button">Search</button></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><button class="heading-h2 open-cart" type="button">Cart (1)</button></li>
+                    <li><button class="heading-h2 open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
@@ -66,7 +70,7 @@
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i class="ri-close-line"></i></button>
-                    <!-- con JavaScript hare los resultados de busqueda -->
+                    <!-- resultados de busqueda hechos con JS; index.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
@@ -75,9 +79,9 @@
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
                          <ul class="search__list" id="search-results">
-                            <li><a href="pdp.html">moo mug</a></li>
-                            <li><a href="pdp.html">morning mug</a></li>
-                            <li><a href="pdp.html">speckle mug</a></li>
+                            <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
+                            <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
+                            <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
                             <li><a href="about.html#gifts">sets &amp; gifts</a></li>
                         </ul>
                     </div>
@@ -87,29 +91,14 @@
             <div id="cart" class="drawer">
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
-                    <h2 class="drawer__title">1 item</h2>
+                    <h2 class="drawer__title" id="cart-title">0 items</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
-                    <div class="cart__item">
-                        <a href="pdp.html" class="cart__link" aria-label="View moo mug">
-                            <picture class="cart__image">
-                                <source srcset="media/moo-mug.avif" type="image/avif">
-                                <source srcset="media/moo-mug.webp" type="image/webp">
-                                <img src="media/moo-mug.jpg" alt="Cream cup with black cow spots">
-                            </picture>
-                        </a>
-                        <div class="cart__info">
-                            <h3 class="cart__name">moo mug</h3>
-                            <p class="cart__variant">cream glaze</p>
-                            <div class="cart__quantity">
-                                <button type="button" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
-                                <span>1</span>
-                                <button type="button" aria-label="Add one"><i class="ri-add-line"></i></button>
-                            </div>
-                        </div>
-                        <p class="cart__price">€27.00</p>
+                    <!-- cart.js pinta aquí los productos guardados en localStorage -->
+                    <div class="cart__items" id="cart-items">
+                        <p class="cart__empty">Your cart is empty.</p>
                     </div>
                     <div class="cart__footer">
-                        <p class="cart__subtotal">subtotal <strong>€27.00</strong></p>
+                        <p class="cart__subtotal">subtotal <strong id="cart-subtotal">€0.00</strong></p>
                         <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
                         <a href="checkout.html" class="btn cart__checkout">Checkout</a>
                     </div>
@@ -135,7 +124,7 @@
         <section class="user section">
             <div class="user__block block">
                 <div class="user__head">
-                    <h2 class="user__title">hi, lucía</h2>
+                    <h2 class="user__title" id="user-greeting">hi!</h2>
                     <p>Welcome back. Here you can check your orders, addresses and account details.</p>
                 </div>
 
@@ -145,7 +134,7 @@
                             <li><a class="user__link" href="#orders">orders</a></li>
                             <li><a class="user__link" href="#addresses">addresses</a></li>
                             <li><a class="user__link" href="#details">account details</a></li>
-                            <li><a class="user__link user__link--logout" href="index.html"><i
+                            <li><a class="user__link user__link--logout" id="logout" href="index.html"><i
                                         class="ri-logout-box-line"></i>log out</a></li>
                         </ul>
                     </nav>
@@ -153,33 +142,9 @@
                     <div class="user__content">
                         <div id="orders" class="user__panel">
                             <h2>orders</h2>
-                            <ul>
-                                <li class="user__order">
-                                    <picture class="cart__image">
-                                        <source srcset="media/moo-mug.avif" type="image/avif">
-                                        <source srcset="media/moo-mug.webp" type="image/webp">
-                                        <img src="media/moo-mug.jpg" alt="Sun mug in tangerine">
-                                    </picture>
-                                    <div class="user__info">
-                                        <p class="user__number">Order #CR1042</p>
-                                        <p class="user__date">2 December 2026 · 1 item</p>
-                                        <span class="user__status">Shipped</span>
-                                    </div>
-                                    <p class="user__total">€27.00</p>
-                                </li>
-                                <li class="user__order">
-                                    <picture class="cart__image">
-                                        <source srcset="media/sun-mug.avif" type="image/avif">
-                                        <source srcset="media/sun-mug.webp" type="image/webp">
-                                        <img src="media/sun-mug.jpg" alt="Moo cup with black cow spots">
-                                    </picture>
-                                    <div class="user__info">
-                                        <p class="user__number">Order #CR1017</p>
-                                        <p class="user__date">14 November 2026 · 2 items</p>
-                                        <span class="user__status">Delivered</span>
-                                    </div>
-                                    <p class="user__total">€54.00</p>
-                                </li>
+                            <!-- user.js pinta aquí los pedidos hechos con la cuenta -->
+                            <ul id="user-orders">
+                                <li><p>You have no orders yet.</p></li>
                             </ul>
                         </div>
 
@@ -187,32 +152,28 @@
                             <h2>addresses</h2>
                             <div class="user__card">
                                 <p class="user__number">Default address</p>
-                                <address>
-                                    Lucia García Tomás<br>
-                                    Calle de las Torres, 2<br>
-                                    46056 Valencia, Spain
-                                </address>
-                                <a href="#addresses" class="btn btn--outline">Edit address</a>
+                                <address id="user-address">No address saved yet. It will be saved with your first order.</address>
                             </div>
                         </div>
                         <div id="details" class="user__panel">
                             <h2>account details</h2>
-                            <form class="form" action="#details" method="get">
+                            <form class="form" id="details-form" action="#details" method="get">
                                 <div class="form__field">
                                     <label for="user-first-name">First Name</label>
-                                    <input id="user-first-name" name="first-name" type="text" value="Lucía"
+                                    <input id="user-first-name" name="first-name" type="text"
                                         placeholder="First Name" autocomplete="given-name" required>
                                 </div>
                                 <div class="form__field">
                                     <label for="user-last-name">Last Name</label>
-                                    <input id="user-last-name" name="last-name" type="text" value="García Tomás"
+                                    <input id="user-last-name" name="last-name" type="text"
                                         placeholder="Last Name" autocomplete="family-name" required>
                                 </div>
                                 <div class="form__field">
                                     <label for="user-email">Email</label>
-                                    <input id="user-email" name="email" type="email" value="lucia@email.com"
+                                    <input id="user-email" name="email" type="email"
                                         placeholder="Email" autocomplete="email" required>
                                 </div>
+                                <p id="details-message"></p>
                                 <button class="btn btn--outline" type="submit">Save changes</button>
                             </form>
                         </div>

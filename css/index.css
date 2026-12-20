@@ -781,6 +781,18 @@ label:not([for="acceptance"]) {
     padding: var(--size-md) 0;
     border-block: .0625rem solid var(--color-line);
 }
+.cart__items {
+    overflow-y: auto;
+}
+
+.cart__item + .cart__item {
+    border-top: 0;
+}
+
+.cart__empty {
+    padding: var(--size-md) 0;
+    text-align: center;
+}
 
 .cart__image img {
     display: block;
@@ -1395,15 +1407,18 @@ label:not([for="acceptance"]) {
 
 .cta__link {
     display: block;
+    width: 100%;
     padding: var(--size-sm) 0;
     font: var(--font-h2-bold);
     letter-spacing: var(--tracking-title);
+    text-align: left;
     opacity: 60%;
     transition: opacity 200ms;
     cursor: pointer;
 
+    /* La clase active la pone js/about.js */
     &:hover,
-    &.cta__link--active {
+    &.active {
         opacity: 100%;
     }
 }
@@ -1413,13 +1428,14 @@ label:not([for="acceptance"]) {
     display: grid;
 }
 
+/* Tabs de about: solo se ve la foto y el texto con la clase active (js/about.js) */
 .cta__photo,
 .cta__text {
     grid-area: 1 / 1;
     opacity: 0;
     transition: opacity 400ms;
 
-    &:first-child {
+    &.active {
         opacity: 100%;
     }
 }
@@ -1431,56 +1447,6 @@ label:not([for="acceptance"]) {
 }
 
 .cta__block--tabs {
-
-    /* Al tocar una categoría (móvil y teclado) se oculta la de por defecto */
-    &:has(.cta__item:focus-within) {
-
-        & .cta__photo,
-        & .cta__text {
-            opacity: 0;
-        }
-
-        & .cta__link--active {
-            opacity: 60%;
-        }
-    }
-
-    /* Y se muestra la que corresponde a la categoría */
-    &:has(.cta__item:nth-child(1):focus-within) :is(.cta__photo, .cta__text):nth-child(1),
-    &:has(.cta__item:nth-child(2):focus-within) :is(.cta__photo, .cta__text):nth-child(2),
-    &:has(.cta__item:nth-child(3):focus-within) :is(.cta__photo, .cta__text):nth-child(3) {
-        opacity: 100%;
-    }
-
-    /* Hover solo en dispositivos con ratón (en móvil el hover se queda pegado) */
-    @media (hover: hover) {
-        &:has(.cta__item:hover) {
-
-            & .cta__photo,
-            & .cta__text {
-                opacity: 0;
-            }
-
-            & .cta__link--active {
-                opacity: 60%;
-            }
-        }
-
-        &:has(.cta__item:nth-child(1):hover) :is(.cta__photo, .cta__text):nth-child(1),
-        &:has(.cta__item:nth-child(2):hover) :is(.cta__photo, .cta__text):nth-child(2),
-        &:has(.cta__item:nth-child(3):hover) :is(.cta__photo, .cta__text):nth-child(3) {
-            opacity: 100%;
-        }
-
-        & .cta__link:hover {
-            opacity: 100%;
-        }
-    }
-
-    & .cta__link:focus {
-        opacity: 100%;
-        outline: none;
-    }
 
     /* Móvil: imagen al lado del texto para ver el cambio al tocar */
     @media (max-width: 768px) {
@@ -1504,16 +1470,6 @@ label:not([for="acceptance"]) {
         & .cta__text p {
             font: var(--font-p);
         }
-    }
-}
-
-.cta__block--gifts {
-    & :is(.cta__photo, .cta__text):first-child {
-        opacity: 0;
-    }
-
-    & :is(.cta__photo, .cta__text):nth-child(3) {
-        opacity: 100%;
     }
 }
 

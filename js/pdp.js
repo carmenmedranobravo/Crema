@@ -10,6 +10,15 @@ const ADD_BUTTON = document.getElementById('pdp-add')
 const DETAILS = document.getElementById('pdp-details')
 const CARE = document.getElementById('pdp-care')
 const SHIPPING = document.getElementById('pdp-shipping')
+const MINUS = document.getElementById('pdp-minus')
+const PLUS = document.getElementById('pdp-plus')
+const QUANTITY = document.getElementById('pdp-quantity')
+// sección de la ficha: se ve cuando pdp.js ya la ha rellenado (quito pdp--loading)
+const PDP = document.querySelector('.pdp')
+
+// producto que se está viendo y cantidad elegida
+let currentProduct = null
+let quantity = 1
 
 // transforma el formato del precio para que aparezca el sibolo del €
 const formatPrice = (price) => `€${price.toFixed(2)}`
@@ -39,6 +48,7 @@ const createPicture = (image, className, lazy) => `
 
 // datos del producto
 const showProduct = (product) => {
+    currentProduct = product
     document.title = `Crema | ${product.name}`
 
     RATING.innerHTML = `${createStars(product.rating)} (${product.reviews})`
@@ -60,7 +70,7 @@ const showProduct = (product) => {
         }
     })
     GALLERY.innerHTML = gallery
-    document.querySelector('.pdp').classList.remove('pdp--loading')
+    PDP.classList.remove('pdp--loading')
 }
 
 // carga el json y filtro por id
@@ -72,7 +82,7 @@ fetch('json/products.json')
     })
     .catch((error) => {
         console.error('No se ha podido cargar products.json', error)
-        document.querySelector('.pdp').classList.remove('pdp--loading')
+        PDP.classList.remove('pdp--loading')
     })
 
 // Desplegables Details, Care y Shipping
@@ -82,4 +92,27 @@ TOGGLES.forEach((button) => {
     button.addEventListener('click', () => {
         button.parentElement.classList.toggle('active')
     })
+})
+
+// Cantidad (- 1 +), nunca menos de 1
+MINUS.addEventListener('click', () => {
+    if (quantity > 1) {
+        quantity--
+        QUANTITY.textContent = quantity
+    }
+})
+
+PLUS.addEventListener('click', () => {
+    quantity++
+    QUANTITY.textContent = quantity
+})
+
+// Add to cart: addToCart está en cart.js
+// el botón tiene la clase open-cart, así que además se abre el carrito (index.js)
+ADD_BUTTON.addEventListener('click', () => {
+    if (currentProduct) {
+        addToCart(currentProduct, quantity)
+        quantity = 1
+        QUANTITY.textContent = quantity
+    }
 })
