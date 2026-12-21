@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
     <script defer src="js/cart.js"></script>
+    <script defer src="js/search.js"></script>
     <script defer src="js/shop.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
@@ -48,20 +49,25 @@
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
-                <li><button class="menu-link open-search" type="button" aria-label="Search"><i class="ri-search-line"></i></button></li>
+                <li><button class="menu-link open-search" type="button" aria-label="Search"><i
+                            class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button>
+                </li>
             </ul>
             <!-- Popup -->
-            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i
+                    class="ri-menu-line"></i></button>
             <div id="popup-menu" class="popup-menu">
-                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i class="ri-close-line"></i></button>
+                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i
+                        class="ri-close-line"></i></button>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
                     <li><button class="heading-h2 open-search" type="button">Search</button></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><button class="heading-h2 open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                    <li><button class="heading-h2 open-cart" type="button">Cart (<span
+                                class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
@@ -69,16 +75,18 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i
+                            class="ri-close-line"></i></button>
                     <!-- resultados de busqueda hechos con JS; index.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
-                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i class="ri-close-line"></i></button>
+                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i
+                                class="ri-close-line"></i></button>
                     </form>
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
-                         <ul class="search__list" id="search-results">
+                        <ul class="search__list" id="search-results">
                             <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
                             <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
                             <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
@@ -92,7 +100,8 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title" id="cart-title">0 items</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i
+                            class="ri-close-line"></i></button>
                     <!-- cart.js pinta aquí los productos guardados en localStorage -->
                     <div class="cart__items" id="cart-items">
                         <p class="cart__empty">Your cart is empty.</p>
@@ -128,7 +137,8 @@
                     <!-- js/shop.js filtra los productos por el nombre (mug o cup) -->
                     <li><button class="filters__pill" type="button" data-filter="mug">Mugs</button></li>
                     <li><button class="filters__pill" type="button" data-filter="cup">Cups</button></li>
-                    <li><button class="filters__pill filters__pill--active" type="button" data-filter="all">Shop all</button></li>
+                    <li><button class="filters__pill filters__pill--active" type="button" data-filter="all">Shop
+                            all</button></li>
                 </ul>
             </div>
         </div>
@@ -297,7 +307,8 @@
                                     <source srcset="media/bloom-cup.avif" type="image/avif">
                                     <source srcset="media/bloom-cup.webp" type="image/webp">
                                     <img class="img-radius" src="media/bloom-cup.jpg"
-                                        alt="White cup without a handle with a rust bloom and red flecks" loading="lazy">
+                                        alt="White cup without a handle with a rust bloom and red flecks"
+                                        loading="lazy">
                                 </picture>
                                 <picture class="products__hover">
                                     <source srcset="media/bloom-cup-hover.avif" type="image/avif">
@@ -601,7 +612,7 @@
                                         alt="Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
                                         loading="lazy">
                                 </picture>
-                               <picture class="products__hover">
+                                <picture class="products__hover">
                                     <source srcset="media/cta-about-gifts-hover.avif" type="image/avif">
                                     <source srcset="media/cta-about-gifts-hover.webp" type="image/webp">
                                     <img class="img-radius" src="media/cta-about-gifts-hover.jpg"

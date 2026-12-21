@@ -31,13 +31,14 @@
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
     <script defer src="js/cart.js"></script>
+    <script defer src="js/search.js"></script>
     <script defer src="js/account.js"></script>
     <script defer src="js/user.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 </head>
 
 <body>
-   <!-- Cabecera -->
+    <!-- Cabecera -->
     <header class="header header--overlay header--solid">
         <nav>
             <ul class="header__nav">
@@ -48,20 +49,25 @@
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
-                <li><button class="menu-link open-search" type="button" aria-label="Search"><i class="ri-search-line"></i></button></li>
+                <li><button class="menu-link open-search" type="button" aria-label="Search"><i
+                            class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button>
+                </li>
             </ul>
             <!-- Popup -->
-            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i
+                    class="ri-menu-line"></i></button>
             <div id="popup-menu" class="popup-menu">
-                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i class="ri-close-line"></i></button>
+                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i
+                        class="ri-close-line"></i></button>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-h2" href="shop.html">Shop</a></li>
                     <li><a class="heading-h2" href="about.html">About</a></li>
                     <li><button class="heading-h2 open-search" type="button">Search</button></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><button class="heading-h2 open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                    <li><button class="heading-h2 open-cart" type="button">Cart (<span
+                                class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
@@ -69,16 +75,18 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i
+                            class="ri-close-line"></i></button>
                     <!-- resultados de busqueda hechos con JS; index.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
-                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i class="ri-close-line"></i></button>
+                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i
+                                class="ri-close-line"></i></button>
                     </form>
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
-                         <ul class="search__list" id="search-results">
+                        <ul class="search__list" id="search-results">
                             <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
                             <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
                             <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
@@ -92,7 +100,8 @@
                 <div class="drawer__overlay close-drawer"></div>
                 <div class="drawer__panel">
                     <h2 class="drawer__title" id="cart-title">0 items</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i class="ri-close-line"></i></button>
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i
+                            class="ri-close-line"></i></button>
                     <!-- cart.js pinta aquí los productos guardados en localStorage -->
                     <div class="cart__items" id="cart-items">
                         <p class="cart__empty">Your cart is empty.</p>
@@ -144,7 +153,9 @@
                             <h2>orders</h2>
                             <!-- user.js pinta aquí los pedidos hechos con la cuenta -->
                             <ul id="user-orders">
-                                <li><p>You have no orders yet.</p></li>
+                                <li>
+                                    <p>You have no orders yet.</p>
+                                </li>
                             </ul>
                         </div>
 
@@ -152,7 +163,8 @@
                             <h2>addresses</h2>
                             <div class="user__card">
                                 <p class="user__number">Default address</p>
-                                <address id="user-address">No address saved yet. It will be saved with your first order.</address>
+                                <address id="user-address">No address saved yet. It will be saved with your first order.
+                                </address>
                             </div>
                         </div>
                         <div id="details" class="user__panel">
@@ -160,18 +172,18 @@
                             <form class="form" id="details-form" action="#details" method="get">
                                 <div class="form__field">
                                     <label for="user-first-name">First Name</label>
-                                    <input id="user-first-name" name="first-name" type="text"
-                                        placeholder="First Name" autocomplete="given-name" required>
+                                    <input id="user-first-name" name="first-name" type="text" placeholder="First Name"
+                                        autocomplete="given-name" required>
                                 </div>
                                 <div class="form__field">
                                     <label for="user-last-name">Last Name</label>
-                                    <input id="user-last-name" name="last-name" type="text"
-                                        placeholder="Last Name" autocomplete="family-name" required>
+                                    <input id="user-last-name" name="last-name" type="text" placeholder="Last Name"
+                                        autocomplete="family-name" required>
                                 </div>
                                 <div class="form__field">
                                     <label for="user-email">Email</label>
-                                    <input id="user-email" name="email" type="email"
-                                        placeholder="Email" autocomplete="email" required>
+                                    <input id="user-email" name="email" type="email" placeholder="Email"
+                                        autocomplete="email" required>
                                 </div>
                                 <p id="details-message"></p>
                                 <button class="btn btn--outline" type="submit">Save changes</button>

@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/index.css">
     <script defer src="js/index.js"></script>
     <script defer src="js/cart.js"></script>
+    <script defer src="js/search.js"></script>
     <script defer src="js/pdp.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
@@ -51,7 +52,8 @@
                 <li><button class="menu-link open-search" type="button" aria-label="Search"><i
                             class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button>
+                </li>
             </ul>
             <!-- Popup -->
             <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i
@@ -64,7 +66,8 @@
                     <li><a class="heading-h2" href="about.html">About</a></li>
                     <li><button class="heading-h2 open-search" type="button">Search</button></li>
                     <li><a class="heading-h2" href="login.html">Account</a></li>
-                    <li><button class="heading-h2 open-cart" type="button">Cart (<span class="cart-count">0</span>)</button></li>
+                    <li><button class="heading-h2 open-cart" type="button">Cart (<span
+                                class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
@@ -78,11 +81,12 @@
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
-                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i class="ri-close-line"></i></button>
+                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i
+                                class="ri-close-line"></i></button>
                     </form>
                     <div class="search__suggestions">
                         <p class="search__label">suggestions:</p>
-                         <ul class="search__list" id="search-results">
+                        <ul class="search__list" id="search-results">
                             <li><a href="pdp.html?id=moo-mug">moo mug</a></li>
                             <li><a href="pdp.html?id=morning-mug">morning mug</a></li>
                             <li><a href="pdp.html?id=speckle-mug">speckle mug</a></li>
@@ -114,7 +118,7 @@
 
     <main>
         <!-- PDP -->
-         <!-- muestra los datos de cada producto con JS y JSON; pdp.js, products.json -->
+        <!-- muestra los datos de cada producto con JS y JSON; pdp.js, products.json -->
         <section class="pdp section pdp--loading">
             <div class="pdp__block block">
                 <div class="pdp__gallery" id="pdp-gallery">
@@ -153,9 +157,11 @@
 
                     <div class="pdp__buy">
                         <div class="cart__quantity">
-                            <button type="button" id="pdp-minus" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                            <button type="button" id="pdp-minus" aria-label="Remove one"><i
+                                    class="ri-subtract-line"></i></button>
                             <span id="pdp-quantity">1</span>
-                            <button type="button" id="pdp-plus" aria-label="Add one"><i class="ri-add-line"></i></button>
+                            <button type="button" id="pdp-plus" aria-label="Add one"><i
+                                    class="ri-add-line"></i></button>
                         </div>
                         <!-- pdp.js añade el producto al carrito (cart.js) -->
                         <button type="button" class="btn cart__checkout open-cart" id="pdp-add">Add to cart ·

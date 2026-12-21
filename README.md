@@ -21,8 +21,20 @@ crema/
 ├── css/
 │   └── index.css
 ├── js/
-│   └── index.js
-└── media/      
+│   ├── about.js
+│   ├── account.js
+│   ├── carrusel.js
+│   ├── cart.js
+│   ├── checkout.js
+│   ├── index.js
+│   ├── loader.js
+│   ├── pdp.js
+│   ├── search.js
+│   ├── shop.js
+│   └── user.js
+├── json/
+│   └── products.json
+└── media/  
 ```
 
 ## Páginas maquetadas
@@ -91,14 +103,21 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 
 ## Bloques interactivos (PEC5 · JavaScript)
 
-Bloques a complementar con JavaScript (están marcados con comentarios en el HTML):
+Cada página carga sus scripts con `defer`. `index.js`, `search.js` y `cart.js` van en todas las páginas, y el resto solo en la página que los necesita. Los productos están en `json/products.json` (16 productos, cada uno con su `id`, nombre, precio, valoración, textos e imágenes en `avif`, `webp` y `jpg`).
 
-- **Menú móvil** (todas las páginas): cambiar el popup que se abre con `:target` por uno que se abra con JavaScript (`id="trigger-menu"`).
-- **Buscador** (todas las páginas): mostrar los resultados de búsqueda mientras se escribe.
-- **Ficha de producto** (`pdp.html`): mostrar los datos del producto seleccionado y que "Add to cart" actualice el carrito.
-- **Filtros** (`shop.html`): filtrar los productos por categoría.
-- **Carrusel social** (`index.html`): flechas y barra de progreso que funcionen en todos los navegadores.
-
+- **Menú móvil** (`index.js`, todas las páginas): ya no se abre con `:target`. El botón `#trigger-menu` añade la clase `active` a `#popup-menu` y `#close-menu` la quita.
+- **Drawers de buscador y carrito** (`index.js`): los botones `.open-search` y `.open-cart` abren su panel (y cierran el menú si estaba abierto). La X y el fondo oscuro (`.close-drawer`) cierran los dos.
+- **Buscador** (`search.js`, separado de `index.js` para que cada archivo haga una sola cosa): carga los productos con `fetch` desde `json/products.json` y, mientras se escribe, filtra por nombre y muestra los resultados con foto y precio, enlazando a su ficha. Si no hay resultados sale "no products found". Con el buscador vacío vuelven las sugerencias del HTML, y la X lo borra.
+- **Enlace de cuenta** (`index.js`): si hay sesión iniciada, "Account" lleva a `user.html` en vez de a `login.html`.
+- **Ficha de producto dinámica** (`pdp.js`): lee el `id` de la URL con `URLSearchParams` (`pdp.html?id=moo-mug`), busca ese producto en el JSON con `fetch` y rellena nombre, precio, estrellas, descripción, galería y desplegables. Si no hay `id`, enseña el moo mug. La ficha está oculta con `.pdp--loading` hasta que se rellena. También tiene el selector de cantidad (− 1 +, nunca menos de 1) y los desplegables Details, Care y Shipping con `classList.toggle('active')`.
+- **Carrito** (`cart.js`): se guarda en `localStorage` como un array de productos. "Add to cart" de la ficha añade el producto con la cantidad elegida (si ya estaba, solo suma la cantidad). El drawer pinta los productos, el número de artículos y el subtotal, y tiene botones +/− (a 0 el producto se quita). El contador `Cart (0)` del header y del menú móvil se actualiza a la vez.
+- **Filtros** (`shop.js`): al pulsar un filtro se marca como activo y solo se ven las tarjetas cuyo nombre lleva "mug" o "cup". "Shop all" las enseña todas.
+- **Pestañas** (`about.js`): al pulsar o pasar el ratón por una categoría se ve su foto y su texto. "sets & gifts" del buscador abre directamente su pestaña con `about.html#gifts`.
+- **Carrusel social** (`carrusel.js`): las flechas mueven el carrusel una foto con `scrollBy`, la barra de progreso crece del 25 % al 100 % según lo que se ha deslizado, y las flechas se desactivan al principio y al final. Se actualiza al deslizar y al cambiar el tamaño de la ventana. El deslizamiento con el dedo o el trackpad sigue usando el `scroll-snap` del CSS.
+- **Login y registro** (`account.js`): es una simulación con `localStorage`, no hay servidor. El registro guarda los datos del usuario y lleva al login. El login comprueba que el email y la contraseña coinciden con los guardados; si no, muestra "Email or password is incorrect.".
+- **Mi cuenta** (`user.js`): sin sesión redirige a `login.html`. Saluda al usuario por su nombre, muestra su dirección y sus pedidos, permite cambiar sus datos (si cambia el email, los pedidos pasan al nuevo) y "Log out" cierra la sesión.
+- **Checkout** (`checkout.js`): los formularios de cada paso guardan los datos del pedido en `localStorage` y pasan al siguiente paso cambiando el `#` de la URL. Si ya hay sesión, se salta el paso de login y se rellenan los datos de la cuenta. El resumen muestra los productos, la dirección y la tarjeta (solo los 4 últimos números). El envío es gratis a partir de 50 €; si no, cuesta 4,95 €. Al confirmar se crea un número de pedido (#CR1056, #CR1057…), se guarda el pedido en la cuenta si hay sesión (como invitado no) y se vacía el carrito. Sin productos no se puede hacer el pedido.
+- **Pantalla de carga** (`loader.js`, solo `index.html`): se ve como mínimo 1,8 segundos y desaparece cuando la página ha terminado de cargar. Después se quita del HTML. Si el JavaScript está desactivado, no aparece.
 ## Mapa de páginas y navegación
 
 ```mermaid
