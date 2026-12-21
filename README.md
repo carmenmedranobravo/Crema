@@ -45,7 +45,7 @@ crema/
 - login.html -> Inicio de sesión con imagen y formulario.
 - register.html -> Formulario de registro con el mismo formato que el login.
 - user.html -> Paneles: pedidos, direcciones y datos de la cuenta.
-- checkout.html -> Proceso de compra en 4 pasos: login, envío, pago, resumen y confirmación del pedido.
+- checkout.html -> Proceso de compra en 4 pasos (login, envío, pago y resumen) y la confirmación del pedido.
 
 ## Componentes creados
 
@@ -110,7 +110,7 @@ Los scripts se cargan con `defer`. `index.js`, `search.js` y `cart.js` van en to
 - **Cuenta** (`index.js`): si hay sesión iniciada, Account lleva a `user.html` en vez de a `login.html`.
 - **Buscador** (`search.js`): lo he separado de `index.js`. Carga los productos con `fetch` y los filtra por nombre mientras se escribe. Si está vacío vuelven las sugerencias.
 - **Ficha de producto** (`pdp.js`): lee el `id` de la URL (`pdp.html?id=moo-mug`) y rellena la ficha con los datos del JSON. Tiene el selector de cantidad y los desplegables Details, Care y Shipping.
-- **Carrito** (`cart.js`): se guarda en `localStorage`. "Add to cart" añade el producto, y en el drawer se puede sumar o quitar cantidad. El contador `Cart (0)` se actualiza en el header y en el menú móvil.
+- **Carrito** (`cart.js`): se guarda en `localStorage`. "Add to cart" añade el producto, y en el drawer se puede sumar o quitar cantidad. El contador `Cart (0)` se actualiza en el header y en el menú móvil. Si el carrito está vacío, el botón Checkout se desactiva.
 - **Filtros** (`shop.js`): Mugs, Cups y Shop all.
 - **Pestañas** (`about.js`): al pulsar o pasar el ratón por una categoría cambia la foto y el texto.
 - **Carrusel social** (`carrusel.js`): flechas y barra de progreso con JS, para que funcionen en todos los navegadores.
@@ -121,7 +121,7 @@ Los scripts se cargan con `defer`. `index.js`, `search.js` y `cart.js` van en to
 
 ## Bloques pendientes de la PEC4 terminados
  
-En la PEC4 estas secciones estaban maquetados solo con HTML y CSS, sin funcionalidad. Ahora funcionan con JavaScript:
+En la PEC4 estas secciones estaban maquetadas solo con HTML y CSS, sin funcionalidad. Ahora funcionan con JavaScript:
  
 - **Carrusel social**: antes las flechas y la barra eran de CSS (`::scroll-button` y `scroll-timeline`) y no funcionaban en todos los navegadores. Ahora van con `carrusel.js`.
 - **Pestañas de About**: antes cambiaban con `:has` en CSS. Ahora cambian con `about.js`.
@@ -168,6 +168,7 @@ flowchart TD
 He usado Claude en la parte de JavaScript. En el código he dejado comentarios ("con Claude") en las partes en las que me ha ayudado:
  
 - `loader.js`: hecho entero con Claude.
+- `about.js:` que 'sets & gifts' del buscador abra directamente la pestaña de regalos.
 - `pdp.js`: el formato del precio con €, el bucle de las estrellas de valoración y ocultar la ficha con `.pdp--loading` hasta que se rellena.
 - `carrusel.js`: el cálculo de lo que se mueve con cada flecha y que la barra vaya del 25 % al 100 %.
 - `cart.js`: unificar el contador del carrito del header y del menú móvil.
