@@ -771,11 +771,12 @@ label:not([for="acceptance"]) {
     padding: var(--size-md) 0;
     border-block: .0625rem solid var(--color-line);
 }
+
 .cart__items {
     overflow-y: auto;
 }
 
-.cart__item + .cart__item {
+.cart__item+.cart__item {
     border-top: 0;
 }
 
@@ -1253,6 +1254,7 @@ label:not([for="acceptance"]) {
         }
     }
 }
+
 .banner__background--sticky {
     overflow: clip;
 }
@@ -1927,6 +1929,14 @@ label:not([for="acceptance"]) {
     & h2 {
         font: var(--font-h2-bold);
         letter-spacing: var(--tracking-title);
+    }
+    
+    @media (max-width: 768px) {
+        flex-wrap: nowrap;
+
+        & .btn {
+            padding: var(--size-xxs) var(--size-sm);
+        }
     }
 
     &.social__head--column {
