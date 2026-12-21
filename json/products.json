@@ -16,23 +16,23 @@
         "avif": "media/moo-mug.avif",
         "webp": "media/moo-mug.webp",
         "jpg": "media/moo-mug.jpg",
-        "alt": "Cream cup with black cow spots and a wavy handle"
+        "alt": "Black cow spots on a cream glaze, wavy handle"
       },
       {
         "avif": "media/moo-mug-hover.avif",
         "webp": "media/moo-mug-hover.webp",
         "jpg": "media/moo-mug-hover.jpg",
-        "alt": "Moo cup filled with coffee on a table"
+        "alt": "Black cow spots on a cream glaze, wavy handle"
       },
       {
         "avif": "media/moo-mug-pdp.avif",
         "webp": "media/moo-mug-pdp.webp",
         "jpg": "media/moo-mug-pdp.jpg",
-        "alt": "Close-up of the hand-painted cow spots"
+        "alt": "Black cow spots on a cream glaze, wavy handle"
       }
     ]
   },
-   {
+  {
     "id": "star-mug",
     "name": "star mug",
     "price": 24,
@@ -49,19 +49,19 @@
         "avif": "media/star-mug.avif",
         "webp": "media/star-mug.webp",
         "jpg": "media/star-mug.jpg",
-        "alt": "Plum and rose star mugs stacked in one hand"
+        "alt": "A raised star on a glossy plum or rose glaze"
       },
       {
         "avif": "media/star-mug-hover.avif",
         "webp": "media/star-mug-hover.webp",
         "jpg": "media/star-mug-hover.jpg",
-        "alt": "Plum star mug on a white shelf"
+        "alt": "A raised star on a glossy plum or rose glaze"
       },
       {
         "avif": "media/star-mug-pdp.avif",
         "webp": "media/star-mug-pdp.webp",
         "jpg": "media/star-mug-pdp.jpg",
-        "alt": "Rose star mug on a white shelf"
+        "alt": "A raised star on a glossy plum or rose glaze"
       }
     ]
   },
@@ -82,19 +82,19 @@
         "avif": "media/morning-mug.avif",
         "webp": "media/morning-mug.webp",
         "jpg": "media/morning-mug.jpg",
-        "alt": "Speckled stoneware mug with carved 'good morning' lettering"
+        "alt": "Speckled clay with a hand-carved good morning"
       },
       {
         "avif": "media/morning-mug-hover.avif",
         "webp": "media/morning-mug-hover.webp",
         "jpg": "media/morning-mug-hover.jpg",
-        "alt": "Morning mug with fresh coffee in the morning light"
+        "alt": "Speckled clay with a hand-carved good morning"
       },
       {
         "avif": "media/morning-mug-pdp.avif",
         "webp": "media/morning-mug-pdp.webp",
         "jpg": "media/morning-mug-pdp.jpg",
-        "alt": "Morning mug with fresh coffee in the morning light"
+        "alt": "Speckled clay with a hand-carved good morning"
       }
     ]
   },
@@ -115,19 +115,19 @@
         "avif": "media/mosaic-mug.avif",
         "webp": "media/mosaic-mug.webp",
         "jpg": "media/mosaic-mug.jpg",
-        "alt": "Cream mug with tiny blue flowers under an espresso machine"
+        "alt": "Tiny cobalt flowers on a classic cream mug"
       },
       {
         "avif": "media/mosaic-mug-hover.avif",
         "webp": "media/mosaic-mug-hover.webp",
         "jpg": "media/mosaic-mug-hover.jpg",
-        "alt": "Mosaic mug with coffee, close-up of the blue flowers"
+        "alt": "Tiny cobalt flowers on a classic cream mug"
       },
       {
         "avif": "media/mosaic-mug-pdp.avif",
         "webp": "media/mosaic-mug-pdp.webp",
         "jpg": "media/mosaic-mug-pdp.jpg",
-        "alt": "Mosaic mug with coffee, close-up of the blue flowers"
+        "alt": "Tiny cobalt flowers on a classic cream mug"
       }
     ]
   },
@@ -148,19 +148,19 @@
         "avif": "media/gray-mug.avif",
         "webp": "media/gray-mug.webp",
         "jpg": "media/gray-mug.jpg",
-        "alt": "Charcoal grey mug with a latte held in both hands"
+        "alt": "Charcoal glaze with a raw clay rim"
       },
       {
         "avif": "media/gray-mug-hover.avif",
         "webp": "media/gray-mug-hover.webp",
         "jpg": "media/gray-mug-hover.jpg",
-        "alt": "Gray mug with a latte on a wooden table"
+        "alt": "Charcoal glaze with a raw clay rim"
       },
-       {
+      {
         "avif": "media/gray-mug-pdp.avif",
         "webp": "media/gray-mug-pdp.webp",
         "jpg": "media/gray-mug-pdp.jpg",
-        "alt": "Gray mug with a latte on a wooden table"
+        "alt": "Charcoal glaze with a raw clay rim"
       }
     ]
   },
@@ -181,19 +181,19 @@
         "avif": "media/bloom-cup.avif",
         "webp": "media/bloom-cup.webp",
         "jpg": "media/bloom-cup.jpg",
-        "alt": "White cup without a handle with a rust bloom and red flecks"
+        "alt": "Rust bloom with red flecks on a white glaze, no handle"
       },
       {
         "avif": "media/bloom-cup-hover.avif",
         "webp": "media/bloom-cup-hover.webp",
         "jpg": "media/bloom-cup-hover.jpg",
-        "alt": "Bloom cup with coffee held in two hands"
+        "alt": "Rust bloom with red flecks on a white glaze, no handle"
       },
       {
         "avif": "media/bloom-cup-pdp.avif",
         "webp": "media/bloom-cup-pdp.webp",
         "jpg": "media/bloom-cup-pdp.jpg",
-        "alt": "Vichy mug with a cappuccino on a table"
+        "alt": "Rust bloom with red flecks on a white glaze, no handle"
       }
     ]
   },
@@ -214,19 +214,19 @@
         "avif": "media/vichy-mug.avif",
         "webp": "media/vichy-mug.webp",
         "jpg": "media/vichy-mug.jpg",
-        "alt": "Blue checkered stoneware cup with a cappuccino"
+        "alt": "Soft blue checks on raw stoneware"
       },
       {
         "avif": "media/vichy-mug-hover.avif",
         "webp": "media/vichy-mug-hover.webp",
         "jpg": "media/vichy-mug-hover.jpg",
-        "alt": "Vichy mug with a cappuccino on a table"
+        "alt": "Soft blue checks on raw stoneware"
       },
       {
         "avif": "media/vichy-mug-pdp.avif",
         "webp": "media/vichy-mug-pdp.webp",
         "jpg": "media/vichy-mug-pdp.jpg",
-        "alt": "Vichy mug with a cappuccino on a table"
+        "alt": "Soft blue checks on raw stoneware"
       }
     ]
   },
@@ -247,19 +247,19 @@
         "avif": "media/daisy-mug.avif",
         "webp": "media/daisy-mug.webp",
         "jpg": "media/daisy-mug.jpg",
-        "alt": "Wavy cream mug with hand-painted blue daisies"
+        "alt": "Wavy rim with hand-painted blue daisies"
       },
       {
         "avif": "media/daisy-mug-hover.avif",
         "webp": "media/daisy-mug-hover.webp",
         "jpg": "media/daisy-mug-hover.jpg",
-        "alt": "Daisy mug with coffee, close-up of the painted daisies"
+        "alt": "Wavy rim with hand-painted blue daisies"
       },
-       {
+      {
         "avif": "media/daisy-mug-pdp.avif",
         "webp": "media/daisy-mug-pdp.webp",
         "jpg": "media/daisy-mug-pdp.jpg",
-        "alt": "Daisy mug with coffee, close-up of the painted daisies"
+        "alt": "Wavy rim with hand-painted blue daisies"
       }
     ]
   },
@@ -280,19 +280,19 @@
         "avif": "media/speckle-mug.avif",
         "webp": "media/speckle-mug.webp",
         "jpg": "media/speckle-mug.jpg",
-        "alt": "Three stacked cups with red speckles and twisted handles"
+        "alt": "Red speckles and a twisted handle, stacks in threes"
       },
       {
         "avif": "media/speckle-mug-hover.avif",
         "webp": "media/speckle-mug-hover.webp",
         "jpg": "media/speckle-mug-hover.jpg",
-        "alt": "Speckle mug with coffee, showing the twisted handle"
+        "alt": "Red speckles and a twisted handle, stacks in threes"
       },
       {
         "avif": "media/speckle-mug-pdp.avif",
         "webp": "media/speckle-mug-pdp.webp",
         "jpg": "media/speckle-mug-pdp.jpg",
-        "alt": "Speckle mug with coffee, showing the twisted handle"
+        "alt": "Red speckles and a twisted handle, stacks in threes"
       }
     ]
   },
@@ -313,19 +313,19 @@
         "avif": "media/earth-cup.avif",
         "webp": "media/earth-cup.webp",
         "jpg": "media/earth-cup.jpg",
-        "alt": "Rustic brown cup with saucer and latte art"
+        "alt": "Rustic brown glaze with a matching saucer"
       },
       {
         "avif": "media/earth-cup-hover.avif",
         "webp": "media/earth-cup-hover.webp",
         "jpg": "media/earth-cup-hover.jpg",
-        "alt": "Earth cup and saucer with a cappuccino on a table"
+        "alt": "Rustic brown glaze with a matching saucer"
       },
       {
         "avif": "media/earth-cup-pdp.avif",
         "webp": "media/earth-cup-pdp.webp",
         "jpg": "media/earth-cup-pdp.jpg",
-        "alt": "Rustic brown cup with saucer and latte art"
+        "alt": "Rustic brown glaze with a matching saucer"
       }
     ]
   },
@@ -346,19 +346,19 @@
         "avif": "media/cherry-cup.avif",
         "webp": "media/cherry-cup.webp",
         "jpg": "media/cherry-cup.jpg",
-        "alt": "Glossy red mug with a scalloped ring handle"
+        "alt": "Glossy tomato red with a scalloped ring handle"
       },
       {
         "avif": "media/cherry-cup-hover.avif",
         "webp": "media/cherry-cup-hover.webp",
         "jpg": "media/cherry-cup-hover.jpg",
-        "alt": "Cherry cup with coffee, close-up of the scalloped handle"
+        "alt": "Glossy tomato red with a scalloped ring handle"
       },
-       {
+      {
         "avif": "media/cherry-cup-pdp.avif",
         "webp": "media/cherry-cup-pdp.webp",
         "jpg": "media/cherry-cup-pdp.jpg",
-        "alt": "Cherry cup with coffee, close-up of the scalloped handle"
+        "alt": "Glossy tomato red with a scalloped ring handle"
       }
     ]
   },
@@ -379,19 +379,19 @@
         "avif": "media/mocha-cup.avif",
         "webp": "media/mocha-cup.webp",
         "jpg": "media/mocha-cup.jpg",
-        "alt": "Dimpled brown cup under an espresso machine"
+        "alt": "Dimpled cocoa glaze, no handle, made for espresso"
       },
       {
         "avif": "media/mocha-cup-hover.avif",
         "webp": "media/mocha-cup-hover.webp",
         "jpg": "media/mocha-cup-hover.jpg",
-        "alt": "Mocha cup with an espresso, close-up of the dimples"
+        "alt": "Dimpled cocoa glaze, no handle, made for espresso"
       },
       {
         "avif": "media/mocha-cup-pdp.avif",
         "webp": "media/mocha-cup-pdp.webp",
         "jpg": "media/mocha-cup-pdp.jpg",
-        "alt": "Mocha cup with an espresso, close-up of the dimples"
+        "alt": "Dimpled cocoa glaze, no handle, made for espresso"
       }
     ]
   },
@@ -412,19 +412,19 @@
         "avif": "media/candy-mug.avif",
         "webp": "media/candy-mug.webp",
         "jpg": "media/candy-mug.jpg",
-        "alt": "Cream mug with hand-painted rainbow stripes"
+        "alt": "Hand-painted rainbow stripes, sized for a flat white"
       },
       {
         "avif": "media/candy-mug-hover.avif",
         "webp": "media/candy-mug-hover.webp",
         "jpg": "media/candy-mug-hover.jpg",
-        "alt": "Candy mug with a flat white on a table"
+        "alt": "Hand-painted rainbow stripes, sized for a flat white"
       },
       {
         "avif": "media/candy-mug-pdp.avif",
         "webp": "media/candy-mug-pdp.webp",
         "jpg": "media/candy-mug-pdp.jpg",
-        "alt": "Candy mug with a flat white on a table"
+        "alt": "Hand-painted rainbow stripes, sized for a flat white"
       }
     ]
   },
@@ -445,19 +445,19 @@
         "avif": "media/cloud-cup.avif",
         "webp": "media/cloud-cup.webp",
         "jpg": "media/cloud-cup.jpg",
-        "alt": "Wavy cream cup without a handle"
+        "alt": "Wavy cream cup, no handles"
       },
       {
         "avif": "media/cloud-cup-hover.avif",
         "webp": "media/cloud-cup-hover.webp",
         "jpg": "media/cloud-cup-hover.jpg",
-        "alt": "Cloud cup with a latte held in two hands"
+        "alt": "Wavy cream cup, no handles"
       },
       {
         "avif": "media/cloud-cup-pdp.avif",
         "webp": "media/cloud-cup-pdp.webp",
         "jpg": "media/cloud-cup-pdp.jpg",
-        "alt": "Cloud cup with a latte held in two hands"
+        "alt": "Wavy cream cup, no handles"
       }
     ]
   },
@@ -478,19 +478,19 @@
         "avif": "media/sun-mug.avif",
         "webp": "media/sun-mug.webp",
         "jpg": "media/sun-mug.jpg",
-        "alt": "Pink and orange checkered mug held against a white t-shirt"
+        "alt": "Pink and tangerine checks on a wobbly hand-built mug"
       },
       {
         "avif": "media/sun-mug-hover.avif",
         "webp": "media/sun-mug-hover.webp",
         "jpg": "media/sun-mug-hover.jpg",
-        "alt": "Sun mug filled with coffee on a table"
+        "alt": "Pink and tangerine checks on a wobbly hand-built mug"
       },
       {
         "avif": "media/sun-mug-pdp.avif",
         "webp": "media/sun-mug-pdp.webp",
         "jpg": "media/sun-mug-pdp.jpg",
-        "alt": "Sun mug filled with coffee on a table"
+        "alt": "Pink and tangerine checks on a wobbly hand-built mug"
       }
     ]
   },
@@ -511,19 +511,19 @@
         "avif": "media/cta-about-gifts.avif",
         "webp": "media/cta-about-gifts.webp",
         "jpg": "media/cta-about-gifts.jpg",
-        "alt": "Pink and pale blue mugs with yellow smiley faces, stacked in two hands"
+        "alt": "Pastel pink and sky blue with hand-painted yellow smiles"
       },
       {
         "avif": "media/cta-about-gifts-hover.avif",
         "webp": "media/cta-about-gifts-hover.webp",
         "jpg": "media/cta-about-gifts-hover.jpg",
-        "alt": "Sun mug filled with coffee on a table"
+        "alt": "Pastel pink and sky blue with hand-painted yellow smiles"
       },
       {
         "avif": "media/cta-about-gifts-pdp.avif",
         "webp": "media/cta-about-gifts-pdp.webp",
         "jpg": "media/cta-about-gifts-pdp.jpg",
-        "alt": "Sun mug filled with coffee on a table"
+        "alt": "Pastel pink and sky blue with hand-painted yellow smiles"
       }
     ]
   }
