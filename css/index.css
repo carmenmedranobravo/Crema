@@ -248,22 +248,6 @@ a,
     cursor: pointer;
     transition: opacity 250ms, background-color 250ms, border-color 250ms, color 250ms;
 
-    &.btn--dark {
-        background-color: var(--color-text);
-        color: var(--color-background);
-    }
-
-    &.btn--light {
-        background-color: var(--color-background);
-        color: var(--color-text);
-    }
-
-    &.btn--brand {
-        background-color: var(--color-accent);
-        color: var(--color-text);
-        padding: var(--size-sm) var(--size-sm);
-    }
-
     &.btn--outline {
         background-color: transparent;
         color: inherit;
@@ -283,12 +267,7 @@ a,
     }
 }
 
-select {
-    border-right: var(--size-sm) solid var(--color-white);
-}
-
-input,
-select {
+input {
     padding: var(--size-sm);
     border-radius: var(--radius-pill);
     background-color: var(--color-white);
@@ -310,7 +289,7 @@ select {
     }
 }
 
-label:not([for="acceptance"]) {
+label {
     display: none;
 }
 
@@ -340,10 +319,6 @@ label:not([for="acceptance"]) {
     @media (max-width: 768px) {
         padding: var(--size-md) var(--size-xs);
     }
-}
-
-.section--secondary {
-    background-color: var(--color-secondary);
 }
 
 /* Logo granate con granulado */
@@ -997,7 +972,7 @@ label:not([for="acceptance"]) {
     }
 
     &:hover,
-    &.filters__pill--active{
+    &.filters__pill--active {
         background-color: var(--color-header-text);
         border-color: var(--color-header-text);
         color: var(--color-background);
@@ -1286,26 +1261,6 @@ label:not([for="acceptance"]) {
     @media (max-width: 768px) {
         grid-template-columns: 1fr;
         height: auto;
-    }
-
-    &.cta__block--full {
-        height: auto;
-        min-height: calc(100vh - var(--size-xs));
-    }
-
-    &.cta__block--split {
-        gap: var(--size-xs);
-        background-color: transparent;
-
-        & .cta__image {
-            overflow: hidden;
-            border-radius: var(--radius-small);
-        }
-
-        & .cta__content {
-            background-color: var(--color-background);
-            border-radius: var(--radius-small);
-        }
     }
 
     &.cta__block--form {
@@ -1617,7 +1572,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Desplegables con JS */
+/* Desplegables con JS (pdp.js) */
 .pdp__details {
     border-top: .0625rem solid var(--color-line);
 
@@ -1701,10 +1656,11 @@ label:not([for="acceptance"]) {
     flex-direction: column;
     gap: var(--size-xs);
 
+    /* móvil: las 4 opciones en 2 columnas, siempre se ven todas */
     @media (max-width: 768px) {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: var(--size-xs) var(--size-md);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--size-xs) var(--size-sm);
     }
 }
 
@@ -1712,6 +1668,7 @@ label:not([for="acceptance"]) {
     font: var(--font-h3-bold);
     opacity: 70%;
     transition: opacity 200ms;
+    white-space: nowrap;
 
     &:hover {
         opacity: 100%;
@@ -1906,6 +1863,7 @@ label:not([for="acceptance"]) {
         letter-spacing: var(--tracking-title);
     }
 
+    /* móvil: el título y el botón en la misma línea */
     @media (max-width: 768px) {
         flex-wrap: nowrap;
 
@@ -2075,12 +2033,6 @@ label:not([for="acceptance"]) {
 .note__text {
     font: var(--font-quote);
     max-width: 48rem;
-}
-
-.note__signature {
-    display: block;
-    width: clamp(8.75rem, 18vw, 13.75rem);
-    height: auto;
 }
 
 /* Cargar la página de inicio con la animación */
