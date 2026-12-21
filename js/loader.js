@@ -1,6 +1,6 @@
 // esto me lo ha hecho entero el Claude
 // Animación mientras carga la pagina, solo para el index.html
-const LOADER = document.querySelector('.loader')
+const LOADER = document.getElementById('loader')
 const MIN_TIME = 1800 // tiempo minimo de la animación
 const START = performance.now()
 

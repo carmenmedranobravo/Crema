@@ -4,7 +4,7 @@ Tienda online estática de tazas de cerámica hechas a mano, maquetada a partir 
 
 Web publicada: https://crema-ruddy.vercel.app/
 Repositorio GitHub: https://github.com/carmenmedranobravo/Crema.git
-Enlace PEC2 y PEC3 Stich: https://stitch.google.com/projects/1492147144327138460
+Enlace PEC2 y PEC3 Stitch: https://stitch.google.com/projects/1492147144327138460
 
 ## Estructura del proyecto
 
@@ -38,7 +38,7 @@ crema/
 ```
 
 ## Páginas maquetadas
-- index.html -> Home: hero con vídeo, productos destacados, banners, CTA y carrusel.
+- index.html -> Home: pantalla de carga, hero con vídeo, productos destacados, banners, CTA y carrusel.
 - shop.html -> Catálogo con hero, filtros por categoría y rejilla de productos.
 - pdp.html -> Ficha de producto: galería, valoración, precio, selector de cantidad, botón de compra y desplegables.
 - about.html -> Hero, productos, banner, CTA con pestañas, materiales y banner.
@@ -61,7 +61,7 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 - **Filtros**: categorías.
 - **Banner**: imagen de fondo con texto centrado o arriba a la izquierda.
 - **CTA**: bloque imagen + texto con variantes.
-- **Social**: carrusel con scroll-snap, barra de progreso ligada al scroll y flechas. Hay una variante en about para los materiales
+- **Social**: carrusel deslizable con flechas y barra de progreso controladas con JavaScript. Hay una variante en cuadrícula en about para los materiales.
 - **Note**: bloque de cita de la marca.
 - **Paneles de usuario y checkout**: se muestran con `:target`.
 - **Formularios**: los labels están ocultos y se muestran los placeholders.
@@ -76,7 +76,7 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 - He quitado los breadcrumbs ("Atelier / …") para limpiar la cabecera.
 
 **Identidad visual**
-- Tipografías: cambio las tipografias a DM Sans, Inter y Jost.
+- Tipografías: cambio las tipografías a DM Sans, Inter y Jost.
 - Logo: de texto "crema." a un logo SVG granate con textura granulada.
 - Paleta más cálida: fondo crema #F6F2EC, gris #67645E y granate #6B2A2A.
 - Iconos de Remix Icon
@@ -90,7 +90,7 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 - He añadido un **carrusel social** ("you + crema").
 
 **Shop y producto**
-- Las tarjetas no tienen botón "Add to bag":  la tarjeta enlaza al pdp del producto donde está el botón de compra.
+- Las tarjetas no tienen botón "Add to bag": la tarjeta enlaza al pdp del producto donde está el botón de compra.
 
 **About**
 - El contenido es más corto: nota de la marca, pestañas de categorías y materiales en cuadrícula, en lugar de los bloques largos del diseño.
@@ -106,30 +106,29 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 Los scripts se cargan con `defer`. `index.js`, `search.js` y `cart.js` van en todas las páginas y el resto solo donde se usan. Los productos están en `json/products.json`.
 
 - **Menú móvil** (`index.js`): he cambiado el `:target` por JS. `#trigger-menu` añade la clase `active` al popup y `#close-menu` la quita.
-
 - **Drawers** (`index.js`): los botones `.open-search` y `.open-cart` abren el buscador o el carrito. La X y el fondo los cierran.
-
 - **Cuenta** (`index.js`): si hay sesión iniciada, Account lleva a `user.html` en vez de a `login.html`.
-
 - **Buscador** (`search.js`): lo he separado de `index.js`. Carga los productos con `fetch` y los filtra por nombre mientras se escribe. Si está vacío vuelven las sugerencias.
-
 - **Ficha de producto** (`pdp.js`): lee el `id` de la URL (`pdp.html?id=moo-mug`) y rellena la ficha con los datos del JSON. Tiene el selector de cantidad y los desplegables Details, Care y Shipping.
-
 - **Carrito** (`cart.js`): se guarda en `localStorage`. "Add to cart" añade el producto, y en el drawer se puede sumar o quitar cantidad. El contador `Cart (0)` se actualiza en el header y en el menú móvil.
-
 - **Filtros** (`shop.js`): Mugs, Cups y Shop all.
-
 - **Pestañas** (`about.js`): al pulsar o pasar el ratón por una categoría cambia la foto y el texto.
-
 - **Carrusel social** (`carrusel.js`): flechas y barra de progreso con JS, para que funcionen en todos los navegadores.
-
 - **Login y registro** (`account.js`): simulación con `localStorage`. El registro guarda el usuario y el login comprueba email y contraseña.
-
 - **Mi cuenta** (`user.js`): muestra el nombre, la dirección y los pedidos, deja cambiar los datos y tiene Log out. Sin sesión lleva al login.
-
 - **Checkout** (`checkout.js`): cada paso guarda los datos y pasa al siguiente. Si hay sesión se salta el login. Envío gratis a partir de 50 €. Al confirmar se crea un número de pedido (#CR1056…) y se vacía el carrito.
-
 - **Pantalla de carga** (`loader.js`): solo en la home, hasta que carga la página.
+
+## Bloques pendientes de la PEC4 terminados
+ 
+En la PEC4 estas secciones estaban maquetados solo con HTML y CSS, sin funcionalidad. Ahora funcionan con JavaScript:
+ 
+- **Carrusel social**: antes las flechas y la barra eran de CSS (`::scroll-button` y `scroll-timeline`) y no funcionaban en todos los navegadores. Ahora van con `carrusel.js`.
+- **Pestañas de About**: antes cambiaban con `:has` en CSS. Ahora cambian con `about.js`.
+- **Carrito**: antes los productos estaban escritos en el HTML. Ahora se añaden desde la ficha y se guardan en `localStorage`.
+- **Buscador**: antes solo tenía las sugerencias fijas. Ahora busca entre los productos del JSON.
+- **Menú móvil**: antes se abría con `:target`. Ahora va con `index.js`.
+- **Desplegables de la ficha**: antes eran `<details>`. Ahora se abren y cierran con `pdp.js`.
 
 ## Mapa de páginas y navegación
  
@@ -173,6 +172,8 @@ He usado Claude en la parte de JavaScript. En el código he dejado comentarios (
 - `carrusel.js`: el cálculo de lo que se mueve con cada flecha y que la barra vaya del 25 % al 100 %.
 - `cart.js`: unificar el contador del carrito del header y del menú móvil.
 - `checkout.js`: mostrar en el resumen el nombre de la tarjeta con sus 4 últimos números.
+
+También me ha ayudado a estructurar el localStorage, y a redactar los datos de los productos.
 
 
 ## Tecnologías

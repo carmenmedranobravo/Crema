@@ -40,7 +40,7 @@
 
 <body class="is-loading">
     <!-- Pantalla de carga -->
-    <div class="loader" role="status" aria-label="Loading">
+    <div id="loader" class="loader" role="status" aria-label="Loading">
         <span class="logo loader__logo"></span>
         <div class="loader__art">
             <img src="media/loader-portafilter.png" alt="">
@@ -98,7 +98,7 @@
                     <h2 class="drawer__title">search</h2>
                     <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i
                             class="ri-close-line"></i></button>
-                    <!-- resultados de busqueda hechos con JS; index.js -->
+                    <!-- resultados de busqueda hechos con JS; search.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">

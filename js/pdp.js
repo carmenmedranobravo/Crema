@@ -17,7 +17,7 @@ const PLUS = document.getElementById('pdp-plus')
 const QUANTITY = document.getElementById('pdp-quantity')
 
 // sección de la ficha: está oculta con pdp--loading hasta que pdp.js la rellena -> con Claude
-const PDP = document.querySelector('.pdp')
+const PDP = document.getElementById('pdp')
 
 
 let currentProduct = null // cuando aun no hay productos
@@ -64,7 +64,7 @@ const showProduct = (product) => {
     CARE.textContent = product.care
     SHIPPING.textContent = product.shipping
 
-    // imagenes; la primera foto en grande, las otras dos debajo
+    // imágenes; la primera foto en grande, las otras dos debajo
     let gallery = ''
     product.images.forEach((image, index) => {
         if (index === 0) {
@@ -89,7 +89,7 @@ fetch('json/products.json')
         PDP.classList.remove('pdp--loading')
     })
 
-// Desplegables Details, Care y Shipping
+// desplegables Details, Care y Shipping
 const TOGGLES = document.querySelectorAll('.pdp__toggle')
 
 TOGGLES.forEach((button) => {
@@ -98,7 +98,7 @@ TOGGLES.forEach((button) => {
     })
 })
 
-// Cantidad (- 1 +)
+// cantidad (- 1 +)
 MINUS.addEventListener('click', () => {
     if (quantity > 1) { //nunca menos que 1, eso es que no hay producto
         quantity--

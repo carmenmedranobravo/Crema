@@ -25,7 +25,7 @@ const updateCarousel = () => {
     // la barra empieza en un 25% y llega al 100% al final -> con Claude
     SOCIAL_BAR.style.width = `${25 + progress * 75}%`
 
-    // flecha izquierda 'desactivada' al incio
+    // flecha izquierda 'desactivada' al inicio
     if (position <= 0) {
         SOCIAL_PREV.disabled = true
     } else {
