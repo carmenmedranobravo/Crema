@@ -1,5 +1,4 @@
-// Carrito
-// lo guardo en localStorage; para simular un pedido
+// Carrito; guardo los datos en el localStorage para hacer una simulación real de lo que sería una compra.
 const CART_LIST = document.getElementById('cart-items')
 const CART_TITLE = document.getElementById('cart-title')
 const CART_SUBTOTAL = document.getElementById('cart-subtotal')
@@ -51,11 +50,6 @@ const renderCart = () => {
     CART_COUNTS.forEach((count) => {
         count.textContent = units
     })
-
-    // con Claude; si se cambian datos en el pedido, que se cambie en el checkout, mirar si existe antes
-    if (typeof renderCheckout === 'function') {
-        renderCheckout()
-    }
 
     // aumentar o disminuir la cantidad de X producto (+/-)
     document.querySelectorAll('.cart__plus').forEach((button) => { // +

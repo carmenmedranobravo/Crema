@@ -1,11 +1,10 @@
-// Checkout 
-// guarda lo que se escribe en cada paso y lo enseña en review
+// Checkout; guarda los datos de los pasos de la compra, y lo muestra en el review
 const SHIPPING_FORM = document.getElementById('shipping-form')
 const PAYMENT_FORM = document.getElementById('payment-form')
 const REVIEW_ADDRESS = document.getElementById('review-address')
 const REVIEW_PAYMENT = document.getElementById('review-payment')
 
-// reviw del checkout
+// review del checkout
 const CHECKOUT_LIST = document.getElementById('checkout-items')
 const CHECKOUT_SUBTOTAL = document.getElementById('checkout-subtotal')
 const CHECKOUT_SHIPPING = document.getElementById('checkout-shipping')
@@ -13,7 +12,7 @@ const CHECKOUT_TOTAL = document.getElementById('checkout-total')
 const PLACE_ORDER = document.getElementById('place-order')
 const ORDER_NUMBER = document.getElementById('order-number')
 
-// envío gratis si el, pedido pasa los 50€, y si no 4.95
+// envío gratis si el pedido pasa los 50€, y si no suma 4.95€
 const FREE_SHIPPING = 50
 const SHIPPING_PRICE = 4.95
 
@@ -47,7 +46,7 @@ const fillFromAccount = () => {
     fillInput('card-name', order.cardName)
 
     //si ha iniciado sesión: el pedido va a su email
-    //y si no, los datosse rellenan con los de su cuenta
+    //y si no, los datos se rellenan con los datos que se rellenan en los pasos del pedido
     if (isLoggedIn()) {
         order.email = user.email
         saveOrder()
@@ -109,7 +108,7 @@ const renderReview = () => {
     // con Claude; quedaba bien esta información
     if (order.cardName) {
         // de la tarjeta solo guardo y enseño los 4 últimos números 
-        REVIEW_PAYMENT.textContent = `${order.cardName} · card ending in ${order.cardEnd}`
+        REVIEW_PAYMENT.textContent = `${order.cardName} · ...${order.cardEnd}`
     }
 }
 
@@ -118,7 +117,7 @@ LOGIN_FORM.addEventListener('submit', () => {
     fillFromAccount()
 })
 
-// guardo los datos, al hacer el formulario 
+// guardo los datos del usuario, al hacer el formulario 
 SHIPPING_FORM.addEventListener('submit', (event) => {
     event.preventDefault()
     order.firstName = getValue('ship-first-name')
@@ -132,6 +131,7 @@ SHIPPING_FORM.addEventListener('submit', (event) => {
     window.location.hash = 'payment'
 })
 
+// guardo los datos de la tarjeta, al hacer el formulario 
 PAYMENT_FORM.addEventListener('submit', (event) => {
     event.preventDefault()
     order.cardName = getValue('card-name')
@@ -144,6 +144,11 @@ PAYMENT_FORM.addEventListener('submit', (event) => {
 fillFromAccount()
 renderReview()
 renderCheckout()
+
+// si se pulsa + o - en el carrito, se actualiza también el resumen del checkout
+CART_LIST.addEventListener('click', () => {
+    renderCheckout()
+})
 
 // creo el numero del pedido en el localStorage
 PLACE_ORDER.addEventListener('click', (event) => {
@@ -159,7 +164,7 @@ PLACE_ORDER.addEventListener('click', (event) => {
     localStorage.setItem('orderCount', count + 1)
     ORDER_NUMBER.textContent = number
 
-    // con sesión iniciada: guardo el pedido y la dirección en su cuenta (user.html)
+    // con la sesión iniciada: guardo el pedido y la dirección en su cuenta (user.html)
     // si es como invitado el pedido no se guarda en ninguna cuenta
     if (isLoggedIn()) {
         let units = 0
@@ -167,11 +172,15 @@ PLACE_ORDER.addEventListener('click', (event) => {
             units += item.quantity
         })
 
+        // fecha del pedido: día/mes/año (getMonth empieza en 0, por eso + 1)
+        const today = new Date()
+        const date = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+
         const orders = JSON.parse(localStorage.getItem('orders')) || []
         orders.unshift({
             number: number,
             email: user.email,
-            date: new Date().toLocaleDateString('en-GB'),
+            date: date,
             units: units,
             total: orderTotal,
             image: cart[0].image
@@ -195,7 +204,7 @@ PLACE_ORDER.addEventListener('click', (event) => {
     localStorage.removeItem('order')
 })
 
-// si ya se ha iniciado sesión previamente, se salta el priper paos del checkout
+// si ya se ha iniciado sesión previamente, se salta el primer paso del checkout
 if (isLoggedIn() && window.location.hash === '') {
     window.location.hash = 'shipping'
 }

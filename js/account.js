@@ -1,18 +1,18 @@
-// Login y registro; guardado en el localStorage para hacer una simulación real de lo que sería una compra.
+// Login y registro; guardo los datos en el localStorage para hacer una simulación real de lo que sería una compra.
 const REGISTER_FORM = document.getElementById('register-form')
 const LOGIN_FORM = document.getElementById('login-form')
 const LOGIN_ERROR = document.getElementById('login-error')
 
-// Registro usuario -> null si todavía no hay ninguno
+// registro un usuario -> null si todavía no hay ninguno
 let user = JSON.parse(localStorage.getItem('user'))
 
 // con el id, lee el valor
 const getValue = (id) => document.getElementById(id).value.trim()
 
-// comprobar que ha iniciado sesión
+// comprobación de que ha iniciado sesión
 const isLoggedIn = () => localStorage.getItem('loggedIn') === 'true' && user !== null
 
-// guarda los datos del registro y, va al login
+// guardo los datos del registro y, lo redirijo al login
 if (REGISTER_FORM) {
     REGISTER_FORM.addEventListener('submit', (event) => {
         event.preventDefault()
@@ -27,7 +27,7 @@ if (REGISTER_FORM) {
     })
 }
 
-// inicia sesión y si a la hora de realizar el pedido; 
+// inicia sesión 
 // y si a la hora de realizar el pedido; el email y la contraseña coinciden con los del registro, 
 // va a la página del user en login y a #shipping en el checkout
 if (LOGIN_FORM) {

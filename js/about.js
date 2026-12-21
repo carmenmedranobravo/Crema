@@ -4,7 +4,7 @@ const CTA_LINKS = document.querySelectorAll('.cta__link')
 const CTA_PHOTOS = document.querySelectorAll('.cta__photo')
 const CTA_TEXTS = document.querySelectorAll('.cta__text')
 
-// quita el active de todos y lo pone al botón, la foto y el texto de esa posición
+// quito el active de todos y los pongo al botón, la foto y el texto de esa posición
 const showTab = (index) => {
     CTA_LINKS.forEach((link) => {
         link.classList.remove('active')

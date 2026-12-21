@@ -32,6 +32,7 @@
     <script defer src="js/index.js"></script>
     <script defer src="js/cart.js"></script>
     <script defer src="js/loader.js"></script>
+    <script defer src="js/carrusel.js"></script>
     <link rel="icon" href="media/icon-crema.svg" type="image/svg+xml">
 
 </head>
@@ -432,13 +433,13 @@
         
         <!-- Banner -->
         <section class="banner section">
-            <div class="banner__background banner__background--top img-radius">
+            <div class="banner__background banner__background--top banner__background--sticky img-radius">
                 <picture>
                     <source srcset="media/banner-section-index.avif" type="image/avif">
                     <source srcset="media/banner-section-index.webp" type="image/webp">
                     <img class="banner__image" src="media/banner-section-index.jpg" alt="" loading="lazy">
                 </picture>
-                <div class="banner__block banner__block--left">
+                <div class="banner__block banner__block--left banner__block--sticky">
                     <h2>Glazed for every shelf.</h2>
                     <a href="shop.html" class="btn btn--outline">Shop all mugs</a>
                 </div>
@@ -452,8 +453,8 @@
                     <h2>you + crema</h2>
                     <a href="https://www.instagram.com/" class="btn btn--outline" target="_blank" rel="noopener">Find us on social</a>
                  </div>
-                <!-- con JavaScript flechas y barra de progreso -->
-                <ul class="social__content">
+                <!-- hecho en js -->
+                <ul class="social__content" id="social-content">
                     <li class="social__card">
                         <picture>
                             <source srcset="media/social-index.avif" type="image/avif">
@@ -532,7 +533,11 @@
                     </li>
                 </ul>
                 <div class="social__controls">
-                    <div class="social__progress"></div>
+                    <div class="social__progress">
+                        <span class="social__bar" id="social-bar"></span>
+                    </div>
+                    <button class="social__arrow" id="social-prev" type="button" aria-label="Previous" disabled><i class="ri-arrow-left-line"></i></button>
+                    <button class="social__arrow" id="social-next" type="button" aria-label="Next"><i class="ri-arrow-right-line"></i></button>
                 </div>
             </div>
         </section>

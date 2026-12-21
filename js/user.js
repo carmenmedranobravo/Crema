@@ -1,5 +1,4 @@
-// Mi cuenta (user.html): enseña los datos guardados en localStorage
-// (user, getValue e isLoggedIn vienen de account.js)
+// muestra los datos guardados en localStorage
 const USER_GREETING = document.getElementById('user-greeting')
 const USER_ORDERS = document.getElementById('user-orders')
 const USER_ADDRESS = document.getElementById('user-address')
@@ -23,7 +22,7 @@ const showUser = () => {
             ${user.address.postalCode} ${user.address.city}, ${user.address.country}`
     }
 
-    // orders: solo los pedidos hechos con este email
+    // orders: solo los pedidos hechos con el email del localStorage
     const orders = JSON.parse(localStorage.getItem('orders')) || []
     const myOrders = orders.filter((order) => order.email === user.email)
 
@@ -49,14 +48,14 @@ const showUser = () => {
     }
 }
 
-// Si no ha iniciado sesión, a login
+// si no ha iniciado sesión, se redirecciona al login
 if (!isLoggedIn()) {
     window.location.href = 'login.html'
 } else {
     showUser()
 }
 
-// Save changes: actualizo los datos de la cuenta
+// actualizo los datos de la cuenta
 DETAILS_FORM.addEventListener('submit', (event) => {
     event.preventDefault()
 
@@ -77,8 +76,7 @@ DETAILS_FORM.addEventListener('submit', (event) => {
     DETAILS_MESSAGE.textContent = 'Changes saved.'
 })
 
-// Log out: cierro la sesión y borro los datos del pedido a medias
-// (el enlace ya lleva a index.html)
+// Log out: cierro la sesión y borro los datos del pedido 
 LOGOUT.addEventListener('click', () => {
     localStorage.setItem('loggedIn', 'false')
     localStorage.removeItem('order')

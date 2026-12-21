@@ -1,4 +1,4 @@
-// POP UP MENU
+// Popup Menu
 const TRIGGER_MENU = document.getElementById('trigger-menu')
 const POPUP_MENU = document.getElementById('popup-menu')
 const CLOSE_MENU = document.getElementById('close-menu')
@@ -13,14 +13,14 @@ CLOSE_MENU.addEventListener('click', () => {
 
 /*-------------------------------------------------------------*/
 
-// SEARCH Y CART
+// Popup Search y Cart
 const SEARCH = document.getElementById('search')
 const CART = document.getElementById('cart')
 const OPEN_SEARCH = document.querySelectorAll('.open-search')
 const OPEN_CART = document.querySelectorAll('.open-cart')
 const CLOSE_DRAWER = document.querySelectorAll('.close-drawer') // ambos para el mismo porque hace la misma funcionabilidad
 
-
+// Para Search
 OPEN_SEARCH.forEach((button) => {
     button.addEventListener('click', () => {
         POPUP_MENU.classList.remove('active')
@@ -28,6 +28,7 @@ OPEN_SEARCH.forEach((button) => {
     })
 })
 
+// Para Cart
 OPEN_CART.forEach((button) => {
     button.addEventListener('click', () => {
         POPUP_MENU.classList.remove('active')
@@ -35,6 +36,7 @@ OPEN_CART.forEach((button) => {
     })
 })
 
+// Se cierran Search y Cart con el mismo botón
 CLOSE_DRAWER.forEach((button) => {
     button.addEventListener('click', () => {
         SEARCH.classList.remove('active')
@@ -44,14 +46,13 @@ CLOSE_DRAWER.forEach((button) => {
 
 /*-------------------------------------------------------------*/
 
-// BUSCADOR
-
+// Popup Search
 const SEARCH_INPUT = document.getElementById('search-input')
 const SEARCH_RESULTS = document.getElementById('search-results')
 const SEARCH_CLEAR = document.getElementById('search-clear')
 let allProducts = []
 
-// cargo los productos una vez
+// cargo los productos en el buscador
 fetch('json/products.json')
     .then((response) => response.json())
     .then((products) => {
@@ -63,7 +64,12 @@ const DEFAULT_SUGGESTIONS = SEARCH_RESULTS.innerHTML
 
 // cada vez que se escribe una letra
 SEARCH_INPUT.addEventListener('input', () => {
-    SEARCH_CLEAR.classList.toggle('active', SEARCH_INPUT.value !== '')
+    // si hay texto se ve la X para borrar, si no se oculta
+    if (SEARCH_INPUT.value !== '') {
+        SEARCH_CLEAR.classList.add('active')
+    } else {
+        SEARCH_CLEAR.classList.remove('active')
+    }
     const text = SEARCH_INPUT.value.toLowerCase()
 
     // buscador vacío: vuelven las sugerencias de siempre, en lista
@@ -102,14 +108,16 @@ SEARCH_INPUT.addEventListener('input', () => {
     SEARCH_RESULTS.classList.add('search__list--grid')
 })
 
+// vacío el buscador y vuelven las sugerencias de siempre
 SEARCH_CLEAR.addEventListener('click', () => {
     SEARCH_INPUT.value = ''
-    SEARCH_INPUT.dispatchEvent(new Event('input'))
+    SEARCH_RESULTS.innerHTML = DEFAULT_SUGGESTIONS
+    SEARCH_RESULTS.classList.remove('search__list--grid')
+    SEARCH_CLEAR.classList.remove('active')
     SEARCH_INPUT.focus()
 })
 
 /*-------------------------------------------------------------*/
-
 
 //si ha iniciado sesión, account lleva a user.html en vez de a login.html
 const ACCOUNT_LINKS = document.querySelectorAll('a[href="login.html"]')

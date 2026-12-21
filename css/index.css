@@ -126,16 +126,6 @@
     }
 }
 
-@keyframes social-progress {
-    from {
-        transform: scaleX(.25);
-    }
-
-    to {
-        transform: scaleX(1);
-    }
-}
-
 @keyframes pour {
     0% {
         clip-path: inset(0 0 54.5% 0);
@@ -1263,6 +1253,14 @@ label:not([for="acceptance"]) {
         }
     }
 }
+.banner__background--sticky {
+    overflow: clip;
+}
+
+.banner__block--sticky {
+    position: sticky;
+    top: calc(7rem + var(--size-md));
+}
 
 /* CTA */
 
@@ -1306,6 +1304,22 @@ label:not([for="acceptance"]) {
 
     &.cta__block--form {
         border-radius: var(--radius-large);
+        /* crece con el formulario en vez de cortarlo */
+        height: auto;
+        min-height: var(--size-cta);
+
+        & .cta__image {
+            position: relative;
+
+            & picture {
+                position: absolute;
+                inset: 0;
+            }
+        }
+
+        & .cta__content--center {
+            padding-bottom: var(--size-lg);
+        }
 
         @media (max-width: 768px) {
             & .cta__image {
@@ -1893,7 +1907,6 @@ label:not([for="acceptance"]) {
     padding: var(--size-md);
     background-color: var(--color-background);
     color: var(--color-header-text);
-    timeline-scope: --social;
 
     @media (max-width: 768px) {
         padding: var(--size-sm);
@@ -1930,8 +1943,8 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-timeline: --social x;
     scroll-behavior: smooth;
+    scrollbar-width: none;
     margin-inline: calc(var(--size-md) * -1);
     padding-inline: var(--size-md);
     scroll-padding-inline: var(--size-md);
@@ -1978,87 +1991,44 @@ label:not([for="acceptance"]) {
 .social__controls {
     display: flex;
     align-items: center;
-    min-height: 2.75rem;
+    gap: var(--size-xs);
 }
 
 .social__progress {
     flex: 1;
     height: .125rem;
+    margin-right: var(--size-md);
     background-color: var(--color-line-light);
-
-    &::after {
-        content: "";
-        display: block;
-        height: 100%;
-        background-color: var(--color-header-text);
-        transform-origin: left;
-        animation: social-progress linear both;
-        animation-timeline: --social;
-    }
 }
 
-/* Navegadores sin soporte: se oculta el relleno de la barra */
-@supports not (animation-timeline: scroll()) {
-    .social__progress::after {
-        display: none;
-    }
+/* Relleno de la barra: carousel.js cambia su width al hacer scroll */
+.social__bar {
+    display: block;
+    width: 25%;
+    height: 100%;
+    background-color: var(--color-header-text);
+    transition: width 100ms linear;
 }
 
-/* Flechas del carrusel, generadas por CSS (Chrome y Edge) */
-@supports selector(::scroll-button(right)) {
-    .social__content {
-        scrollbar-width: none;
+/* Flechas del carrusel */
+.social__arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font: var(--font-icon);
+    border: .0625rem solid currentColor;
+    border-radius: 50%;
+    transition: opacity 200ms;
 
-        &::scroll-button(left),
-        &::scroll-button(right) {
-            position: absolute;
-            bottom: var(--size-md);
-            width: 2.75rem;
-            height: 2.75rem;
-            font: var(--font-icon);
-            color: inherit;
-            background-color: transparent;
-            border: .0625rem solid currentColor;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: opacity 200ms;
-
-            @media (max-width: 768px) {
-                bottom: var(--size-sm);
-            }
-        }
-
-        &::scroll-button(left) {
-            content: "\ea64" / "Previous";
-            right: calc(var(--size-md) + 2.75rem + var(--size-xs));
-
-            @media (max-width: 768px) {
-                right: calc(var(--size-sm) + 2.75rem + var(--size-xs));
-            }
-        }
-
-        &::scroll-button(right) {
-            content: "\ea6e" / "Next";
-            right: var(--size-md);
-
-            @media (max-width: 768px) {
-                right: var(--size-sm);
-            }
-        }
-
-        &::scroll-button(*):hover {
-            opacity: 70%;
-        }
-
-        &::scroll-button(*):disabled {
-            opacity: 30%;
-            cursor: default;
-        }
+    &:hover {
+        opacity: 70%;
     }
 
-    /* Deja hueco a la derecha de la barra para las flechas */
-    .social__controls {
-        padding-right: calc(2 * 2.75rem + var(--size-xs) + var(--size-md));
+    &:disabled {
+        opacity: 30%;
+        cursor: default;
     }
 }
 
@@ -2070,7 +2040,6 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     overflow: visible;
     scroll-snap-type: none;
-    scroll-timeline: none;
     margin-inline: 0;
     padding-inline: 0;
     list-style: none;
@@ -2088,11 +2057,6 @@ label:not([for="acceptance"]) {
 
     & .social__card img {
         aspect-ratio: 4 / 5;
-    }
-
-    /* Sin flechas: no es un carrusel */
-    &::scroll-button(*) {
-        content: none;
     }
 }
 

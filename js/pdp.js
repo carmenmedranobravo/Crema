@@ -1,6 +1,7 @@
-const PARAMS = new URLSearchParams(window.location.search)
-const PRODUCT_ID = PARAMS.get('id') || 'moo-mug'
+const PARAMS = new URLSearchParams(window.location.search) // leo la id de la URL
+const PRODUCT_ID = PARAMS.get('id') || 'moo-mug'// si no hay id, coge por defecto esta
 
+// lee los datos del productos seleccionado de la id correspondiente (datos del json)
 const GALLERY = document.getElementById('pdp-gallery')
 const RATING = document.getElementById('pdp-rating')
 const NAME = document.getElementById('pdp-name')
@@ -13,17 +14,18 @@ const SHIPPING = document.getElementById('pdp-shipping')
 const MINUS = document.getElementById('pdp-minus')
 const PLUS = document.getElementById('pdp-plus')
 const QUANTITY = document.getElementById('pdp-quantity')
-// sección de la ficha: se ve cuando pdp.js ya la ha rellenado (quito pdp--loading)
+
+// sección de la ficha: está oculta con pdp--loading hasta que pdp.js la rellena -> con Claude
 const PDP = document.querySelector('.pdp')
 
-// producto que se está viendo y cantidad elegida
-let currentProduct = null
-let quantity = 1
 
-// transforma el formato del precio para que aparezca el sibolo del €
+let currentProduct = null // cuando aun no hay productos
+let quantity = 1 // cuando se añade un producto, la cantidad es 1
+
+// transforma el formato del precio para que aparezca el simbolo del € -> con Claude
 const formatPrice = (price) => `€${price.toFixed(2)}`
 
-// rating
+// bucle para crear el rating del producto -> con Claude
 const createStars = (rating) => {
     let stars = ''
     for (let i = 1; i <= 5; i++) {
@@ -38,20 +40,21 @@ const createStars = (rating) => {
     return stars
 }
 
-// image
+// muestra la imagen del producto con 3 formatos
 const createPicture = (image, className, lazy) => `
     <picture${className ? ` class="${className}"` : ''}>
         <source srcset="${image.avif}" type="image/avif">
         <source srcset="${image.webp}" type="image/webp">
-        <img src="${image.jpg}" alt="${image.alt}"${lazy ? ' loading="lazy"' : ''}>
-    </picture>`
+        <img src="${image.jpg}" alt="${image.alt}"${lazy ? ' loading="lazy"' : ''}> 
+    </picture>` // no carga la imagen hasta que se vaya a ver "lazy"
 
 // datos del producto
 const showProduct = (product) => {
-    currentProduct = product
-    document.title = `Crema | ${product.name}`
+    currentProduct = product // guardo el producto
+    document.title = `Crema | ${product.name}` // titulo de la pestaña junto al nombre del producto
 
-    RATING.innerHTML = `${createStars(product.rating)} (${product.reviews})`
+    RATING.innerHTML = `${createStars(product.rating)} (${product.reviews})` // estrellas del ranking
+    // datos del producto
     NAME.textContent = product.name
     PRICE.textContent = formatPrice(product.price)
     DESCRIPTION.textContent = product.description
@@ -60,7 +63,7 @@ const showProduct = (product) => {
     CARE.textContent = product.care
     SHIPPING.textContent = product.shipping
 
-    // la primera foto en grande, las otras dos debajo
+    // imagenes; la primera foto en grande, las otras dos debajo
     let gallery = ''
     product.images.forEach((image, index) => {
         if (index === 0) {
@@ -70,17 +73,17 @@ const showProduct = (product) => {
         }
     })
     GALLERY.innerHTML = gallery
-    PDP.classList.remove('pdp--loading')
+    PDP.classList.remove('pdp--loading') // claude 
 }
 
 // carga el json y filtro por id
 fetch('json/products.json')
-    .then((response) => response.json())
+    .then((response) => response.json()) // lo convierte en un array
     .then((products) => {
-        const product = products.find((item) => item.id === PRODUCT_ID) || products[0]
+        const product = products.find((item) => item.id === PRODUCT_ID) || products[0] // busca en el producto con el mismo id
         showProduct(product)
     })
-    .catch((error) => {
+    .catch((error) => { // si algo falla
         console.error('No se ha podido cargar products.json', error)
         PDP.classList.remove('pdp--loading')
     })
@@ -94,9 +97,9 @@ TOGGLES.forEach((button) => {
     })
 })
 
-// Cantidad (- 1 +), nunca menos de 1
+// Cantidad (- 1 +)
 MINUS.addEventListener('click', () => {
-    if (quantity > 1) {
+    if (quantity > 1) { //nunca menos que 1, eso es que no hay producto
         quantity--
         QUANTITY.textContent = quantity
     }
@@ -107,8 +110,7 @@ PLUS.addEventListener('click', () => {
     QUANTITY.textContent = quantity
 })
 
-// Add to cart: addToCart está en cart.js
-// el botón tiene la clase open-cart, así que además se abre el carrito (index.js)
+// al hacer 'click', si hay producto; llama a addToCart de cart.js
 ADD_BUTTON.addEventListener('click', () => {
     if (currentProduct) {
         addToCart(currentProduct, quantity)
