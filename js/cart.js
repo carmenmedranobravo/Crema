@@ -3,6 +3,7 @@ const CART_LIST = document.getElementById('cart-items')
 const CART_TITLE = document.getElementById('cart-title')
 const CART_SUBTOTAL = document.getElementById('cart-subtotal')
 const CART_COUNTS = document.querySelectorAll('.cart-count')
+const CART_CHECKOUT = document.getElementById('cart-checkout')
 
 // si no hay ningún producto en el localStorage -> cart(0)
 let cart = JSON.parse(localStorage.getItem('cart')) || []
@@ -51,6 +52,13 @@ const renderCart = () => {
         count.textContent = units
     })
 
+    // sin productos no se puede ir a checkout, se desactiva el boton
+    if (cart.length === 0) {
+        CART_CHECKOUT.classList.add('disabled')
+    } else {
+        CART_CHECKOUT.classList.remove('disabled')
+    }
+
     // aumentar o disminuir la cantidad de X producto (+/-)
     document.querySelectorAll('.cart__plus').forEach((button) => { // +
         button.addEventListener('click', () => {
@@ -95,5 +103,12 @@ const addToCart = (product, quantity) => {
     saveCart()
     renderCart()
 }
+
+// si el carrito está vacío no deja ir al checkout
+CART_CHECKOUT.addEventListener('click', (event) => {
+    if (cart.length === 0) {
+        event.preventDefault()
+    }
+})
 
 renderCart()

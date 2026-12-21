@@ -859,6 +859,11 @@ label:not([for="acceptance"]) {
     color: var(--color-background);
 }
 
+.cart__checkout.disabled {
+    opacity: 30%;
+    cursor: default;
+}
+
 /* Hero */
 .hero {
     width: 100%;
@@ -1930,7 +1935,7 @@ label:not([for="acceptance"]) {
         font: var(--font-h2-bold);
         letter-spacing: var(--tracking-title);
     }
-    
+
     @media (max-width: 768px) {
         flex-wrap: nowrap;
 
