@@ -673,7 +673,7 @@ label:not([for="acceptance"]) {
         opacity: 100%;
     }
 
-    /* la x no me gusta, la quito y añado otra jj*/
+    /* la x no me gusta, la quito y añado otra*/
     &::-webkit-search-cancel-button {
         display: none;
     }
@@ -1869,6 +1869,7 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     width: 100%;
     max-width: 48rem;
+    font-size: 1rem;
 
     & .btn {
         margin-top: var(--size-sm);
