@@ -997,8 +997,7 @@ label:not([for="acceptance"]) {
     }
 
     &:hover,
-    &.filters__pill--active,
-    :checked+& {
+    &.filters__pill--active{
         background-color: var(--color-header-text);
         border-color: var(--color-header-text);
         color: var(--color-background);
@@ -1563,7 +1562,6 @@ label:not([for="acceptance"]) {
 
 .pdp__photo {
     grid-area: 1 / 1;
-    opacity: 1;
 }
 
 
@@ -1610,32 +1608,6 @@ label:not([for="acceptance"]) {
     font: var(--font-lead);
 }
 
-/* Opciones de esmalte: radios con el aspecto de los filtros */
-.pdp__options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--size-xs);
-    border: none;
-
-    & legend {
-        width: 100%;
-        margin-bottom: var(--size-xs);
-        font: var(--font-label);
-        text-transform: uppercase;
-        letter-spacing: var(--tracking-wide);
-    }
-
-    & input {
-        position: absolute;
-        opacity: 0;
-    }
-
-    & label {
-        display: inline-block;
-        cursor: pointer;
-    }
-}
-
 .pdp__buy {
     display: flex;
     gap: var(--size-sm);
@@ -1645,7 +1617,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Cambiado a java script */
+/* Desplegables con JS */
 .pdp__details {
     border-top: .0625rem solid var(--color-line);
 
@@ -1691,7 +1663,6 @@ label:not([for="acceptance"]) {
     flex-direction: column;
     gap: var(--size-lg);
     color: var(--color-header-text);
-    font-size: 1rem;
 
     @media (max-width: 768px) {
         gap: var(--size-md);
@@ -1877,7 +1848,6 @@ label:not([for="acceptance"]) {
     gap: var(--size-sm);
     width: 100%;
     max-width: 48rem;
-    font-size: 1rem;
 
     & .btn {
         margin-top: var(--size-sm);
@@ -2020,7 +1990,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-line-light);
 }
 
-/* Relleno de la barra: carousel.js cambia su width al hacer scroll */
+/* Relleno de la barra: carrusel.js cambia su width al hacer scroll */
 .social__bar {
     display: block;
     width: 25%;
