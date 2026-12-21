@@ -1884,6 +1884,8 @@ label:not([for="acceptance"]) {
         width: 100%;
         border-radius: var(--radius-small);
         font: var(--font-p);
+        /* 16px: con menos el iPhone hace zoom al escribir */
+        font-size: 1rem;
     }
 }
 
