@@ -1,4 +1,4 @@
-// filtro de selección de tipo de productos
+// Shop; filtro de selección de tipo de productos
 const FILTERS = document.querySelectorAll('.filters__pill[data-filter]')
 const CARDS = document.querySelectorAll('.products__card')
 

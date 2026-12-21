@@ -1,3 +1,4 @@
+// Pdp; información de cada producto
 const PARAMS = new URLSearchParams(window.location.search) // leo la id de la URL
 const PRODUCT_ID = PARAMS.get('id') || 'moo-mug'// si no hay id, coge por defecto esta
 

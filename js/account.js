@@ -1,4 +1,4 @@
-// Login y registro; guardo los datos en el localStorage para hacer una simulación real de lo que sería una compra.
+// Login y Registro; guardo los datos en el localStorage para hacer una simulación real de lo que sería una compra.
 const REGISTER_FORM = document.getElementById('register-form')
 const LOGIN_FORM = document.getElementById('login-form')
 const LOGIN_ERROR = document.getElementById('login-error')

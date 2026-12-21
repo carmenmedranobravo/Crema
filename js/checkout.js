@@ -1,4 +1,4 @@
-// Checkout; guarda los datos de los pasos de la compra, y lo muestra en el review
+// Checkout; guardo los datos de los pasos de la compra, y lo muestra en el review
 const SHIPPING_FORM = document.getElementById('shipping-form')
 const PAYMENT_FORM = document.getElementById('payment-form')
 const REVIEW_ADDRESS = document.getElementById('review-address')

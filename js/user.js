@@ -1,4 +1,4 @@
-// muestra los datos guardados en localStorage
+// User; muestra los datos guardados en localStorage
 const USER_GREETING = document.getElementById('user-greeting')
 const USER_ORDERS = document.getElementById('user-orders')
 const USER_ADDRESS = document.getElementById('user-address')
