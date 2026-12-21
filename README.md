@@ -103,23 +103,36 @@ Metodología **BEM**. Los colores, tamaños, radios y tipografías están en cus
 
 ## Bloques interactivos (PEC5 · JavaScript)
 
-Cada página carga sus scripts con `defer`. `index.js`, `search.js` y `cart.js` van en todas las páginas, y el resto solo en la página que los necesita. Los productos están en `json/products.json` (16 productos, cada uno con su `id`, nombre, precio, valoración, textos e imágenes en `avif`, `webp` y `jpg`).
+Los scripts se cargan con `defer`. `index.js`, `search.js` y `cart.js` van en todas las páginas y el resto solo donde se usan. Los productos están en `json/products.json`.
 
-- **Menú móvil** (`index.js`, todas las páginas): ya no se abre con `:target`. El botón `#trigger-menu` añade la clase `active` a `#popup-menu` y `#close-menu` la quita.
-- **Drawers de buscador y carrito** (`index.js`): los botones `.open-search` y `.open-cart` abren su panel (y cierran el menú si estaba abierto). La X y el fondo oscuro (`.close-drawer`) cierran los dos.
-- **Buscador** (`search.js`, separado de `index.js` para que cada archivo haga una sola cosa): carga los productos con `fetch` desde `json/products.json` y, mientras se escribe, filtra por nombre y muestra los resultados con foto y precio, enlazando a su ficha. Si no hay resultados sale "no products found". Con el buscador vacío vuelven las sugerencias del HTML, y la X lo borra.
-- **Enlace de cuenta** (`index.js`): si hay sesión iniciada, "Account" lleva a `user.html` en vez de a `login.html`.
-- **Ficha de producto dinámica** (`pdp.js`): lee el `id` de la URL con `URLSearchParams` (`pdp.html?id=moo-mug`), busca ese producto en el JSON con `fetch` y rellena nombre, precio, estrellas, descripción, galería y desplegables. Si no hay `id`, enseña el moo mug. La ficha está oculta con `.pdp--loading` hasta que se rellena. También tiene el selector de cantidad (− 1 +, nunca menos de 1) y los desplegables Details, Care y Shipping con `classList.toggle('active')`.
-- **Carrito** (`cart.js`): se guarda en `localStorage` como un array de productos. "Add to cart" de la ficha añade el producto con la cantidad elegida (si ya estaba, solo suma la cantidad). El drawer pinta los productos, el número de artículos y el subtotal, y tiene botones +/− (a 0 el producto se quita). El contador `Cart (0)` del header y del menú móvil se actualiza a la vez.
-- **Filtros** (`shop.js`): al pulsar un filtro se marca como activo y solo se ven las tarjetas cuyo nombre lleva "mug" o "cup". "Shop all" las enseña todas.
-- **Pestañas** (`about.js`): al pulsar o pasar el ratón por una categoría se ve su foto y su texto. "sets & gifts" del buscador abre directamente su pestaña con `about.html#gifts`.
-- **Carrusel social** (`carrusel.js`): las flechas mueven el carrusel una foto con `scrollBy`, la barra de progreso crece del 25 % al 100 % según lo que se ha deslizado, y las flechas se desactivan al principio y al final. Se actualiza al deslizar y al cambiar el tamaño de la ventana. El deslizamiento con el dedo o el trackpad sigue usando el `scroll-snap` del CSS.
-- **Login y registro** (`account.js`): es una simulación con `localStorage`, no hay servidor. El registro guarda los datos del usuario y lleva al login. El login comprueba que el email y la contraseña coinciden con los guardados; si no, muestra "Email or password is incorrect.".
-- **Mi cuenta** (`user.js`): sin sesión redirige a `login.html`. Saluda al usuario por su nombre, muestra su dirección y sus pedidos, permite cambiar sus datos (si cambia el email, los pedidos pasan al nuevo) y "Log out" cierra la sesión.
-- **Checkout** (`checkout.js`): los formularios de cada paso guardan los datos del pedido en `localStorage` y pasan al siguiente paso cambiando el `#` de la URL. Si ya hay sesión, se salta el paso de login y se rellenan los datos de la cuenta. El resumen muestra los productos, la dirección y la tarjeta (solo los 4 últimos números). El envío es gratis a partir de 50 €; si no, cuesta 4,95 €. Al confirmar se crea un número de pedido (#CR1056, #CR1057…), se guarda el pedido en la cuenta si hay sesión (como invitado no) y se vacía el carrito. Sin productos no se puede hacer el pedido.
-- **Pantalla de carga** (`loader.js`, solo `index.html`): se ve como mínimo 1,8 segundos y desaparece cuando la página ha terminado de cargar. Después se quita del HTML. Si el JavaScript está desactivado, no aparece.
+- **Menú móvil** (`index.js`): he cambiado el `:target` por JS. `#trigger-menu` añade la clase `active` al popup y `#close-menu` la quita.
+
+- **Drawers** (`index.js`): los botones `.open-search` y `.open-cart` abren el buscador o el carrito. La X y el fondo los cierran.
+
+- **Cuenta** (`index.js`): si hay sesión iniciada, Account lleva a `user.html` en vez de a `login.html`.
+
+- **Buscador** (`search.js`): lo he separado de `index.js`. Carga los productos con `fetch` y los filtra por nombre mientras se escribe. Si está vacío vuelven las sugerencias.
+
+- **Ficha de producto** (`pdp.js`): lee el `id` de la URL (`pdp.html?id=moo-mug`) y rellena la ficha con los datos del JSON. Tiene el selector de cantidad y los desplegables Details, Care y Shipping.
+
+- **Carrito** (`cart.js`): se guarda en `localStorage`. "Add to cart" añade el producto, y en el drawer se puede sumar o quitar cantidad. El contador `Cart (0)` se actualiza en el header y en el menú móvil.
+
+- **Filtros** (`shop.js`): Mugs, Cups y Shop all.
+
+- **Pestañas** (`about.js`): al pulsar o pasar el ratón por una categoría cambia la foto y el texto.
+
+- **Carrusel social** (`carrusel.js`): flechas y barra de progreso con JS, para que funcionen en todos los navegadores.
+
+- **Login y registro** (`account.js`): simulación con `localStorage`. El registro guarda el usuario y el login comprueba email y contraseña.
+
+- **Mi cuenta** (`user.js`): muestra el nombre, la dirección y los pedidos, deja cambiar los datos y tiene Log out. Sin sesión lleva al login.
+
+- **Checkout** (`checkout.js`): cada paso guarda los datos y pasa al siguiente. Si hay sesión se salta el login. Envío gratis a partir de 50 €. Al confirmar se crea un número de pedido (#CR1056…) y se vacía el carrito.
+
+- **Pantalla de carga** (`loader.js`): solo en la home, hasta que carga la página.
+
 ## Mapa de páginas y navegación
-
+ 
 ```mermaid
 flowchart TD
     H[Header / menú móvil] --> INDEX[index.html · Home]
@@ -128,32 +141,46 @@ flowchart TD
     H --> LOGIN[login.html · Login]
     H --> CART[[Carrito · drawer]]
     H --> SEARCH[[Buscador · drawer]]
-
+ 
     INDEX --> SHOP
-    INDEX --> PDP[pdp.html · Producto]
+    INDEX --> PDP[pdp.html?id= · Producto]
     SHOP --> PDP
     ABOUT --> PDP
     ABOUT --> SHOP
     SEARCH --> PDP
     SEARCH --> SHOP
-
+ 
     PDP -->|Add to cart| CART
     CART -->|Checkout| CO
-
+ 
     LOGIN -->|Sign up| REG[register.html · Registro]
     REG -->|Sign in| LOGIN
     LOGIN -->|Sign in| USER[user.html · Mi cuenta]
     USER -->|Log out| INDEX
-
+ 
     subgraph CO[checkout.html]
         C1[1. login] --> C2[2. shipping] --> C3[3. payment] --> C4[4. review] --> C5[confirmed]
     end
     C5 -->|See my orders| USER
 ```
 
-## Tecnologías
+## Uso de IA
+ 
+He usado Claude en la parte de JavaScript. En el código he dejado comentarios ("con Claude") en las partes en las que me ha ayudado:
+ 
+- `loader.js`: hecho entero con Claude.
+- `pdp.js`: el formato del precio con €, el bucle de las estrellas de valoración y ocultar la ficha con `.pdp--loading` hasta que se rellena.
+- `carrusel.js`: el cálculo de lo que se mueve con cada flecha y que la barra vaya del 25 % al 100 %.
+- `cart.js`: unificar el contador del carrito del header y del menú móvil.
+- `checkout.js`: mostrar en el resumen el nombre de la tarjeta con sus 4 últimos números.
 
+
+## Tecnologías
+ 
 - HTML5 y CSS3
+- JavaScript (DOM, eventos, `fetch`, `URLSearchParams`, timers)
+- JSON para los datos de los productos (`json/products.json`)
+- `localStorage` para el carrito, el usuario, la sesión y los pedidos
 - Imágenes en `avif`, `webp` y `jpg` con `<picture>`.
 - Meta etiquetas Open Graph y Twitter en todas las páginas, y favicon SVG.
-- Despliegue en Vercel desde GitHub.
+- Despliegue en Vercel desde GitHub

@@ -1,4 +1,4 @@
-// About: categorias del CTA 
+// About: pestañas de las categorías
 const CTA_LINKS = document.querySelectorAll('.cta__link')
 const CTA_PHOTOS = document.querySelectorAll('.cta__photo')
 const CTA_TEXTS = document.querySelectorAll('.cta__text')
