@@ -1193,15 +1193,20 @@ label:not([for="acceptance"]) {
         @media (max-width: 768px) {
             min-height: var(--size-banner-sm-mobile);
         }
+
+        /* oscurezco la foto para que se vea más el texto */
+        & .banner__image {
+            filter: brightness(.5);
+        }
     }
 
-    /* Banner alto con el texto arriba a la izquierda */
+    /* banner alto con el texto arriba a la izquierda */
     &.banner__background--light {
         & .banner__image {
             object-position: top;
         }
 
-        /* Texto en una línea, con el botón pegado debajo */
+        /* texto en una línea, con el botón pegado debajo */
         & .banner__block {
             max-width: none;
             gap: var(--size-xs);
