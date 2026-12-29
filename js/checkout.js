@@ -113,9 +113,7 @@ const renderReview = () => {
 }
 
 // comprobar la contraseña despues del login
-LOGIN_FORM.addEventListener('submit', () => {
-    fillFromAccount()
-})
+LOGIN_FORM.addEventListener('submit', fillFromAccount)
 
 // guardo los datos del usuario, al hacer el formulario 
 SHIPPING_FORM.addEventListener('submit', (event) => {
@@ -146,15 +144,12 @@ renderReview()
 renderCheckout()
 
 // si se pulsa + o - en el carrito, se actualiza también el resumen del checkout
-CART_LIST.addEventListener('click', () => {
-    renderCheckout()
-})
+CART_LIST.addEventListener('click', renderCheckout)
 
 // creo el numero del pedido en el localStorage
-PLACE_ORDER.addEventListener('click', (event) => {
+const placeOrder = () => {
     // sin productos no se puede hacer el pedido, no se crea ningun id
     if (cart.length === 0) {
-        event.preventDefault()
         return
     }
 
@@ -202,7 +197,10 @@ PLACE_ORDER.addEventListener('click', (event) => {
     renderCart()
     order = {}
     localStorage.removeItem('order')
-})
+    window.location.hash = 'confirmed'
+}
+
+PLACE_ORDER.addEventListener('click', placeOrder)
 
 // si ya se ha iniciado sesión previamente, se salta el primer paso del checkout
 if (isLoggedIn() && window.location.hash === '') {

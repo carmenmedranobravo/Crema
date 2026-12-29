@@ -84,39 +84,39 @@
                         <span class="logo header__logo"></span>
                     </a>
                 </li>
-                <li><button class="menu-link open-search" type="button" aria-label="Search"><i
+                <li><button class="menu-link open-search" type="button" aria-label="Search" title="Search"><i
                             class="ri-search-line"></i></button></li>
                 <li><a class="menu-link" href="login.html" title="Account">Account</a></li>
-                <li><button class="menu-link open-cart" type="button">Cart (<span class="cart-count">0</span>)</button>
+                <li><button class="menu-link open-cart" type="button" title="Open cart">Cart (<span class="cart-count">0</span>)</button>
                 </li>
             </ul>
             <!-- Popup -->
-            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu"><i
+            <button id="trigger-menu" class="header__burguer" type="button" aria-label="Open menu" title="Open menu"><i
                     class="ri-menu-line"></i></button>
             <div id="popup-menu" class="popup-menu">
-                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu"><i
+                <button id="close-menu" class="close-popup" type="button" aria-label="Close menu" title="Close menu"><i
                         class="ri-close-line"></i></button>
                 <ul class="popup-menu__nav">
                     <li><a class="heading-lg" href="shop.html" title="Shop">Shop</a></li>
                     <li><a class="heading-lg" href="about.html" title="About">About</a></li>
-                    <li><button class="heading-lg open-search" type="button">Search</button></li>
+                    <li><button class="heading-lg open-search" type="button" title="Search">Search</button></li>
                     <li><a class="heading-lg" href="login.html" title="Account">Account</a></li>
-                    <li><button class="heading-lg open-cart" type="button">Cart (<span
+                    <li><button class="heading-lg open-cart" type="button" title="Open cart">Cart (<span
                                 class="cart-count">0</span>)</button></li>
                 </ul>
             </div>
             <!-- Search -->
             <div id="search" class="drawer">
-                <div class="drawer__overlay close-drawer"></div>
+                <button class="drawer__overlay close-drawer" type="button" aria-label="Close" title="Close"></button>
                 <div class="drawer__panel">
                     <h2 class="drawer__title">search</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close search"><i
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close search" title="Close search"><i
                             class="ri-close-line"></i></button>
                     <!-- resultados de busqueda hechos con JS; search.js -->
                     <form class="search__form" action="shop.html" method="get" role="search">
                         <label for="search-input">Search</label>
                         <input id="search-input" name="q" type="search" placeholder="Type here" aria-label="Search">
-                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search"><i
+                        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search"><i
                                 class="ri-close-line"></i></button>
                     </form>
                     <div class="search__suggestions">
@@ -132,10 +132,10 @@
             </div>
             <!-- Cart -->
             <div id="cart" class="drawer">
-                <div class="drawer__overlay close-drawer"></div>
+                <button class="drawer__overlay close-drawer" type="button" aria-label="Close" title="Close"></button>
                 <div class="drawer__panel">
                     <h2 class="drawer__title" id="cart-title">0 items</h2>
-                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i
+                    <button class="drawer__close close-drawer" type="button" aria-label="Close cart" title="Close cart"><i
                             class="ri-close-line"></i></button>
                     <!-- cart.js pinta aquí los productos guardados en localStorage -->
                     <ul class="cart__items" id="cart-items">
@@ -595,9 +595,9 @@
                     <div class="social__progress">
                         <span class="social__bar" id="social-bar"></span>
                     </div>
-                    <button class="social__arrow" id="social-prev" type="button" aria-label="Previous" disabled><i
+                    <button class="social__arrow" id="social-prev" type="button" aria-label="Previous" title="Previous" disabled><i
                             class="ri-arrow-left-line"></i></button>
-                    <button class="social__arrow" id="social-next" type="button" aria-label="Next"><i
+                    <button class="social__arrow" id="social-next" type="button" aria-label="Next" title="Next"><i
                             class="ri-arrow-right-line"></i></button>
                 </div>
             </div>
@@ -614,8 +614,8 @@
                     <p>Join the club for slow mornings.</p>
                     <p>New drops, studio stories and restock alerts, straight to your inbox.</p>
                     <div class="footer__field">
-                        <input type="email" placeholder="Email address" aria-label="Email address" required>
-                        <button type="submit" class="btn">Subscribe</button>
+                        <label for="newsletter-email">Email address</label><input id="newsletter-email" type="email" placeholder="Email address" required>
+                        <button type="submit" class="btn" title="Subscribe">Subscribe</button>
                     </div>
                     <p class="footer__note">By signing up, you agree to our <a href="index.html"
                             title="Privacy Policy">Privacy Policy</a>.</p>

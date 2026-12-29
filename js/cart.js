@@ -34,9 +34,9 @@ const renderCart = () => {
                     <h3 class="cart__name">${item.name}</h3>
                     <p class="cart__variant">${item.variant}</p>
                     <div class="cart__quantity">
-                        <button type="button" class="cart__minus" data-index="${index}" aria-label="Remove one"><i class="ri-subtract-line"></i></button>
+                        <button type="button" class="cart__minus" data-index="${index}" aria-label="Remove one" title="Remove one"><i class="ri-subtract-line"></i></button>
                         <span>${item.quantity}</span>
-                        <button type="button" class="cart__plus" data-index="${index}" aria-label="Add one"><i class="ri-add-line"></i></button>
+                        <button type="button" class="cart__plus" data-index="${index}" aria-label="Add one" title="Add one"><i class="ri-add-line"></i></button>
                     </div>
                 </div>
                 <p class="cart__price">€${(item.price * item.quantity).toFixed(2)}</p>

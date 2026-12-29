@@ -2,14 +2,16 @@
 const TRIGGER_MENU = document.getElementById('trigger-menu')
 const POPUP_MENU = document.getElementById('popup-menu')
 const CLOSE_MENU = document.getElementById('close-menu')
-
-TRIGGER_MENU.addEventListener('click', () => {
+const openMenu = () => {
     POPUP_MENU.classList.add('active')
-})
+}
 
-CLOSE_MENU.addEventListener('click', () => {
+const closeMenu = () => {
     POPUP_MENU.classList.remove('active')
-})
+}
+
+TRIGGER_MENU.addEventListener('click', openMenu)
+CLOSE_MENU.addEventListener('click', closeMenu)
 
 /*-------------------------------------------------------------*/
 
@@ -21,27 +23,33 @@ const OPEN_CART = document.querySelectorAll('.open-cart')
 const CLOSE_DRAWER = document.querySelectorAll('.close-drawer') // ambos para el mismo porque hace la misma funcionabilidad
 
 // Para Search
+const openSearch = () => {
+    closeMenu()
+    SEARCH.classList.add('active')
+}
+
 OPEN_SEARCH.forEach((button) => {
-    button.addEventListener('click', () => {
-        POPUP_MENU.classList.remove('active')
-        SEARCH.classList.add('active')
-    })
+    button.addEventListener('click', openSearch)
 })
 
 // Para Cart
+const openCart = () => {
+    closeMenu()
+    CART.classList.add('active')
+}
+
 OPEN_CART.forEach((button) => {
-    button.addEventListener('click', () => {
-        POPUP_MENU.classList.remove('active')
-        CART.classList.add('active')
-    })
+    button.addEventListener('click', openCart)
 })
 
 // Se cierran Search y Cart con el mismo botón
+const closeDrawers = () => {
+    SEARCH.classList.remove('active')
+    CART.classList.remove('active')
+}
+
 CLOSE_DRAWER.forEach((button) => {
-    button.addEventListener('click', () => {
-        SEARCH.classList.remove('active')
-        CART.classList.remove('active')
-    })
+    button.addEventListener('click', closeDrawers)
 })
 
 /*-------------------------------------------------------------*/

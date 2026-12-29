@@ -227,6 +227,30 @@ a {
     font: var(--font-link);
 }
 
+.header__logo-item a,
+.header__burguer,
+.close-popup,
+.popup-menu__nav .heading-lg,
+.drawer__close,
+.search__clear,
+.search__item,
+.cart__link,
+.cart__quantity button,
+.pdp__toggle,
+.form__links a,
+.footer__note a {
+    transition: opacity 200ms;
+
+    &:hover {
+        opacity: 70%;
+    }
+}
+
+a:active,
+button:active {
+    filter: opacity(60%);
+}
+
 .btn {
     font: var(--font-button);
     letter-spacing: var(--tracking-button);
@@ -978,7 +1002,8 @@ label {
     }
 }
 
-.products__content .products__card.hidden {
+.products__content--mug .products__card:has([href$="cup"]),
+.products__content--cup .products__card:has([href$="mug"]) {
     display: none;
 }
 

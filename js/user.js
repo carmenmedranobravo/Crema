@@ -77,7 +77,10 @@ DETAILS_FORM.addEventListener('submit', (event) => {
 })
 
 // Log out: cierro la sesión y borro los datos del pedido 
-LOGOUT.addEventListener('click', () => {
+const logOut = () => {
     localStorage.setItem('loggedIn', 'false')
     localStorage.removeItem('order')
-})
+    window.location.href = 'index.html'
+}
+
+LOGOUT.addEventListener('click', logOut)

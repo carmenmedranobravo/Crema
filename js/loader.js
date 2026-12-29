@@ -15,9 +15,11 @@ const hideLoader = () => {
 }
 
 // Cuando termina la animación de subida, lo quito del HTML
-LOADER.addEventListener('transitionend', () => {
+const removeLoader = () => {
     LOADER.remove()
-})
+}
+
+LOADER.addEventListener('transitionend', removeLoader)
 
 // Si la página ya ha cargado, lo oculto ya; si no, espero al evento load
 if (document.readyState === 'complete') {

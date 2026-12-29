@@ -99,23 +99,28 @@ TOGGLES.forEach((button) => {
 })
 
 // cantidad (- 1 +)
-MINUS.addEventListener('click', () => {
+const removeUnit = () => {
     if (quantity > 1) { //nunca menos que 1, eso es que no hay producto
         quantity--
         QUANTITY.textContent = quantity
     }
-})
+}
 
-PLUS.addEventListener('click', () => {
+const addUnit = () => {
     quantity++
     QUANTITY.textContent = quantity
-})
+}
+
+MINUS.addEventListener('click', removeUnit)
+PLUS.addEventListener('click', addUnit)
 
 // al hacer 'click', si hay producto; llama a addToCart de cart.js
-ADD_BUTTON.addEventListener('click', () => {
+const addProduct = () => {
     if (currentProduct) {
         addToCart(currentProduct, quantity)
         quantity = 1
         QUANTITY.textContent = quantity
     }
-})
+}
+
+ADD_BUTTON.addEventListener('click', addProduct)

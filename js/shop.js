@@ -1,6 +1,6 @@
 // Shop; filtro de selección de tipo de productos
 const FILTERS = document.querySelectorAll('.filters__pill[data-filter]')
-const CARDS = document.querySelectorAll('.products__card')
+const PRODUCTS = document.getElementById('shop-products')
 
 FILTERS.forEach((button) => {
     button.addEventListener('click', () => {
@@ -12,15 +12,10 @@ FILTERS.forEach((button) => {
         })
         button.classList.add('filters__pill--active')
 
-        // enseño solo las tazas cuyo nombre lleva "mug" o "cup"
-        CARDS.forEach((card) => {
-            const name = card.querySelector('.products__word').textContent
-
-            if (filter === 'all' || name.includes(filter)) { // si elige "shop all" muestra todos los productos
-                card.classList.remove('hidden')
-            } else {
-                card.classList.add('hidden')
-            }
-        })
+        // la clase va en el contenedor y el CSS oculta las tazas que no son de ese tipo
+        PRODUCTS.classList.remove('products__content--mug', 'products__content--cup')
+        if (filter !== 'all') { // si elige "shop all" muestra todos los productos
+            PRODUCTS.classList.add(`products__content--${filter}`)
+        }
     })
 })

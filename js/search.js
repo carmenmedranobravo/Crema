@@ -15,7 +15,7 @@ fetch('json/products.json')
 const DEFAULT_SUGGESTIONS = SEARCH_RESULTS.innerHTML
 
 // cada vez que se escribe una letra
-SEARCH_INPUT.addEventListener('input', () => {
+const searchProducts = () => {
     // si hay texto se ve la X para borrar, si no se oculta
     if (SEARCH_INPUT.value !== '') {
         SEARCH_CLEAR.classList.add('active')
@@ -58,13 +58,17 @@ SEARCH_INPUT.addEventListener('input', () => {
 
     SEARCH_RESULTS.innerHTML = list
     SEARCH_RESULTS.classList.add('search__list--grid')
-})
+}
+
+SEARCH_INPUT.addEventListener('input', searchProducts)
 
 // vacío el buscador y vuelven las sugerencias de siempre
-SEARCH_CLEAR.addEventListener('click', () => {
+const clearSearch = () => {
     SEARCH_INPUT.value = ''
     SEARCH_RESULTS.innerHTML = DEFAULT_SUGGESTIONS
     SEARCH_RESULTS.classList.remove('search__list--grid')
     SEARCH_CLEAR.classList.remove('active')
     SEARCH_INPUT.focus()
-})
+}
+
+SEARCH_CLEAR.addEventListener('click', clearSearch)

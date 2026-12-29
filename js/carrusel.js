@@ -40,13 +40,16 @@ const updateCarousel = () => {
     }
 }
 
-SOCIAL_PREV.addEventListener('click', () => {
+const showPrev = () => {
     SOCIAL_CONTENT.scrollBy(-getStep(), 0)
-})
+}
 
-SOCIAL_NEXT.addEventListener('click', () => {
+const showNext = () => {
     SOCIAL_CONTENT.scrollBy(getStep(), 0)
-})
+}
+
+SOCIAL_PREV.addEventListener('click', showPrev)
+SOCIAL_NEXT.addEventListener('click', showNext)
 
 SOCIAL_CONTENT.addEventListener('scroll', updateCarousel) // actualiza el carrusel al deslizarse
 window.addEventListener('resize', updateCarousel) // actualiza el carrusel al cambiar el tamaño
