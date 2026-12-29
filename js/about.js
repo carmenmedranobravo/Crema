@@ -30,7 +30,7 @@ CTA_LINKS.forEach((link, index) => {
     })
 })
 
-// "sets & gifts" del buscador lleva a about.html#gifts
+// "sets & gifts" del buscador lleva a about.html#gifts ->  con Claude
 if (window.location.hash === '#gifts') {
     showTab(2)
 }

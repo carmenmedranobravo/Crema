@@ -248,22 +248,6 @@ a,
     cursor: pointer;
     transition: opacity 250ms, background-color 250ms, border-color 250ms, color 250ms;
 
-    &.btn--dark {
-        background-color: var(--color-text);
-        color: var(--color-background);
-    }
-
-    &.btn--light {
-        background-color: var(--color-background);
-        color: var(--color-text);
-    }
-
-    &.btn--brand {
-        background-color: var(--color-accent);
-        color: var(--color-text);
-        padding: var(--size-sm) var(--size-sm);
-    }
-
     &.btn--outline {
         background-color: transparent;
         color: inherit;
@@ -283,12 +267,7 @@ a,
     }
 }
 
-select {
-    border-right: var(--size-sm) solid var(--color-white);
-}
-
-input,
-select {
+input {
     padding: var(--size-sm);
     border-radius: var(--radius-pill);
     background-color: var(--color-white);
@@ -310,7 +289,7 @@ select {
     }
 }
 
-label:not([for="acceptance"]) {
+label {
     display: none;
 }
 
@@ -340,10 +319,6 @@ label:not([for="acceptance"]) {
     @media (max-width: 768px) {
         padding: var(--size-md) var(--size-xs);
     }
-}
-
-.section--secondary {
-    background-color: var(--color-secondary);
 }
 
 /* Logo granate con granulado */
@@ -673,7 +648,7 @@ label:not([for="acceptance"]) {
         opacity: 100%;
     }
 
-    /* la x no me gusta, la quito y añado otra jj*/
+    /* la x no me gusta, la quito y añado otra*/
     &::-webkit-search-cancel-button {
         display: none;
     }
@@ -771,11 +746,12 @@ label:not([for="acceptance"]) {
     padding: var(--size-md) 0;
     border-block: .0625rem solid var(--color-line);
 }
+
 .cart__items {
     overflow-y: auto;
 }
 
-.cart__item + .cart__item {
+.cart__item+.cart__item {
     border-top: 0;
 }
 
@@ -856,6 +832,11 @@ label:not([for="acceptance"]) {
     padding: var(--size-sm);
     background-color: var(--color-header-text);
     color: var(--color-background);
+}
+
+.cart__checkout.disabled {
+    opacity: 30%;
+    cursor: default;
 }
 
 /* Hero */
@@ -991,8 +972,7 @@ label:not([for="acceptance"]) {
     }
 
     &:hover,
-    &.filters__pill--active,
-    :checked+& {
+    &.filters__pill--active {
         background-color: var(--color-header-text);
         border-color: var(--color-header-text);
         color: var(--color-background);
@@ -1258,6 +1238,7 @@ label:not([for="acceptance"]) {
         }
     }
 }
+
 .banner__background--sticky {
     overflow: clip;
 }
@@ -1285,26 +1266,6 @@ label:not([for="acceptance"]) {
     @media (max-width: 768px) {
         grid-template-columns: 1fr;
         height: auto;
-    }
-
-    &.cta__block--full {
-        height: auto;
-        min-height: calc(100vh - var(--size-xs));
-    }
-
-    &.cta__block--split {
-        gap: var(--size-xs);
-        background-color: transparent;
-
-        & .cta__image {
-            overflow: hidden;
-            border-radius: var(--radius-small);
-        }
-
-        & .cta__content {
-            background-color: var(--color-background);
-            border-radius: var(--radius-small);
-        }
     }
 
     &.cta__block--form {
@@ -1561,7 +1522,6 @@ label:not([for="acceptance"]) {
 
 .pdp__photo {
     grid-area: 1 / 1;
-    opacity: 1;
 }
 
 
@@ -1608,32 +1568,6 @@ label:not([for="acceptance"]) {
     font: var(--font-lead);
 }
 
-/* Opciones de esmalte: radios con el aspecto de los filtros */
-.pdp__options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--size-xs);
-    border: none;
-
-    & legend {
-        width: 100%;
-        margin-bottom: var(--size-xs);
-        font: var(--font-label);
-        text-transform: uppercase;
-        letter-spacing: var(--tracking-wide);
-    }
-
-    & input {
-        position: absolute;
-        opacity: 0;
-    }
-
-    & label {
-        display: inline-block;
-        cursor: pointer;
-    }
-}
-
 .pdp__buy {
     display: flex;
     gap: var(--size-sm);
@@ -1643,7 +1577,7 @@ label:not([for="acceptance"]) {
     }
 }
 
-/* Cambiado a java script */
+/* Desplegables con JS (pdp.js) */
 .pdp__details {
     border-top: .0625rem solid var(--color-line);
 
@@ -1727,10 +1661,11 @@ label:not([for="acceptance"]) {
     flex-direction: column;
     gap: var(--size-xs);
 
+    /* móvil: las 4 opciones en 2 columnas, siempre se ven todas */
     @media (max-width: 768px) {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: var(--size-xs) var(--size-md);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--size-xs) var(--size-sm);
     }
 }
 
@@ -1738,6 +1673,7 @@ label:not([for="acceptance"]) {
     font: var(--font-h3-bold);
     opacity: 70%;
     transition: opacity 200ms;
+    white-space: nowrap;
 
     &:hover {
         opacity: 100%;
@@ -1887,6 +1823,8 @@ label:not([for="acceptance"]) {
         width: 100%;
         border-radius: var(--radius-small);
         font: var(--font-p);
+        /* 16px: con menos el iPhone hace zoom al escribir */
+        font-size: 1rem;
     }
 }
 
@@ -1928,6 +1866,15 @@ label:not([for="acceptance"]) {
     & h2 {
         font: var(--font-h2-bold);
         letter-spacing: var(--tracking-title);
+    }
+
+    /* móvil: el título y el botón en la misma línea */
+    @media (max-width: 768px) {
+        flex-wrap: nowrap;
+
+        & .btn {
+            padding: var(--size-xxs) var(--size-sm);
+        }
     }
 
     &.social__head--column {
@@ -2006,7 +1953,7 @@ label:not([for="acceptance"]) {
     background-color: var(--color-line-light);
 }
 
-/* Relleno de la barra: carousel.js cambia su width al hacer scroll */
+/* Relleno de la barra: carrusel.js cambia su width al hacer scroll */
 .social__bar {
     display: block;
     width: 25%;
@@ -2091,12 +2038,6 @@ label:not([for="acceptance"]) {
 .note__text {
     font: var(--font-quote);
     max-width: 48rem;
-}
-
-.note__signature {
-    display: block;
-    width: clamp(8.75rem, 18vw, 13.75rem);
-    height: auto;
 }
 
 /* Cargar la página de inicio con la animación */
