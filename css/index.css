@@ -1,12 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
-
 :root {
 
     /* Colors */
     --color-background: #F6F2EC;
     --color-text: #1A1A1A;
-    --color-accent: #EAD2CB;
-    --color-secondary: #D9C7B8;
     --color-white: #FFFFFF;
     --color-header-text: #67645E;
     --color-burgundy: #6B2A2A;
@@ -212,8 +208,7 @@ h2,
     font: var(--font-h2);
 }
 
-h3,
-.heading-md {
+h3 {
     font: var(--font-h3);
 }
 
@@ -224,13 +219,11 @@ h4,
 
 p,
 span,
-li,
-.font-p {
+li {
     font: var(--font-p);
 }
 
-a,
-.font-link {
+a {
     font: var(--font-link);
 }
 
@@ -1012,8 +1005,7 @@ label {
 .products__content {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--size-md);
-    row-gap: var(--size-ml);
+    gap: var(--size-ml) var(--size-md);
 
     /* Tablet: dos productos por fila */
     @media (max-width: 1024px) {
@@ -1022,8 +1014,7 @@ label {
 
     /* Móvil: dos productos por fila */
     @media (max-width: 768px) {
-        column-gap: var(--size-xs);
-        row-gap: var(--size-md);
+        gap: var(--size-md) var(--size-xs);
     }
 }
 
@@ -1257,8 +1248,7 @@ label {
 /* CTA */
 
 .cta.cta--page {
-    padding-top: var(--size-xs);
-    padding-bottom: 0;
+    padding-block: var(--size-xs) 0;
 }
 
 .cta__block {
