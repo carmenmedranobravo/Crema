@@ -103,9 +103,9 @@
                     <button class="drawer__close close-drawer" type="button" aria-label="Close cart"><i
                             class="ri-close-line"></i></button>
                     <!-- cart.js muestra aquí los productos guardados en localStorage -->
-                    <div class="cart__items" id="cart-items">
-                        <p class="cart__empty">Your cart is empty.</p>
-                    </div>
+                    <ul class="cart__items" id="cart-items">
+                        <li class="cart__empty">Your cart is empty.</li>
+                    </ul>
                     <div class="cart__footer">
                         <p class="cart__subtotal">subtotal <strong id="cart-subtotal">€0.00</strong></p>
                         <p class="cart__note">*shipping, taxes and discounts calculated at checkout.</p>
@@ -642,7 +642,7 @@
         <div class="footer__block">
             <div class="logo footer__logo" role="img" aria-label="Crema"></div>
             <div class="footer__content">
-                <form class="footer__newsletter">
+                <form class="footer__newsletter" action="index.html" method="get">
                     <p>Join the club for slow mornings.</p>
                     <p>New drops, studio stories and restock alerts, straight to your inbox.</p>
                     <div class="footer__field">

@@ -22,7 +22,7 @@ const renderCart = () => {
         units += item.quantity
         subtotal += item.price * item.quantity
         html += `
-            <div class="cart__item">
+            <li class="cart__item">
                 <a href="pdp.html?id=${item.id}" class="cart__link" aria-label="View ${item.name}">
                     <picture class="cart__image">
                         <source srcset="${item.image.avif}" type="image/avif">
@@ -40,10 +40,10 @@ const renderCart = () => {
                     </div>
                 </div>
                 <p class="cart__price">€${(item.price * item.quantity).toFixed(2)}</p>
-            </div>`
+            </li>`
     })
 
-    CART_LIST.innerHTML = cart.length > 0 ? html : '<p class="cart__empty">Your cart is empty.</p>'
+    CART_LIST.innerHTML = cart.length > 0 ? html : '<li class="cart__empty">Your cart is empty.</li>'
     CART_TITLE.textContent = units === 1 ? '1 item' : `${units} items`
     CART_SUBTOTAL.textContent = `€${subtotal.toFixed(2)}`
 

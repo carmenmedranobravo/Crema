@@ -71,7 +71,7 @@ const renderCheckout = () => {
     cart.forEach((item) => {
         subtotal += item.price * item.quantity
         html += `
-            <div class="cart__item">
+            <li class="cart__item">
                 <picture class="cart__image">
                     <source srcset="${item.image.avif}" type="image/avif">
                     <source srcset="${item.image.webp}" type="image/webp">
@@ -82,13 +82,13 @@ const renderCheckout = () => {
                     <p class="cart__variant">${item.variant} · ${item.quantity}</p>
                 </div>
                 <p class="cart__price">€${(item.price * item.quantity).toFixed(2)}</p>
-            </div>`
+            </li>`
     })
 
     // si el carrito está vacío
     const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING ? 0 : SHIPPING_PRICE
 
-    CHECKOUT_LIST.innerHTML = cart.length > 0 ? html : '<p class="cart__empty">Your cart is empty.</p>'
+    CHECKOUT_LIST.innerHTML = cart.length > 0 ? html : '<li class="cart__empty">Your cart is empty.</li>'
     CHECKOUT_SUBTOTAL.textContent = `€${subtotal.toFixed(2)}`
     CHECKOUT_SHIPPING.textContent = `€${shipping.toFixed(2)}`
     orderTotal = subtotal + shipping

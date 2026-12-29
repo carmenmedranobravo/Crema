@@ -740,7 +740,7 @@ label {
 /* Cart */
 .cart__item {
     display: grid;
-    grid-template-columns: 5rem 1fr auto;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
     align-items: start;
     gap: var(--size-sm);
     padding: var(--size-md) 0;
@@ -788,6 +788,11 @@ label {
 .cart__variant {
     font: var(--font-small);
 }
+
+.cart-count {
+    font: inherit;
+}
+
 
 /* Selector de cantidad: - 1 + */
 .cart__quantity {
@@ -896,7 +901,7 @@ label {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(.85) saturate(.8) brightness(.95) blur(.5px);
+    filter: contrast(.85) saturate(.8) brightness(.5) blur(.5px);
 }
 
 .hero__image {
@@ -911,7 +916,7 @@ label {
         height: 100%;
         object-fit: cover;
         object-position: center;
-        filter: brightness(.85);
+        filter: brightness(.5);
     }
 }
 
@@ -1199,7 +1204,7 @@ label {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    filter: brightness(.8);
+    filter: brightness(.5);
 }
 
 .banner__block {
@@ -1392,7 +1397,7 @@ label {
     font: var(--font-h2-bold);
     letter-spacing: var(--tracking-title);
     text-align: left;
-    opacity: 60%;
+    opacity: 80%;
     transition: opacity 200ms;
     cursor: pointer;
 
@@ -1571,6 +1576,7 @@ label {
 .pdp__buy {
     display: flex;
     gap: var(--size-sm);
+    flex-wrap: wrap;
 
     & .cart__checkout {
         flex: 1;
@@ -1680,6 +1686,9 @@ label {
     }
 
     &.user__link--logout {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--size-xxs);
         color: var(--color-burgundy);
         opacity: 100%;
 
@@ -1688,6 +1697,7 @@ label {
         }
     }
 }
+
 
 /* Pasos del checkout: solo indican el paso, no se pueden pulsar */
 .user__nav--steps .user__link {
@@ -1709,6 +1719,7 @@ label {
 
     @media (max-width: 768px) {
         padding: var(--size-sm);
+        scroll-margin-top: 12rem;
     }
 
     &:target {
@@ -2125,6 +2136,10 @@ label {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     border-top: .0625rem solid var(--color-line);
 
+    @media (max-width: 1024px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
     @media (max-width: 768px) {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -2158,6 +2173,10 @@ label {
         color: var(--color-header-text);
         border-left: .0625rem solid var(--color-line);
         border-radius: 0;
+
+        @media (max-width: 768px) {
+            padding: var(--size-xs);
+        }
     }
 }
 
@@ -2209,6 +2228,5 @@ label {
 
     & small {
         font: var(--font-small);
-        opacity: 70%;
     }
 }
