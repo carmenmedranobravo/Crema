@@ -23,7 +23,7 @@ const renderCart = () => {
         subtotal += item.price * item.quantity
         html += `
             <li class="cart__item">
-                <a href="pdp.html?id=${item.id}" class="cart__link" aria-label="View ${item.name}">
+               <a href="pdp.html?id=${item.id}" class="cart__link" aria-label="View ${item.name}" title="View ${item.name}">
                     <picture class="cart__image">
                         <source srcset="${item.image.avif}" type="image/avif">
                         <source srcset="${item.image.webp}" type="image/webp">

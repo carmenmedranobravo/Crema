@@ -38,7 +38,7 @@ SEARCH_INPUT.addEventListener('input', () => {
         const image = product.images[0]
         list += `
             <li>
-                <a href="pdp.html?id=${product.id}" class="search__item">
+                <a href="pdp.html?id=${product.id}" class="search__item" title="View ${product.name}">
                     <picture>
                         <source srcset="${image.avif}" type="image/avif">
                         <source srcset="${image.webp}" type="image/webp">
