@@ -73,7 +73,7 @@ const renderCheckout = () => {
         html += `
             <li class="cart__item">
                 <picture class="cart__image">
-                    <source srcset="${item.image.avif}" type="image/avif">
+                    <source srcset="${item.image.avif}" media="(max-width: 768px)" type="image/avif">
                     <source srcset="${item.image.webp}" type="image/webp">
                     <img src="${item.image.jpg}" alt="${item.image.alt}" loading="lazy">
                 </picture>

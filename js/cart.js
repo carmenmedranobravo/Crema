@@ -25,7 +25,7 @@ const renderCart = () => {
             <li class="cart__item">
                <a href="pdp.html?id=${item.id}" class="cart__link" aria-label="View ${item.name}" title="View ${item.name}">
                     <picture class="cart__image">
-                        <source srcset="${item.image.avif}" type="image/avif">
+                        <source srcset="${item.image.avif}" media="(max-width: 768px)" type="image/avif">
                         <source srcset="${item.image.webp}" type="image/webp">
                         <img src="${item.image.jpg}" alt="${item.image.alt}">
                     </picture>

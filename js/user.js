@@ -32,7 +32,7 @@ const showUser = () => {
             html += `
                 <li class="user__order">
                     <picture class="cart__image">
-                        <source srcset="${order.image.avif}" type="image/avif">
+                        <source srcset="${order.image.avif}" media="(max-width: 768px)" type="image/avif">
                         <source srcset="${order.image.webp}" type="image/webp">
                         <img src="${order.image.jpg}" alt="${order.image.alt}">
                     </picture>

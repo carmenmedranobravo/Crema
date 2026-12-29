@@ -40,7 +40,7 @@ SEARCH_INPUT.addEventListener('input', () => {
             <li>
                 <a href="pdp.html?id=${product.id}" class="search__item" title="View ${product.name}">
                     <picture>
-                        <source srcset="${image.avif}" type="image/avif">
+                        <source srcset="${image.avif}" media="(max-width: 768px)" type="image/avif">
                         <source srcset="${image.webp}" type="image/webp">
                         <img src="${image.jpg}" alt="${image.alt}">
                     </picture>

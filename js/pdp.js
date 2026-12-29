@@ -44,7 +44,7 @@ const createStars = (rating) => {
 // muestra la imagen del producto con 3 formatos
 const createPicture = (image, className, lazy) => `
     <picture${className ? ` class="${className}"` : ''}>
-        <source srcset="${image.avif}" type="image/avif">
+        <source srcset="${image.avif}" media="(max-width: 768px)" type="image/avif">
         <source srcset="${image.webp}" type="image/webp">
         <img src="${image.jpg}" alt="${image.alt}"${lazy ? ' loading="lazy"' : ''}> 
     </picture>` // no carga la imagen hasta que se vaya a ver "lazy"
