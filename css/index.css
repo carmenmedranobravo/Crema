@@ -203,22 +203,22 @@ button {
 
 /* Components */
 h1,
-.heading-h1 {
+.heading-xl {
     font: var(--font-h1);
 }
 
 h2,
-.heading-h2 {
+.heading-lg {
     font: var(--font-h2);
 }
 
 h3,
-.heading-h3 {
+.heading-md {
     font: var(--font-h3);
 }
 
 h4,
-.heading-h4 {
+.heading-sm {
     font: var(--font-h4);
 }
 
@@ -1139,7 +1139,7 @@ label {
         align-items: start;
         gap: .125rem;
 
-        & .heading-h4 {
+        & .heading-sm {
             font: var(--font-label);
         }
     }
@@ -2055,7 +2055,7 @@ label {
 .loader {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: center;
